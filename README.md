@@ -16,6 +16,21 @@
 
 <br />
 
+```text
+$ fastfetch
+
+Self-taught tinkerer by habit
+────────────────────────────────────────────────────────────
+Doc          MBBS, PDU Govt. Medical College, Rajkot
+Main quest   PG entrance prep, AIIMSing for OB-GYN
+Side quest   single-file HTML/JS, Batch, PowerShell
+Builds       nothing I wouldn’t run on my own machines
+Runs on      Windows, Android
+Off-duty     Music, Uno Flip!, Gaming
+────────────────────────────────────────────────────────────
+Find me as `@rishabhkrm` everywhere.
+```
+
 ### How I Build
 
 | Pillar | Principle |
@@ -31,6 +46,7 @@
 ### Featured Tools
 
 > **Fresh slate.** Standalone single-file web utilities, automation scripts, and small personal tools will land here as they ship.
+The rest lives on my [repositories tab.](https://github.com/rishabhkrmahato?tab=repositories)
 
 <!-- Uncomment and populate as you publish repos:
 | Tool | What it does | Type |
