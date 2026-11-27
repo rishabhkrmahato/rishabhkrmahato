@@ -20,33 +20,27 @@
 $ fastfetch
 
 Self-taught tinkerer by habit
-────────────────────────────────────────────────────────────
+──────────────────────────────────────────────────────
 Doc          MBBS, PDU Govt. Medical College, Rajkot
 Main quest   PG entrance prep, AIIMSing for OB-GYN
-Side quest   single-file HTML/JS, Batch, PowerShell
-Builds       nothing I wouldn’t run on my own machines
+Side quest   single-file web utilities & OS automation
+Rule #1      local-first, zero trackers, no paywalls
+Rule #2      nothing I wouldn’t run on my own machines
 Runs on      Windows, Android
-Off-duty     Music, Uno Flip!, Gaming
-────────────────────────────────────────────────────────────
-Find me as `@rishabhkrm` everywhere.
+Off-duty     Music, UNO Flip!, Gaming
+──────────────────────────────────────────────────────
+Find me as @rishabhkrm everywhere.
 ```
 
-### How I Build
+### Toolkit
 
-| Pillar | Principle |
-| :--- | :--- |
-| **FOSS & Minimal** | Clean interfaces, zero trackers, and local-first tools with no accounts or recurring paywalls. |
-| **Portable & Lean** | Single-file HTML web utilities, Batch/PowerShell scripts, and Bash/Termux workflows over heavy stacks. |
-| **Practical Tweaks** | Self-taught automation and power-user setups across Windows and Android built for real annoyances. |
-
-### Toolkit & Focus
-
-<kbd>HTML / CSS / JS</kbd> &nbsp; <kbd>Windows Batch</kbd> &nbsp; <kbd>PowerShell</kbd> &nbsp; <kbd>Bash / Termux</kbd> &nbsp; <kbd>Windows</kbd> &nbsp; <kbd>Android</kbd> &nbsp; <kbd>Offline-First</kbd> &nbsp; <kbd>FOSS</kbd>
+<kbd>Windows(Lenovo IP 5i P)</kbd> &nbsp; <kbd>Android(Google P11P)</kbd> &nbsp; <kbd>HTML / CSS / JS</kbd> &nbsp; <kbd>CMD</kbd> &nbsp; <kbd>PowerShell</kbd> &nbsp; <kbd>Acode / Termux</kbd> &nbsp; 
 
 ### Featured Tools
 
-> **Fresh slate.** Standalone single-file web utilities, automation scripts, and small personal tools will land here as they ship.
-The rest lives on my [repositories tab.](https://github.com/rishabhkrmahato?tab=repositories)
+> **Fresh slate.** Standalone web utilities, automation scripts, and small personal tools will land here as they ship.
+
+The rest lives on my [repositories tab](https://github.com/rishabhkrmahato?tab=repositories).
 
 <!-- Uncomment and populate as you publish repos:
 | Tool | What it does | Type |
