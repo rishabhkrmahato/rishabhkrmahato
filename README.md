@@ -36,14 +36,11 @@ Find me as @rishabhkrm everywhere.
 
 > **Fresh slate.** Standalone web utilities, automation scripts, and small personal tools will land here as they ship.
 
-The rest lives on my [repositories tab](https://github.com/rishabhkrmahato?tab=repositories).
-
-<!-- Uncomment and populate as you publish repos:
 | Tool | What it does | Type |
 | :--- | :--- | :--- |
-| **[tool-name](https://github.com/url)** | Short one-line summary of the problem it solves. | `Single-File HTML` |
-| **[script-name](https://github.com/url)** | Short one-line summary of the problem it solves. | `Batch / PowerShell` |
--->
+| **[my-gists](https://github.com/rishabhkrmahato/my-gists)** | Bite-sized practical guides, configs, and zero-bloat scripts (`yt-dlp`, bookmarks converter, etc.). | `guides/gists` |
+
+The rest lives on my [repositories tab](https://github.com/rishabhkrmahato?tab=repositories).
 
 ---
 
