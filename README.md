@@ -4,13 +4,9 @@
 
 <br /><br />
 
-![Website](https://img.shields.io/badge/Website-rishabhkrmahato.github.io_(soon)-24292f?style=flat&logo=github&logoColor=white)
+[![Website](https://img.shields.io/badge/Website-rishabhkrmahato.github.io-2ea043?style=flat&logo=github&logoColor=white)](https://rishabhkrmahato.github.io/)
 &nbsp;
 [![Profile Hub](https://img.shields.io/badge/Profile_Hub-gravatar.com-1D4FC4?style=flat&logo=gravatar&logoColor=white)](https://gravatar.com/rishabhkrm)
-
-<!-- Swap the Website badge above with this clickable one once your Pages repo is live:
-[![Website](https://img.shields.io/badge/Website-rishabhkrmahato.github.io-2ea043?style=flat&logo=github&logoColor=white)](https://rishabhkrmahato.github.io/)
--->
 
 </div>
 
