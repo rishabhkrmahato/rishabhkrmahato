@@ -4,9 +4,9 @@
 
 <br /><br />
 
-[![Website](https://img.shields.io/badge/Website-rishabhkrmahato.github.io-2ea043?style=flat&logo=github&logoColor=white)](https://rishabhkrmahato.github.io/)
+[![Website](https://img.shields.io/static/v1?label=Website&message=drrkm.pages.dev%2Fweb&color=2ea043&style=flat&logo=cloudflarepages&logoColor=white)](https://drrkm.pages.dev/web)
 &nbsp;
-[![Profile Hub](https://img.shields.io/badge/Profile_Hub-gravatar.com-1D4FC4?style=flat&logo=gravatar&logoColor=white)](https://gravatar.com/rishabhkrm)
+[![Profile Hub](https://img.shields.io/static/v1?label=Profile%20Hub&message=drrkm.pages.dev%2F&color=1D4FC4&style=flat&logo=cloudflarepages&logoColor=white)](https://drrkm.pages.dev/)
 
 </div>
 
@@ -30,15 +30,15 @@ Find me as @rishabhkrm everywhere.
 
 ### Toolkit
 
-<kbd>Windows(Lenovo IP 5i P)</kbd> &nbsp; <kbd>Android(Google P11P)</kbd> &nbsp; <kbd>HTML / CSS / JS</kbd> &nbsp; <kbd>CMD</kbd> &nbsp; <kbd>PowerShell</kbd> &nbsp; <kbd>Acode / Termux</kbd> &nbsp; 
+<a href="https://www.google.com/search?q=Lenovo+IdeaPad+Pro+5+16IMH9&nfpr=1&tbs=li:1"><kbd>Windows(Lenovo IdeaPad Pro 5 16IMH9)</kbd></a> &nbsp; <a href="https://www.google.com/search?q=Google+Pixel+11+Pro+16GB+RAM+512GB+Canyon&nfpr=1&tbs=li:1"><kbd>Android(Google P11P <img src="./canyon-orb.svg" width="13" height="13" alt="Canyon" align="absmiddle" />)</kbd></a> &nbsp; <kbd>HTML / CSS / JS</kbd> &nbsp; <kbd>CMD</kbd> &nbsp; <kbd>PowerShell</kbd> &nbsp; <kbd>Acode / Termux</kbd>
 
 ### Featured Tools
 
-> **Fresh slate.** Standalone web utilities, automation scripts, and small personal tools will land here as they ship.
-
 | Tool | What it does | Type |
 | :--- | :--- | :--- |
-| **[my-gists](https://github.com/rishabhkrmahato/my-gists)** | Bite-sized practical guides, configs, and zero-bloat scripts (`yt-dlp`, bookmarks converter, etc.). | `guides/gists` |
+| **[my-links](https://github.com/rishabhkrmahato/my-links)** | Personal shortlink hub & KV-backed link-maker PWA powering [`drrkm.pages.dev`](https://drrkm.pages.dev/). | `cloudflare/pwa` |
+| **[my-gists](https://github.com/rishabhkrmahato/my-gists)** | Bite-sized practical guides, configs, and zero-bloat scripts (`yt-dlp`, ExifTool, bookmarks, etc.). | `guides/gists` |
+| **[rishabhkrmahato.github.io](https://github.com/rishabhkrmahato/rishabhkrmahato.github.io)** | Minimalist personal website, contact hub, and standalone utility pages. | `web/site` |
 
 The rest lives on my [repositories tab](https://github.com/rishabhkrmahato?tab=repositories).
 

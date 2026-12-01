@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32" role="img" aria-label="Pixel 11 Pro Canyon">
+  <defs>
+    <linearGradient id="canyonBase" x1="50%" y1="0%" x2="50%" y2="100%">
+      <stop offset="0%" stop-color="#ecbd7c"/>
+      <stop offset="18%" stop-color="#f3ccaf"/>
+      <stop offset="34%" stop-color="#f7dcd0"/>
+      <stop offset="48%" stop-color="#e5dbe1"/>
+      <stop offset="60%" stop-color="#b5b9db"/>
+      <stop offset="72%" stop-color="#7ca4ea"/>
+      <stop offset="86%" stop-color="#539cf4"/>
+      <stop offset="100%" stop-color="#3b6ce0"/>
+    </linearGradient>
+
+    <radialGradient id="topWarmGlow" cx="50%" cy="22%" r="48%">
+      <stop offset="0%" stop-color="#fff4e6" stop-opacity="0.72"/>
+      <stop offset="55%" stop-color="#f7cebf" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#f7cebf" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="bottomAzureGlow" cx="52%" cy="82%" r="55%">
+      <stop offset="0%" stop-color="#5ba7f8" stop-opacity="0.55"/>
+      <stop offset="65%" stop-color="#3e6dd5" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#3e6dd5" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="sphereShade" cx="50%" cy="46%" r="54%">
+      <stop offset="72%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#1e3a8a" stop-opacity="0.28"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="16" cy="16" r="15" fill="url(#canyonBase)"/>
+  <circle cx="16" cy="16" r="15" fill="url(#topWarmGlow)"/>
+  <circle cx="16" cy="16" r="15" fill="url(#bottomAzureGlow)"/>
+  <circle cx="16" cy="16" r="15" fill="url(#sphereShade)"/>
+  <circle cx="16" cy="16" r="14.6" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="0.8"/>
+</svg>
