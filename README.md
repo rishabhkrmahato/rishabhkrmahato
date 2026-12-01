@@ -4,9 +4,9 @@
 
 <br /><br />
 
-[![Website](https://img.shields.io/static/v1?label=Website&message=drrkm.pages.dev%2Fweb&color=2ea043&style=flat&logo=cloudflarepages&logoColor=white)](https://drrkm.pages.dev/web)
-&nbsp;
-[![Profile Hub](https://img.shields.io/static/v1?label=Profile%20Hub&message=drrkm.pages.dev%2F&color=1D4FC4&style=flat&logo=cloudflarepages&logoColor=white)](https://drrkm.pages.dev/)
+<a href="https://drrkm.pages.dev/web"><img src="https://img.shields.io/static/v1?label=Website&message=drrkm.pages.dev%2Fweb&labelColor=1f2937&color=059669&style=flat" alt="Website — drrkm.pages.dev/web" height="26" /></a>
+&nbsp;&nbsp;
+<a href="https://drrkm.pages.dev/me"><img src="https://img.shields.io/static/v1?label=Profile%20Hub&message=drrkm.pages.dev%2Fme&labelColor=1f2937&color=0284c7&style=flat" alt="Profile Hub — drrkm.pages.dev/me" height="26" /></a>
 
 </div>
 
