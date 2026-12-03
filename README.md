@@ -36,9 +36,10 @@ Find me as @rishabhkrm everywhere.
 
 | Tool | What it does | Type |
 | :--- | :--- | :--- |
+| **[de-reddit](https://github.com/rishabhkrmahato/de-reddit)** | 100% local Reddit Data Export auditor & full-history scrubber past the 1,000-item cap — zero API keys ([live app](https://drrkm.pages.dev/io/de-reddit/)). | `offline/pwa` |
 | **[my-links](https://github.com/rishabhkrmahato/my-links)** | Personal shortlink hub & KV-backed link-maker PWA powering [`drrkm.pages.dev`](https://drrkm.pages.dev/). | `cloudflare/pwa` |
-| **[my-gists](https://github.com/rishabhkrmahato/my-gists)** | Bite-sized practical guides, configs, and zero-bloat scripts (`yt-dlp`, ExifTool, bookmarks, etc.). | `guides/gists` |
-| **[rishabhkrmahato.github.io](https://github.com/rishabhkrmahato/rishabhkrmahato.github.io)** | Minimalist personal website, contact hub, and standalone utility pages. | `web/site` |
+| **[my-gists](https://github.com/rishabhkrmahato/my-gists)** | Bite-sized practical guides, configs, and zero-bloat scripts (`yt-dlp`, ExifTool, bookmarks, etc. — [read now](https://github.com/rishabhkrmahato/my-gists/blob/main/README.md)). | `guides/gists` |
+| **[rishabhkrmahato.github.io](https://github.com/rishabhkrmahato/rishabhkrmahato.github.io)** | Minimalist personal [website](https://drrkm.pages.dev/web), contact hub, and standalone utility pages. | `web/site` |
 
 The rest lives on my [repositories tab](https://github.com/rishabhkrmahato?tab=repositories).
 
