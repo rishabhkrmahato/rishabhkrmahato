@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20" role="img" aria-label="Google Pixel phone">
+  <title>Google Pixel</title>
+  <rect x="4.5" y="1.5" width="11" height="17" rx="2.4" fill="#1e293b" stroke="#475569" stroke-width="1"/>
+  <rect x="4.5" y="4.6" width="11" height="3.6" rx="0.8" fill="#334155" stroke="#64748b" stroke-width="0.7"/>
+  <circle cx="7.4" cy="6.4" r="1.15" fill="#080c12" stroke="#38bdf8" stroke-opacity="0.75" stroke-width="0.55"/>
+  <circle cx="10.4" cy="6.4" r="1.15" fill="#080c12" stroke="#38bdf8" stroke-opacity="0.55" stroke-width="0.55"/>
+  <circle cx="13.2" cy="6.4" r="0.65" fill="#fb923c"/>
+  <circle cx="10" cy="12.6" r="1.2" fill="none" stroke="#475569" stroke-width="0.75"/>
+</svg>

@@ -1,0 +1,2874 @@
+<!doctype html>
+<html lang="en"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Banner Vault Studio — rishabhkrmahato</title>
+  <style>
+    :root {
+      --chrome-bg: #07090d;
+      --chrome-panel: #0e131a;
+      --chrome-panel-2: #141b24;
+      --chrome-border: #222b37;
+      --chrome-border-hi: #344254;
+      --chrome-text: #e6edf3;
+      --chrome-muted: #8b949e;
+      --chrome-accent: #10b981;
+      --chrome-accent-soft: rgba(16, 185, 129, 0.14);
+      --chrome-cyan: #22d3ee;
+      --chrome-amber: #fbbf24;
+      --chrome-rose: #fb7185;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, Roboto, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", Consolas, ui-monospace, SFMono-Regular, monospace;
+
+      /* Active GitHub Stage Surface Variables (default: GH Dark) */
+      --stage-bg: #0d1117;
+      --stage-border: #30363d;
+      --stage-text: #f0f6fc;
+      --stage-muted: #8b949e;
+      --stage-divider: #21262d;
+
+      /* Viewport & Layout */
+      --canvas-max: 896px;
+      --stage-pad: clamp(16px, 3vw, 32px);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--chrome-bg);
+      color: var(--chrome-text);
+      font-family: var(--font-sans);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    /* Sticky Studio Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(7, 9, 13, 0.9);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--chrome-border);
+    }
+
+    .toolbar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .toolbar-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .brand {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .brand-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .brand-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--chrome-accent);
+      box-shadow: 0 0 10px rgba(16, 185, 129, 0.65);
+    }
+
+    .brand-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--chrome-muted);
+    }
+
+    .toolbar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-input {
+      width: 210px;
+      max-width: 100%;
+      background: var(--chrome-panel);
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 6px 28px 6px 10px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 140ms ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--chrome-cyan);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 6px;
+      background: none;
+      border: none;
+      color: var(--chrome-muted);
+      font-size: 14px;
+      padding: 2px 4px;
+      line-height: 1;
+      display: none;
+    }
+
+    .search-clear.visible {
+      display: block;
+    }
+
+    .seg-group {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      background: var(--chrome-panel);
+      border: 1px solid var(--chrome-border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .pill-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--chrome-muted);
+      transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-btn:hover {
+      color: var(--chrome-text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .pill-btn.active {
+      background: var(--chrome-panel-2);
+      color: var(--chrome-text);
+      border-color: var(--chrome-border-hi);
+    }
+
+    .swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      flex-shrink: 0;
+    }
+
+    .toggle-btn {
+      background: var(--chrome-panel);
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 5px 11px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--chrome-muted);
+      transition: all 140ms ease;
+      white-space: nowrap;
+    }
+
+    .toggle-btn:hover {
+      color: var(--chrome-text);
+      border-color: var(--chrome-border-hi);
+    }
+
+    .toggle-btn.active {
+      background: var(--chrome-accent-soft);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6ee7b7;
+    }
+
+    .primary-btn {
+      background: var(--chrome-accent);
+      color: #03130c;
+      border: 1px solid #34d399;
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: filter 140ms ease, transform 120ms ease;
+    }
+
+    .primary-btn:hover {
+      filter: brightness(1.08);
+    }
+
+    .primary-btn:active {
+      transform: translateY(1px);
+    }
+
+    .save-vault-btn {
+      background: var(--chrome-panel-2);
+      border: 1px solid var(--chrome-border-hi);
+      color: var(--chrome-text);
+      border-radius: 8px;
+      padding: 5px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 160ms ease;
+    }
+
+    .save-vault-btn:hover {
+      border-color: var(--chrome-cyan);
+    }
+
+    .save-vault-btn.is-dirty {
+      background: linear-gradient(135deg, #f59e0b, #fbbf24);
+      border-color: #fde68a;
+      color: #1c1002;
+      box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.3), 0 0 20px rgba(251, 191, 36, 0.45);
+      animation: vaultBtnPulse 1.8s ease-in-out infinite;
+    }
+
+    @keyframes vaultBtnPulse {
+      0%, 100% {
+        box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.25), 0 0 14px rgba(251, 191, 36, 0.35);
+      }
+      50% {
+        box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.55), 0 0 28px rgba(251, 191, 36, 0.75);
+      }
+    }
+
+    /* Sticky Unsaved Vault Alert Bar */
+    .unsaved-bar {
+      display: none;
+      border-top: 1px solid rgba(251, 191, 36, 0.55);
+      background: rgba(120, 53, 15, 0.92);
+      color: #fef3c7;
+      animation: unsavedBarPulse 2.1s ease-in-out infinite;
+    }
+
+    .unsaved-bar.visible {
+      display: block;
+    }
+
+    @keyframes unsavedBarPulse {
+      0%, 100% {
+        background: rgba(120, 53, 15, 0.92);
+        box-shadow: inset 0 -1px 0 rgba(251, 191, 36, 0.45);
+      }
+      50% {
+        background: rgba(161, 74, 14, 0.98);
+        box-shadow: inset 0 -1px 0 rgba(253, 230, 138, 0.85);
+      }
+    }
+
+    .unsaved-bar-inner {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 8px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+    }
+
+    .unsaved-bar-text {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .unsaved-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #fde047;
+      box-shadow: 0 0 10px #fde047;
+      flex-shrink: 0;
+    }
+
+    .unsaved-bar-cta {
+      background: #fef3c7;
+      color: #451a03;
+      border: 1px solid #fde68a;
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .unsaved-bar-cta:hover {
+      background: #ffffff;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .save-vault-btn.is-dirty,
+      .unsaved-bar {
+        animation: none;
+      }
+    }
+
+    /* Main Gallery Area */
+    .workspace {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    .gallery {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .gallery.mode-compare {
+      gap: 14px;
+    }
+
+    .gallery.mode-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      align-items: start;
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .gallery.mode-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Card */
+    .card {
+      width: 100%;
+      max-width: calc(var(--canvas-max) + (var(--stage-pad) * 2) + 2px);
+      background: var(--chrome-panel);
+      border: 1px solid var(--chrome-border);
+      border-radius: 14px;
+      overflow: hidden;
+      transition: border-color 160ms ease, box-shadow 160ms ease;
+    }
+
+    .gallery.mode-grid .card {
+      max-width: 100%;
+    }
+
+    .card.is-pinned {
+      border-color: rgba(251, 191, 36, 0.45);
+    }
+
+    .card.is-active-banner {
+      border-color: rgba(16, 185, 129, 0.45);
+    }
+
+    /* Top Spec Strip */
+    .card-head {
+      padding: 11px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--chrome-border);
+      background: var(--chrome-panel);
+    }
+
+    .gallery.mode-compare .card-head {
+      padding: 8px 14px;
+    }
+
+    .card-ident {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .card-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .card-name {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--chrome-text);
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: var(--chrome-muted);
+      text-wrap: pretty;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .chip {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--chrome-border-hi);
+      background: var(--chrome-panel-2);
+      color: var(--chrome-muted);
+      white-space: nowrap;
+    }
+
+    .chip-active {
+      background: rgba(16, 185, 129, 0.16);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #34d399;
+    }
+
+    .chip-root {
+      background: rgba(34, 211, 238, 0.12);
+      border-color: rgba(34, 211, 238, 0.4);
+      color: #67e8f9;
+    }
+
+    .chip-vault {
+      background: rgba(167, 139, 250, 0.16);
+      border-color: rgba(167, 139, 250, 0.48);
+      color: #c4b5fd;
+    }
+
+    .chip-meta {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.45);
+      color: #fcd34d;
+    }
+
+    .chip-blur {
+      background: rgba(251, 113, 133, 0.14);
+      border-color: rgba(251, 113, 133, 0.45);
+      color: #fda4af;
+    }
+
+    .chip-noprm {
+      background: rgba(139, 148, 158, 0.12);
+      border-color: rgba(139, 148, 158, 0.35);
+      color: #9ca3af;
+    }
+
+    /* Stage Frame (GitHub Surface) */
+    .stage-wrap {
+      padding: var(--stage-pad);
+      background: var(--stage-bg);
+      border-bottom: 1px solid var(--stage-border);
+      display: flex;
+      justify-content: center;
+      transition: background 180ms ease, border-color 180ms ease;
+    }
+
+    .gallery.mode-compare .stage-wrap {
+      padding: clamp(14px, 2vw, 22px) var(--stage-pad);
+    }
+
+    .gallery.mode-grid .stage-wrap {
+      padding: clamp(14px, 2vw, 22px);
+    }
+
+    .stage-canvas {
+      width: 100%;
+      max-width: var(--canvas-max);
+      min-width: 0;
+    }
+
+    .banner-btn {
+      display: block;
+      width: 100%;
+      padding: 0;
+      margin: 0;
+      border: none;
+      background: transparent;
+      border-radius: 16px;
+      overflow: hidden;
+      transition: transform 150ms ease, box-shadow 150ms ease;
+    }
+
+    .banner-btn:hover {
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
+
+    .banner-btn:focus-visible {
+      outline: 2px solid var(--chrome-cyan);
+      outline-offset: 3px;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+    }
+
+    /* Optional GitHub Profile Context Mock */
+    .profile-mock {
+      display: none;
+      text-align: center;
+      color: var(--stage-text);
+      padding-top: 16px;
+      border-bottom: 1px solid var(--stage-divider);
+      padding-bottom: 16px;
+    }
+
+    .gallery.show-profile .profile-mock {
+      display: block;
+    }
+
+    .profile-mock h2 {
+      margin: 0 0 8px;
+      font-size: clamp(18px, 2.3vw, 28px);
+      font-weight: 600;
+      line-height: 1.25;
+      color: var(--stage-text);
+      text-wrap: balance;
+    }
+
+    .profile-mock p {
+      margin: 0 0 12px;
+      font-size: clamp(12px, 1.3vw, 15px);
+      color: var(--stage-text);
+      text-wrap: pretty;
+    }
+
+    .profile-mock .sub-em {
+      color: var(--stage-muted);
+    }
+
+    .gh-badges {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .gh-badge {
+      display: inline-flex;
+      align-items: center;
+      height: 26px;
+      border-radius: 3px;
+      overflow: hidden;
+      font-family: Verdana, Geneva, DejaVu Sans, sans-serif;
+      font-size: 11px;
+      line-height: 1;
+      text-decoration: none;
+      box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+    }
+
+    .gh-badge-k {
+      background: #1f2937;
+      color: #ffffff;
+      padding: 0 8px;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .gh-badge-v {
+      color: #ffffff;
+      font-weight: 600;
+      padding: 0 9px;
+      height: 100%;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .gh-badge-v.emerald { background: #059669; }
+    .gh-badge-v.sky { background: #0284c7; }
+
+    /* Card Footer Actions */
+    .card-foot {
+      padding: 9px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--chrome-panel);
+    }
+
+    .foot-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .act-btn {
+      background: var(--chrome-panel-2);
+      border: 1px solid var(--chrome-border);
+      border-radius: 7px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--chrome-text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 140ms ease, background 140ms ease;
+    }
+
+    .act-btn:hover {
+      border-color: var(--chrome-border-hi);
+      background: #1a2330;
+    }
+
+    .act-btn.pinned {
+      background: rgba(251, 191, 36, 0.14);
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+    }
+
+    .act-btn.promote {
+      border-color: rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .act-btn.promote:hover {
+      border-color: rgba(16, 185, 129, 0.75);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .act-btn.danger:hover {
+      border-color: rgba(251, 113, 133, 0.6);
+      color: #fda4af;
+    }
+
+    /* Empty / Onboarding State */
+    .empty-card {
+      grid-column: 1 / -1;
+      width: 100%;
+      max-width: calc(var(--canvas-max) + (var(--stage-pad) * 2) + 2px);
+      margin: 4px auto;
+      padding: 26px 28px;
+      background: var(--chrome-panel);
+      border: 1px dashed var(--chrome-border-hi);
+      border-radius: 14px;
+      text-align: center;
+    }
+
+    .empty-card h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      text-wrap: balance;
+    }
+
+    .empty-card p {
+      margin: 0 0 14px;
+      color: var(--chrome-muted);
+      font-size: 13.5px;
+      text-wrap: pretty;
+    }
+
+    .empty-card code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: var(--chrome-panel-2);
+      border: 1px solid var(--chrome-border);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #6ee7b7;
+    }
+
+    /* Modals & Lightbox */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      background: rgba(3, 5, 8, 0.86);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 680px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--chrome-panel);
+      border: 1px solid var(--chrome-border-hi);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .modal-head h2 {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    .svg-textarea {
+      width: 100%;
+      min-height: 190px;
+      resize: vertical;
+      background: #070a0f;
+      border: 1px solid var(--chrome-border-hi);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--chrome-text);
+      outline: none;
+    }
+
+    .svg-textarea:focus {
+      border-color: var(--chrome-cyan);
+    }
+
+    .modal-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-hint {
+      font-size: 12.5px;
+      color: var(--chrome-muted);
+      text-wrap: pretty;
+    }
+
+    .modal-hint code {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      background: var(--chrome-panel-2);
+      border: 1px solid var(--chrome-border);
+      padding: 1px 5px;
+      border-radius: 5px;
+      color: #6ee7b7;
+    }
+
+    .modal-error {
+      font-size: 12px;
+      color: #fda4af;
+      display: none;
+    }
+
+    .modal-error.visible {
+      display: block;
+    }
+
+    /* Profile Form */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--chrome-muted);
+    }
+
+    .field-input {
+      width: 100%;
+      background: #070a0f;
+      border: 1px solid var(--chrome-border-hi);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      color: var(--chrome-text);
+      outline: none;
+    }
+
+    .field-input:focus {
+      border-color: var(--chrome-cyan);
+    }
+
+    /* Save Vault Modal */
+    .save-warning {
+      background: rgba(120, 53, 15, 0.35);
+      border: 1px solid rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      border-radius: 10px;
+      padding: 11px 13px;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .save-box {
+      background: #070a0f;
+      border: 1px solid var(--chrome-border-hi);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .save-box-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--chrome-muted);
+    }
+
+    .cmd-pre {
+      margin: 0;
+      background: var(--chrome-panel);
+      border: 1px solid var(--chrome-border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: #67e8f9;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+    }
+
+    /* Lightbox */
+    .lightbox-panel {
+      width: 100%;
+      max-width: 1320px;
+      max-height: 94vh;
+      background: var(--chrome-panel);
+      border: 1px solid var(--chrome-border-hi);
+      border-radius: 14px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.8);
+    }
+
+    .lb-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--chrome-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .lb-stage {
+      padding: clamp(16px, 3vw, 32px);
+      background: var(--stage-bg);
+      overflow: auto;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 220px;
+      transition: background 180ms ease;
+    }
+
+    .lb-stage.native-mode {
+      justify-content: flex-start;
+    }
+
+    @media (min-width: 1280px) {
+      .lb-stage.native-mode {
+        justify-content: center;
+      }
+    }
+
+    .lb-img {
+      width: 100%;
+      max-width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 16px;
+    }
+
+    .lb-stage.native-mode .lb-img {
+      width: 1200px;
+      max-width: none;
+      flex-shrink: 0;
+    }
+
+    .lb-foot {
+      padding: 11px 16px;
+      border-top: 1px solid var(--chrome-border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .kbd-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--chrome-muted);
+    }
+
+    /* Drag & Drop Overlay */
+    .drop-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(3, 5, 8, 0.86);
+      border: 3px dashed var(--chrome-accent);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      padding: 24px;
+    }
+
+    .drop-overlay.active {
+      display: flex;
+    }
+
+    .drop-box {
+      background: var(--chrome-panel);
+      border: 1px solid var(--chrome-accent);
+      border-radius: 16px;
+      padding: 28px 36px;
+      text-align: center;
+      box-shadow: 0 0 40px rgba(16, 185, 129, 0.2);
+    }
+
+    .drop-box strong {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: #6ee7b7;
+    }
+
+    .drop-box span {
+      font-size: 13px;
+      color: var(--chrome-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 120;
+      background: #111923;
+      border: 1px solid var(--chrome-accent);
+      color: var(--chrome-text);
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 150ms ease, transform 150ms ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-inner">
+      <div class="toolbar-row">
+        <div class="brand">
+          <h1 class="brand-title"><span class="brand-dot" aria-hidden="true"></span>Banner Vault Studio</h1>
+          <span class="brand-meta" id="vaultCounter">0 / 0 shown</span>
+          <span class="brand-meta" id="vaultStamp"></span>
+        </div>
+
+        <div class="toolbar-controls">
+          <div class="search-wrap">
+            <input id="searchInput" class="search-input" type="search" placeholder="Filter banners, dims..." aria-label="Search banners" value="">
+            <button id="searchClear" class="search-clear" type="button" title="Clear search" aria-label="Clear search">×</button>
+          </div>
+
+          <div class="seg-group" role="group" aria-label="Source filter">
+            <button class="pill-btn active" type="button" data-filter="all">All</button>
+            <button class="pill-btn" type="button" data-filter="active">Active</button>
+            <button class="pill-btn" type="button" data-filter="vault">Vault</button>
+            <button class="pill-btn" type="button" data-filter="pinned">Pinned ★</button>
+          </div>
+
+          <button id="addSvgBtn" class="primary-btn" type="button">+ Add SVG</button>
+          <button id="saveVaultBtn" class="save-vault-btn" type="button">Save Vault HTML</button>
+        </div>
+      </div>
+
+      <div class="toolbar-row">
+        <div class="toolbar-controls">
+          <div class="seg-group" role="group" aria-label="GitHub Surface Theme">
+            <button class="pill-btn" type="button" data-surface="gh-dark"><span class="swatch" style="background:#0d1117"></span>GH Dark</button>
+            <button class="pill-btn" type="button" data-surface="dimmed"><span class="swatch" style="background:#22272e"></span>Dimmed</button>
+            <button class="pill-btn" type="button" data-surface="gh-light"><span class="swatch" style="background:#ffffff;border-color:#9ca3af"></span>GH Light</button>
+            <button class="pill-btn" type="button" data-surface="amoled"><span class="swatch" style="background:#000000"></span>AMOLED</button>
+          </div>
+
+          <div class="seg-group" role="group" aria-label="Viewport Preset">
+            <button class="pill-btn active" type="button" data-viewport="gh-desktop">GH Desktop (896px)</button>
+            <button class="pill-btn" type="button" data-viewport="native">Native 1:1 (1200px)</button>
+            <button class="pill-btn" type="button" data-viewport="mobile">Mobile (390px)</button>
+            <button class="pill-btn" type="button" data-viewport="grid-2">2-Col Grid</button>
+          </div>
+        </div>
+
+        <div class="toolbar-controls">
+          <button id="profileToggle" class="toggle-btn" type="button" aria-pressed="false">Profile Context</button>
+          <button id="editProfileBtn" class="toggle-btn" type="button">Edit Profile</button>
+          <button id="compareToggle" class="toggle-btn" type="button" aria-pressed="false">Compare Pinned</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="unsavedBar" class="unsaved-bar" role="alert" aria-live="polite">
+      <div class="unsaved-bar-inner">
+        <span class="unsaved-bar-text">
+          <span class="unsaved-dot" aria-hidden="true"></span>
+          <span id="unsavedBarLabel">UNSAVED VAULT CHANGES (0) — Click "Save Vault HTML" and overwrite assets/studio/preview.html</span>
+        </span>
+        <button id="unsavedBarSaveBtn" class="unsaved-bar-cta" type="button">Save Vault HTML</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <section id="gallery" class="gallery" aria-live="polite"></section>
+  </main>
+
+  <!-- + Add SVG Modal -->
+  <div id="intakeBackdrop" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="intakeTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="intakeTitle">Add SVG or Text Dump</h2>
+        <button id="intakeClose" class="act-btn" type="button">Esc / Close</button>
+      </div>
+      <div class="modal-hint">Paste one or more <code>&lt;svg&gt;...&lt;/svg&gt;</code> blocks below, or pick local <code>.svg</code> / <code>.txt</code> files. Metadata (<code>&lt;metadata&gt;</code> &amp; <code>xmlns:c2pa</code>) is stripped automatically and banners are named sequentially (<code>banner1.svg</code>, <code>banner2.svg</code>, ...). You can also drop files or press <code>Ctrl+V</code> anywhere.</div>
+      <textarea id="intakeTextarea" class="svg-textarea" placeholder="&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot; width=&quot;1200&quot; height=&quot;230&quot; viewBox=&quot;0 0 1200 230&quot;&gt;...&lt;/svg&gt;"></textarea>
+      <div id="intakeError" class="modal-error"></div>
+      <div class="modal-row">
+        <label class="act-btn">
+          <span>Choose .svg / .txt</span>
+          <input id="intakeFileInput" type="file" accept=".svg,.txt,image/svg+xml,text/plain" multiple="" hidden="">
+        </label>
+        <div class="foot-actions">
+          <button id="intakeClearBtn" class="act-btn" type="button">Clear</button>
+          <button id="intakeSubmitBtn" class="primary-btn" type="button">Add to Vault</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Edit Profile Context Modal -->
+  <div id="profileBackdrop" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="profileTitle">Edit Profile Context Mock</h2>
+        <button id="profileClose" class="act-btn" type="button">Esc / Close</button>
+      </div>
+      <div class="modal-hint">Customize the GitHub profile mock rendered below each banner when <strong>Profile Context</strong> is enabled. Saving marks the vault dirty until you overwrite <code>assets/studio/preview.html</code>.</div>
+      <form id="profileForm">
+        <div class="form-grid">
+          <div class="field full">
+            <label for="profName">Display Name</label>
+            <input id="profName" class="field-input" type="text" required="">
+          </div>
+          <div class="field full">
+            <label for="profHeadline">Headline</label>
+            <input id="profHeadline" class="field-input" type="text">
+          </div>
+          <div class="field full">
+            <label for="profTagline">Tagline</label>
+            <input id="profTagline" class="field-input" type="text">
+          </div>
+          <div class="field">
+            <label for="profBadge1Label">Badge 1 Label</label>
+            <input id="profBadge1Label" class="field-input" type="text">
+          </div>
+          <div class="field">
+            <label for="profBadge1Value">Badge 1 Value</label>
+            <input id="profBadge1Value" class="field-input" type="text">
+          </div>
+          <div class="field">
+            <label for="profBadge2Label">Badge 2 Label</label>
+            <input id="profBadge2Label" class="field-input" type="text">
+          </div>
+          <div class="field">
+            <label for="profBadge2Value">Badge 2 Value</label>
+            <input id="profBadge2Value" class="field-input" type="text">
+          </div>
+        </div>
+        <div class="modal-row" style="margin-top:14px">
+          <button id="profileResetBtn" class="act-btn" type="button">Reset Defaults</button>
+          <div class="foot-actions">
+            <button id="profileCancelBtn" class="act-btn" type="button">Cancel</button>
+            <button id="profileSaveBtn" class="primary-btn" type="submit">Save Profile</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Save Vault HTML Modal -->
+  <div id="saveVaultBackdrop" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="saveVaultTitle">
+    <div class="modal">
+      <div class="modal-head">
+        <h2 id="saveVaultTitle">Save Self-Contained Vault HTML</h2>
+        <button id="saveVaultClose" class="act-btn" type="button">Esc / Close</button>
+      </div>
+
+      <div class="save-warning">
+        <strong>Important:</strong> Replace <code>assets/studio/preview.html</code> on disk before clearing browser data! Browser storage only holds a temporary emergency draft until the updated HTML file is saved over <code>assets/studio/preview.html</code>.
+      </div>
+
+      <div class="save-box">
+        <div class="save-box-label">1. Direct File Save (Recommended)</div>
+        <div class="modal-hint" style="color:var(--chrome-text)">
+          <strong>Right-click → Save link as…</strong> to overwrite <code>assets/studio/preview.html</code> directly (zero <code>Downloads</code> clutter), <strong>OR left-click to download normally.</strong>
+        </div>
+        <div class="modal-row">
+          <a id="saveVaultDownloadLink" class="primary-btn" download="preview.html">Save preview.html</a>
+          <span id="saveVaultStats" class="brand-meta"></span>
+        </div>
+      </div>
+
+      <div class="save-box">
+        <div class="save-box-label">2. Or Move Latest Download via PowerShell 5.1</div>
+        <pre id="saveMoveCmd" class="cmd-pre">Move-Item -Force (Get-ChildItem "$env:USERPROFILE\Downloads\preview*.html" | Sort-Object LastWriteTime -Desc | Select-Object -First 1).FullName .\assets\studio\preview.html</pre>
+        <div class="modal-row">
+          <span class="modal-hint">Run from repo root; handles <code>preview (1).html</code> automatically.</span>
+          <button id="copyMoveCmdBtn" class="act-btn" type="button">Copy PowerShell Command</button>
+        </div>
+      </div>
+
+      <div class="modal-row">
+        <span class="modal-hint">Click below only after saving/moving the new file over <code>assets/studio/preview.html</code>.</span>
+        <button id="saveDoneBtn" class="act-btn promote" type="button">Done — I Replaced the File</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxBackdrop" class="backdrop" role="dialog" aria-modal="true" aria-labelledby="lbTitle">
+    <div class="lightbox-panel">
+      <div class="lb-head">
+        <div class="card-ident">
+          <div class="card-title-row">
+            <span id="lbTitle" class="card-name">banner.svg</span>
+            <div id="lbChips" class="chips"><span class="chip chip-active">ACTIVE</span><span class="chip chip-root">../banner.svg</span><span class="chip">1200×230</span></div>
+          </div>
+          <div id="lbSubtitle" class="card-subtitle">Pinned Active Root Banner (../banner.svg)</div>
+        </div>
+        <div class="toolbar-controls">
+          <div class="seg-group" role="group" aria-label="Lightbox Scale">
+            <button id="lbScaleFit" class="pill-btn" type="button">Fit</button>
+            <button id="lbScaleNative" class="pill-btn active" type="button">1:1 (1200px)</button>
+          </div>
+          <div class="seg-group" role="group" aria-label="Lightbox Surface">
+            <button class="pill-btn" type="button" data-lb-surface="gh-dark">GH Dark</button>
+            <button class="pill-btn" type="button" data-lb-surface="dimmed">Dimmed</button>
+            <button class="pill-btn" type="button" data-lb-surface="gh-light">GH Light</button>
+            <button class="pill-btn" type="button" data-lb-surface="amoled">AMOLED</button>
+          </div>
+          <button id="lbClose" class="act-btn" type="button">Close (Esc)</button>
+        </div>
+      </div>
+
+      <div id="lbStage" class="lb-stage native-mode">
+        <img id="lbImg" class="lb-img">
+      </div>
+
+      <div class="lb-foot">
+        <div class="foot-actions">
+          <button id="lbPrev" class="act-btn" type="button">← Prev</button>
+          <button id="lbNext" class="act-btn" type="button">Next →</button>
+          <span class="kbd-hint">Keys: ←/→ navigate · P pin · T theme · Esc close</span>
+        </div>
+        <div class="foot-actions">
+          <button id="lbPin" class="act-btn" type="button">☆ Pin (P)</button>
+          <button id="lbCopy" class="act-btn" type="button" style="display: inline-flex;">Copy README &lt;img&gt;</button>
+          <button id="lbExport" class="act-btn" type="button" style="display: none;">Export .svg</button>
+          <button id="lbPromote" class="act-btn promote" type="button" style="display: none;">Export as banner.svg</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drag & Drop Overlay -->
+  <div id="dropOverlay" class="drop-overlay" aria-hidden="true">
+    <div class="drop-box">
+      <strong>Drop .svg or .txt files into Vault</strong>
+      <span>Metadata stripped &amp; rendered via isolated &lt;img&gt; Blob URLs</span>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script id="banner-vault" type="application/json">{"savedAt":1796542683305,"profile":{"name":"Dr. Rishabh Kumar Mahato","headline":"MBBS · Future MS OB-GYN · Systems Tinkerer · Offline-First & FOSS","tagline":"Surgical precision in craft. Zero-bloat utilities & automation for everyday workflows.","badge1Label":"Website","badge1Value":"drrkm.pages.dev/web","badge2Label":"Profile Hub","badge2Value":"drrkm.pages.dev/me"},"banners":[{"id":"vault-1796507949092-4uch-18","name":"banner18.svg","title":"FETAL ORBIT — Geek × Dr.","bytes":2976,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Fetal Orbit, a futuristic fetal development visualization\">\n<title>FETAL ORBIT — Geek × Dr.</title>\n<defs>\n <linearGradient id=\"b6\" x2=\"1\" y2=\"1\"><stop stop-color=\"#030508\"/><stop offset=\"1\" stop-color=\"#091a20\"/></linearGradient>\n <radialGradient id=\"g6\"><stop stop-color=\"#22d3ee\" stop-opacity=\".2\"/><stop offset=\"1\" stop-color=\"#22d3ee\" stop-opacity=\"0\"/></radialGradient>\n <linearGradient id=\"f6\" x2=\"1\" y2=\"1\"><stop stop-color=\"#67e8f9\"/><stop offset=\"1\" stop-color=\"#10b981\"/></linearGradient>\n <clipPath id=\"c6\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\n</defs>\n<style>\ntext{font-family:'Cascadia Code','JetBrains Mono',Consolas,monospace}\n.orbit{fill:none;stroke:#22d3ee;stroke-width:1.2;opacity:.6}\n.rotate{transform-origin:0px 0px;animation:r6 22s linear infinite}\n.pulse{animation:p6 3s ease-in-out infinite}\n@keyframes r6{to{transform:rotate(360deg)}}\n@keyframes p6{50%{opacity:.3}}\n@media(prefers-reduced-motion:reduce){*{animation:none!important}}\n</style>\n<g clip-path=\"url(#c6)\">\n<rect width=\"1200\" height=\"230\" fill=\"url(#b6)\"/>\n<ellipse cx=\"600\" cy=\"112\" rx=\"260\" ry=\"130\" fill=\"url(#g6)\"/>\n<g opacity=\".15\" stroke=\"#22d3ee\">\n<path d=\"M0 55H1200M0 115H1200M0 175H1200\"/>\n<path d=\"M300 0V230M900 0V230\"/>\n</g>\n\u003c!-- Central gestational form -->\n<g transform=\"translate(600 112)\">\n <circle r=\"72\" fill=\"#22d3ee\" opacity=\".035\"/>\n <path class=\"orbit\" d=\"M-150 0A150 68 0 1 0 150 0A150 68 0 1 0 -150 0\"/>\n <g class=\"rotate\">\n  <ellipse class=\"orbit\" rx=\"115\" ry=\"83\" transform=\"rotate(55)\"/>\n  <ellipse class=\"orbit\" rx=\"175\" ry=\"48\" transform=\"rotate(-28)\"/>\n  <circle cx=\"150\" cy=\"0\" r=\"4\" fill=\"#00e676\"/>\n  <circle cx=\"-115\" cy=\"0\" r=\"3\" fill=\"#22d3ee\"/>\n </g>\n \u003c!-- Fetal silhouette -->\n <path d=\"M-12 -40C15 -52 38 -28 28 -5C23 10 5 12 3 27C0 45-22 49-37 33C-49 19-37 5-24 -5C-14 -16-29 -31-12 -40Z\" fill=\"url(#f6)\" opacity=\".8\"/>\n <path d=\"M-22 -8Q-4 1 8 14Q18 27 6 37M-20 4Q-2 16-2 30\" fill=\"none\" stroke=\"#d9ffff\" stroke-width=\"2\" opacity=\".75\"/>\n <circle cx=\"-8\" cy=\"-29\" r=\"4\" fill=\"#d9ffff\"/>\n <circle r=\"5\" fill=\"#00e676\" opacity=\".7\" class=\"pulse\"/>\n</g>\n\u003c!-- Left telemetry -->\n<g fill=\"#a8c2cf\" font-size=\"11\">\n <text x=\"38\" y=\"42\" fill=\"#22d3ee\" letter-spacing=\"3\">FETAL DEVELOPMENT</text>\n <text x=\"38\" y=\"72\">BIOLOGICAL ORBIT</text>\n <text x=\"38\" y=\"94\">MATERNAL / FETAL</text>\n <text x=\"38\" y=\"116\">LIFE IN MOTION</text>\n <text x=\"38\" y=\"178\" fill=\"#00e676\">● SYSTEM ACTIVE</text>\n</g>\n<g fill=\"#a8c2cf\" font-size=\"11\" text-anchor=\"end\">\n <text x=\"1160\" y=\"42\" fill=\"#22d3ee\">GEEK × DR.</text>\n <text x=\"1160\" y=\"72\">OB / GYN</text>\n <text x=\"1160\" y=\"94\">PRECISION MEDICINE</text>\n <text x=\"1160\" y=\"178\" fill=\"#00e676\">ORBIT / 006</text>\n</g>\n<path d=\"M38 205H1160\" stroke=\"#22d3ee\" opacity=\".25\"/>\n<rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\n</g>\n</svg>"},{"id":"vault-1796507944218-6mtj-17","name":"banner17.svg","title":"THEATRE 07 — Geek × Dr.","bytes":3154,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Theatre 07, futuristic surgical operating theatre\">\n<title>THEATRE 07 — Geek × Dr.</title>\n<defs>\n <linearGradient id=\"b7\" x2=\"1\" y2=\"1\"><stop stop-color=\"#030508\"/><stop offset=\"1\" stop-color=\"#180b15\"/></linearGradient>\n <radialGradient id=\"light7\"><stop stop-color=\"#fb7185\" stop-opacity=\".17\"/><stop offset=\".7\" stop-color=\"#22d3ee\" stop-opacity=\".06\"/><stop offset=\"1\" stop-color=\"#030508\" stop-opacity=\"0\"/></radialGradient>\n <clipPath id=\"c7\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\n</defs>\n<style>\ntext{font-family:'Cascadia Code','JetBrains Mono',Consolas,monospace}\n.ring{fill:none;stroke:#fb7185;stroke-width:1.4}\n.spin{transform-origin:0px 0px;animation:s7 25s linear infinite}\n.beam{animation:b7 3.5s ease-in-out infinite}\n@keyframes s7{to{transform:rotate(360deg)}}\n@keyframes b7{50%{opacity:.25}}\n@media(prefers-reduced-motion:reduce){*{animation:none!important}}\n</style>\n<g clip-path=\"url(#c7)\">\n<rect width=\"1200\" height=\"230\" fill=\"url(#b7)\"/>\n<ellipse cx=\"600\" cy=\"112\" rx=\"260\" ry=\"140\" fill=\"url(#light7)\"/>\n\u003c!-- Theatre ceiling architecture -->\n<g stroke=\"#fb7185\" opacity=\".25\" fill=\"none\">\n <path d=\"M380 0L500 75M820 0L700 75M380 230L500 150M820 230L700 150\"/>\n <path d=\"M0 30H410M790 30H1200M0 200H410M790 200H1200\"/>\n</g>\n\u003c!-- Central overhead surgical lamp -->\n<g transform=\"translate(600 108)\">\n <circle r=\"77\" fill=\"#fb7185\" opacity=\".035\"/>\n <circle r=\"65\" class=\"ring\" opacity=\".55\"/>\n <g class=\"spin\">\n  <circle r=\"85\" fill=\"none\" stroke=\"#22d3ee\" stroke-dasharray=\"2 9\"/>\n  <path d=\"M-85 0H85M0 -85V85\" stroke=\"#22d3ee\" opacity=\".45\"/>\n  <circle cx=\"85\" cy=\"0\" r=\"3\" fill=\"#22d3ee\"/>\n </g>\n <circle r=\"45\" fill=\"#fb7185\" opacity=\".08\" stroke=\"#fda4af\" stroke-width=\"1.5\"/>\n <circle r=\"30\" fill=\"none\" stroke=\"#fda4af\" stroke-dasharray=\"2 5\"/>\n <g class=\"beam\">\n  <path d=\"M-27 -22L27 -22L40 38H-40Z\" fill=\"#fb7185\" opacity=\".12\"/>\n  <path d=\"M-27 -22H27L40 38H-40Z\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"1.5\"/>\n  <path d=\"M-17 -22V38M0 -22V38M17 -22V38\" stroke=\"#fda4af\" opacity=\".6\"/>\n </g>\n <circle r=\"5\" fill=\"#22d3ee\"/>\n</g>\n\u003c!-- Operating table -->\n<g fill=\"none\" stroke=\"#22d3ee\" opacity=\".65\">\n <rect x=\"555\" y=\"88\" width=\"90\" height=\"75\" rx=\"15\" stroke-width=\"1.5\"/>\n <path d=\"M575 110Q600 92 625 110L620 145Q600 155 580 145Z\"/>\n <path d=\"M600 163V187M575 187H625\"/>\n</g>\n<g fill=\"#b7aab4\" font-size=\"11\">\n <text x=\"38\" y=\"42\" fill=\"#fb7185\" letter-spacing=\"3\">SURGICAL ENVIRONMENT</text>\n <text x=\"38\" y=\"72\">THEATRE / 07</text>\n <text x=\"38\" y=\"94\">PRECISION / STERILITY</text>\n <text x=\"38\" y=\"116\">OBSTETRIC SURGERY</text>\n <text x=\"1160\" y=\"42\" text-anchor=\"end\" fill=\"#22d3ee\">GEEK × DR.</text>\n <text x=\"1160\" y=\"72\" text-anchor=\"end\">OPERATING SYSTEM</text>\n <text x=\"1160\" y=\"94\" text-anchor=\"end\">SURGICAL MODE</text>\n <text x=\"1160\" y=\"180\" text-anchor=\"end\" fill=\"#fb7185\">READY / 007</text>\n</g>\n<path d=\"M38 205H1160\" stroke=\"#fb7185\" opacity=\".3\"/>\n<rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\n</g>\n</svg>"},{"id":"vault-1796507939487-s7hd-16","name":"banner16.svg","title":"NEURAL PULSE — Geek × Dr.","bytes":2690,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Neural Pulse, ECG waveform transforming into a neural network\">\n<title>NEURAL PULSE — Geek × Dr.</title>\n<defs>\n <linearGradient id=\"b8\" x2=\"1\" y2=\"1\"><stop stop-color=\"#030508\"/><stop offset=\"1\" stop-color=\"#081421\"/></linearGradient>\n <linearGradient id=\"p8\"><stop stop-color=\"#fb7185\"/><stop offset=\".48\" stop-color=\"#22d3ee\"/><stop offset=\"1\" stop-color=\"#00e676\"/></linearGradient>\n <clipPath id=\"c8\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\n</defs>\n<style>\ntext{font-family:'Cascadia Code','JetBrains Mono',Consolas,monospace}\n.pulse{fill:none;stroke:url(#p8);stroke-width:2.7;stroke-linejoin:round;stroke-linecap:round}\n.flow{stroke-dasharray:12 8;animation:f8 5s linear infinite}\n.node{animation:n8 2.5s ease-in-out infinite}\n@keyframes f8{to{stroke-dashoffset:-200}}\n@keyframes n8{50%{opacity:.3}}\n@media(prefers-reduced-motion:reduce){*{animation:none!important}.flow{stroke-dasharray:none}}\n</style>\n<g clip-path=\"url(#c8)\">\n<rect width=\"1200\" height=\"230\" fill=\"url(#b8)\"/>\n<g stroke=\"#22d3ee\" opacity=\".13\">\n <path d=\"M0 55H1200M0 115H1200M0 175H1200\"/>\n <path d=\"M100 0V230M200 0V230M300 0V230M900 0V230M1000 0V230M1100 0V230\"/>\n</g>\n\u003c!-- ECG to neural transition -->\n<path class=\"pulse\" d=\"M45 115H190L220 115L245 88L265 150L292 45L320 174L350 115H460L490 100L515 130L540 115H600L630 115L650 82L670 145L690 115H760\"/>\n<path class=\"pulse flow\" d=\"M760 115L820 65L880 115L940 55L1000 115L1060 75L1155 115\" opacity=\".8\"/>\n\u003c!-- Neural network -->\n<g fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"1.3\" opacity=\".55\">\n <path d=\"M760 115L820 65L880 115L940 55L1000 115L1060 75L1155 115\"/>\n <path d=\"M760 115L820 165L880 115L940 175L1000 115L1060 155L1155 115\"/>\n <path d=\"M820 65L940 175M820 165L940 55M940 55L1060 155M940 175L1060 75\"/>\n</g>\n<g fill=\"#00e676\" class=\"node\">\n <circle cx=\"820\" cy=\"65\" r=\"4\"/><circle cx=\"820\" cy=\"165\" r=\"4\"/>\n <circle cx=\"940\" cy=\"55\" r=\"4\"/><circle cx=\"940\" cy=\"175\" r=\"4\"/>\n <circle cx=\"1060\" cy=\"75\" r=\"4\"/><circle cx=\"1060\" cy=\"155\" r=\"4\"/>\n</g>\n<circle cx=\"600\" cy=\"115\" r=\"5\" fill=\"#22d3ee\"/>\n<g fill=\"#a8bfce\" font-size=\"11\">\n <text x=\"38\" y=\"37\" fill=\"#fb7185\" letter-spacing=\"3\">CLINICAL SIGNAL</text>\n <text x=\"38\" y=\"60\">HEART / RHYTHM</text>\n <text x=\"1160\" y=\"37\" text-anchor=\"end\" fill=\"#00e676\">COMPUTATIONAL NETWORK</text>\n <text x=\"1160\" y=\"60\" text-anchor=\"end\">LOGIC / CONNECTION</text>\n <text x=\"600\" y=\"204\" text-anchor=\"middle\" fill=\"#22d3ee\">GEEK × DR. / ONE CONNECTED SYSTEM</text>\n</g>\n<rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\n</g>\n</svg>"},{"id":"vault-1796507929911-jsj0-15","name":"banner15.svg","title":"CHROMOSOME X — Geek × Dr.","bytes":2846,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Chromosome X, futuristic cytogenetic composition\">\n<title>CHROMOSOME X — Geek × Dr.</title>\n<defs>\n <linearGradient id=\"b9\" x2=\"1\" y2=\"1\"><stop stop-color=\"#030508\"/><stop offset=\"1\" stop-color=\"#13091d\"/></linearGradient>\n <linearGradient id=\"x9\"><stop stop-color=\"#a78bfa\"/><stop offset=\".5\" stop-color=\"#f472b6\"/><stop offset=\"1\" stop-color=\"#22d3ee\"/></linearGradient>\n <clipPath id=\"c9\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\n</defs>\n<style>\ntext{font-family:'Cascadia Code','JetBrains Mono',Consolas,monospace}\n.chrom{fill:none;stroke:url(#x9);stroke-width:8;stroke-linecap:round}\n.chrom2{fill:none;stroke:#a78bfa;stroke-width:2;stroke-linecap:round;opacity:.65}\n.move{animation:m9 5s ease-in-out infinite}\n.blink{animation:k9 3s ease-in-out infinite}\n@keyframes m9{50%{transform:translateY(-5px)}}\n@keyframes k9{50%{opacity:.25}}\n@media(prefers-reduced-motion:reduce){*{animation:none!important}}\n</style>\n<g clip-path=\"url(#c9)\">\n<rect width=\"1200\" height=\"230\" fill=\"url(#b9)\"/>\n\u003c!-- Karyotype columns -->\n<g stroke=\"#a78bfa\" opacity=\".2\">\n <path d=\"M270 35V195M930 35V195\"/>\n <path d=\"M250 35H290M250 195H290M910 35H950M910 195H950\"/>\n</g>\n<g transform=\"translate(600 0)\"><g class=\"move\">\n \u003c!-- Main chromosome -->\n <path class=\"chrom\" d=\"M-65 38C-65 65-20 88 0 115S65 165 65 192\"/>\n <path class=\"chrom\" d=\"M65 38C65 65 20 88 0 115S-65 165-65 192\"/>\n <path class=\"chrom2\" d=\"M-55 47L-25 74M55 47L25 74M-25 156L-55 183M25 156L55 183\"/>\n <path d=\"M-14 102L14 128M14 102L-14 128\" stroke=\"#fce7f3\" stroke-width=\"2\"/>\n <circle cx=\"0\" cy=\"115\" r=\"8\" fill=\"#f472b6\"/>\n</g></g>\n\u003c!-- Small chromosome pairs -->\n<g fill=\"none\" stroke=\"#a78bfa\" stroke-width=\"5\" stroke-linecap=\"round\" opacity=\".6\">\n <path d=\"M350 60L385 105L350 150M385 60L350 105L385 150\"/>\n <path d=\"M815 60L850 105L815 150M850 60L815 105L850 150\"/>\n</g>\n\u003c!-- Data markers -->\n<g fill=\"#22d3ee\" class=\"blink\">\n <circle cx=\"270\" cy=\"65\" r=\"3\"/><circle cx=\"270\" cy=\"115\" r=\"3\"/><circle cx=\"270\" cy=\"165\" r=\"3\"/>\n <circle cx=\"930\" cy=\"65\" r=\"3\"/><circle cx=\"930\" cy=\"115\" r=\"3\"/><circle cx=\"930\" cy=\"165\" r=\"3\"/>\n</g>\n<g fill=\"#c4b5fd\" font-size=\"11\">\n <text x=\"38\" y=\"42\" letter-spacing=\"3\" fill=\"#a78bfa\">CYTOGENETICS / GENOME</text>\n <text x=\"38\" y=\"72\">CELLULAR ARCHITECTURE</text>\n <text x=\"38\" y=\"94\">GENETIC INFORMATION</text>\n <text x=\"1160\" y=\"42\" text-anchor=\"end\" fill=\"#f472b6\">GEEK × DR.</text>\n <text x=\"1160\" y=\"72\" text-anchor=\"end\">CHROMOSOME STUDY</text>\n <text x=\"1160\" y=\"94\" text-anchor=\"end\">BIOLOGY / COMPUTATION</text>\n <text x=\"600\" y=\"218\" text-anchor=\"middle\" fill=\"#22d3ee\">LIFE / CODE / STRUCTURE</text>\n</g>\n<rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\n</g>\n</svg>"},{"id":"vault-1796507925277-ruw5-14","name":"banner14.svg","title":"AFTERGLOW — Geek × Dr.","bytes":2994,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Afterglow, cinematic canyon horizon and medical precision instrument\">\n<title>AFTERGLOW — Geek × Dr.</title>\n<defs>\n <linearGradient id=\"b10\" x2=\"0\" y2=\"1\"><stop stop-color=\"#030508\"/><stop offset=\"1\" stop-color=\"#11101b\"/></linearGradient>\n <linearGradient id=\"h10\" x2=\"1\"><stop stop-color=\"#fb923c\"/><stop offset=\".5\" stop-color=\"#fb7185\"/><stop offset=\"1\" stop-color=\"#38bdf8\"/></linearGradient>\n <radialGradient id=\"sun10\"><stop stop-color=\"#fb923c\" stop-opacity=\".28\"/><stop offset=\"1\" stop-color=\"#fb7185\" stop-opacity=\"0\"/></radialGradient>\n <clipPath id=\"c10\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\n</defs>\n<style>\ntext{font-family:'Cascadia Code','JetBrains Mono',Consolas,monospace}\n.ray{stroke-dasharray:3 8;animation:ray10 8s linear infinite}\n.instrument{transform-origin:600px 112px;animation:turn10 18s linear infinite}\n@keyframes ray10{to{stroke-dashoffset:-150}}\n@keyframes turn10{to{transform:rotate(360deg)}}\n@media(prefers-reduced-motion:reduce){*{animation:none!important}.ray{stroke-dasharray:none}}\n</style>\n<g clip-path=\"url(#c10)\">\n<rect width=\"1200\" height=\"230\" fill=\"url(#b10)\"/>\n<ellipse cx=\"600\" cy=\"128\" rx=\"370\" ry=\"145\" fill=\"url(#sun10)\"/>\n\u003c!-- Distant canyon silhouettes -->\n<path d=\"M0 170L100 130L190 154L280 100L370 160L450 137L550 170L650 145L750 165L850 105L950 155L1050 125L1200 170V230H0Z\" fill=\"#101522\"/>\n<path d=\"M0 188L160 165L300 190L430 155L600 190L770 155L920 187L1080 155L1200 185V230H0Z\" fill=\"#070d16\"/>\n<path d=\"M0 172Q300 155 600 173T1200 172\" stroke=\"url(#h10)\" fill=\"none\" opacity=\".8\" stroke-width=\"1.5\"/>\n\u003c!-- Sun -->\n<circle cx=\"600\" cy=\"112\" r=\"57\" fill=\"none\" stroke=\"#fb923c\" opacity=\".55\"/>\n<circle cx=\"600\" cy=\"112\" r=\"38\" fill=\"#fb923c\" opacity=\".08\"/>\n<g class=\"instrument\" fill=\"none\" stroke=\"url(#h10)\" opacity=\".75\">\n <circle cx=\"600\" cy=\"112\" r=\"79\" stroke-dasharray=\"2 8\"/>\n <path d=\"M600 24V44M600 180V200M512 112H532M668 112H688\"/>\n <path d=\"M540 52L552 64M660 160L672 172M660 64L672 52M540 172L552 160\"/>\n</g>\n\u003c!-- Precision instrument, stylised surgical probe -->\n<g transform=\"translate(600 112) rotate(45)\">\n <rect x=\"-5\" y=\"-85\" width=\"10\" height=\"95\" rx=\"4\" fill=\"#38bdf8\" opacity=\".22\" stroke=\"#67e8f9\"/>\n <path d=\"M-5 10L0 34L5 10\" fill=\"none\" stroke=\"#67e8f9\" stroke-width=\"2\"/>\n <path d=\"M-9 -70H9M-9 -62H9\" stroke=\"#fb923c\"/>\n</g>\n<g fill=\"#d8c5c2\" font-size=\"11\">\n <text x=\"38\" y=\"42\" fill=\"#fb923c\" letter-spacing=\"3\">AFTERGLOW / 010</text>\n <text x=\"38\" y=\"67\">BEYOND THE ORDINARY</text>\n <text x=\"38\" y=\"89\">CRAFT / PRECISION / PURPOSE</text>\n <text x=\"1160\" y=\"42\" text-anchor=\"end\" fill=\"#38bdf8\">GEEK × DR.</text>\n <text x=\"1160\" y=\"67\" text-anchor=\"end\">MEDICINE MEETS SYSTEMS</text>\n <text x=\"1160\" y=\"89\" text-anchor=\"end\">CANYON / AZURE / AMBER</text>\n</g>\n<rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\n</g>\n</svg>"},{"id":"vault-1796507908837-d8so-9","name":"banner9.svg","title":"SONOGRAPHIC — Geek × Dr.","bytes":4132,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Sonographic: an animated futuristic obstetric ultrasound display\">\r\n<title>SONOGRAPHIC — Geek × Dr.</title>\r\n<defs>\r\n  <linearGradient id=\"bg1\" x2=\"1\" y2=\"1\">\r\n    <stop stop-color=\"#030508\"/>\r\n    <stop offset=\"1\" stop-color=\"#0b1720\"/>\r\n  </linearGradient>\r\n  <linearGradient id=\"scan1\" x2=\"0\" y2=\"1\">\r\n    <stop stop-color=\"#22d3ee\" stop-opacity=\".02\"/>\r\n    <stop offset=\".5\" stop-color=\"#22d3ee\" stop-opacity=\".22\"/>\r\n    <stop offset=\"1\" stop-color=\"#10b981\" stop-opacity=\".04\"/>\r\n  </linearGradient>\r\n  <clipPath id=\"clip1\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\r\n</defs>\r\n<style>\r\n  text{font-family:'Cascadia Code','JetBrains Mono',Consolas,monospace}\r\n  .cyan{fill:none;stroke:#22d3ee}\r\n  .green{fill:none;stroke:#00e676}\r\n  .pulse{animation:pulse1 3s ease-in-out infinite}\r\n  .beam{animation:beam1 4s linear infinite}\r\n  .wave{stroke-dasharray:5 8;animation:wave1 12s linear infinite}\r\n  @keyframes pulse1{50%{opacity:.35}}\r\n  @keyframes beam1{from{transform:rotate(-35deg)}to{transform:rotate(35deg)}}\r\n  @keyframes wave1{to{stroke-dashoffset:-260}}\r\n  @media(prefers-reduced-motion:reduce){\r\n    *,*::before,*::after{animation:none!important}\r\n    .beam{display:none}\r\n    .wave{stroke-dasharray:none;stroke-dashoffset:0}\r\n  }\r\n</style>\r\n<g clip-path=\"url(#clip1)\">\r\n<rect width=\"1200\" height=\"230\" fill=\"url(#bg1)\"/>\r\n<circle cx=\"620\" cy=\"112\" r=\"155\" fill=\"#22d3ee\" opacity=\".035\"/>\r\n<g opacity=\".17\" stroke=\"#22d3ee\" stroke-width=\".7\">\r\n  <path d=\"M0 40H1200M0 80H1200M0 120H1200M0 160H1200M0 200H1200\"/>\r\n  <path d=\"M100 0V230M200 0V230M300 0V230M400 0V230M500 0V230M600 0V230M700 0V230M800 0V230M900 0V230M1000 0V230M1100 0V230\"/>\r\n</g>\r\n\u003c!-- Ultrasound sector -->\r\n<g transform=\"translate(610 20)\">\r\n  <path d=\"M-12 0L-195 180A260 260 0 0 0 195 180Z\" fill=\"#22d3ee\" opacity=\".035\" stroke=\"#22d3ee\" stroke-width=\"1.5\"/>\r\n  <path d=\"M-12 0L-195 180M-12 0L195 180\" stroke=\"#22d3ee\" opacity=\".5\"/>\r\n  <path d=\"M-145 145A190 190 0 0 0 145 145M-100 100A130 130 0 0 0 100 100M-50 50A65 65 0 0 0 50 50\" stroke=\"#22d3ee\" opacity=\".25\" fill=\"none\"/>\r\n  <g fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"2\">\r\n    <path d=\"M-12 55C-70 60-105 100-78 135S-24 155-6 129 10 95-12 85\"/>\r\n    <path d=\"M-8 85C25 55 75 85 70 115S30 145 20 125\"/>\r\n    <path d=\"M-50 125C-15 150 30 170 70 150\" opacity=\".7\"/>\r\n  </g>\r\n  <ellipse cx=\"0\" cy=\"118\" rx=\"42\" ry=\"55\" fill=\"#22d3ee\" opacity=\".045\"/>\r\n  <path d=\"M-12 87Q-36 75-35 110Q-40 135-13 146Q10 155 25 131Q45 100 15 91Q-5 80-12 87Z\" fill=\"#22d3ee\" opacity=\".14\" stroke=\"#67e8f9\" stroke-width=\"1.6\"/>\r\n  <circle cx=\"-18\" cy=\"104\" r=\"7\" fill=\"#67e8f9\" opacity=\".8\"/>\r\n  <path d=\"M-12 113Q8 117 8 136\" stroke=\"#67e8f9\" stroke-width=\"3\" fill=\"none\"/>\r\n  <path d=\"M-180 120L180 120\" stroke=\"#00e676\" opacity=\".4\" stroke-dasharray=\"3 7\"/>\r\n  <g class=\"beam\">\r\n    <path d=\"M-12 0L0 170\" stroke=\"#00e676\" stroke-width=\"2\" opacity=\".8\"/>\r\n    <path d=\"M-12 0L-30 170L0 170Z\" fill=\"#00e676\" opacity=\".08\"/>\r\n  </g>\r\n</g>\r\n\u003c!-- Left telemetry -->\r\n<g fill=\"#8ca5b8\" font-size=\"11\">\r\n  <text x=\"38\" y=\"42\" fill=\"#22d3ee\" font-size=\"12\" letter-spacing=\"3\">OBSTETRIC / IMAGING</text>\r\n  <text x=\"38\" y=\"76\">MODE  /  B-SCAN</text>\r\n  <text x=\"38\" y=\"96\">PROBE / SECTOR</text>\r\n  <text x=\"38\" y=\"116\">SIGNAL / ACTIVE</text>\r\n  <text x=\"38\" y=\"151\" fill=\"#00e676\">● LIVE SYSTEM</text>\r\n  <text x=\"38\" y=\"180\" opacity=\".65\">PRECISION IN EVERY FRAME</text>\r\n</g>\r\n<g stroke=\"#22d3ee\" opacity=\".7\">\r\n  <path d=\"M38 128H170M38 134H120\"/>\r\n</g>\r\n\u003c!-- Right telemetry -->\r\n<g fill=\"#8ca5b8\" font-size=\"11\" text-anchor=\"end\">\r\n  <text x=\"1160\" y=\"45\" fill=\"#22d3ee\" letter-spacing=\"2\">GEEK × DR.</text>\r\n  <text x=\"1160\" y=\"80\">ULTRASOUND</text>\r\n  <text x=\"1160\" y=\"100\">OB / GYN</text>\r\n  <text x=\"1160\" y=\"120\">DIAGNOSTIC INTERFACE</text>\r\n  <text x=\"1160\" y=\"190\" fill=\"#00e676\">SYSTEM 001</text>\r\n</g>\r\n<path d=\"M38 210H1160\" stroke=\"#22d3ee\" opacity=\".3\"/>\r\n<rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\r\n</g>\r\n</svg>"},{"id":"vault-1796507908838-5u78-10","name":"banner10.svg","title":"THE SURGICAL BLUEPRINT — Geek × Dr.","bytes":3459,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Surgical blueprint, anatomical uterus engineering illustration\">\r\n<title>THE SURGICAL BLUEPRINT — Geek × Dr.</title>\r\n<defs>\r\n <linearGradient id=\"bg2\" x2=\"1\" y2=\"1\"><stop stop-color=\"#030508\"/><stop offset=\"1\" stop-color=\"#160b18\"/></linearGradient>\r\n <radialGradient id=\"glow2\"><stop stop-color=\"#fb7185\" stop-opacity=\".18\"/><stop offset=\"1\" stop-color=\"#fb7185\" stop-opacity=\"0\"/></radialGradient>\r\n <clipPath id=\"clip2\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\r\n</defs>\r\n<style>\r\ntext{font-family:'Cascadia Code','JetBrains Mono',Consolas,monospace}\r\n.anatomy{fill:#fb7185;fill-opacity:.09;stroke:#fb7185;stroke-width:2.4;stroke-linejoin:round}\r\n.guide{stroke:#a78bfa;stroke-width:1;fill:none;opacity:.65}\r\n.pulse{animation:pulse2 4s ease-in-out infinite}\r\n.rotate{transform-origin:600px 115px;animation:rotate2 24s linear infinite}\r\n@keyframes pulse2{50%{opacity:.35}}\r\n@keyframes rotate2{to{transform:rotate(360deg)}}\r\n@media(prefers-reduced-motion:reduce){*{animation:none!important}}\r\n</style>\r\n<g clip-path=\"url(#clip2)\">\r\n<rect width=\"1200\" height=\"230\" fill=\"url(#bg2)\"/>\r\n<ellipse cx=\"600\" cy=\"115\" rx=\"300\" ry=\"130\" fill=\"url(#glow2)\"/>\r\n<g class=\"guide\" opacity=\".2\">\r\n <path d=\"M0 115H1200M600 0V230\"/>\r\n <circle cx=\"600\" cy=\"115\" r=\"100\" stroke-dasharray=\"3 7\"/>\r\n <circle cx=\"600\" cy=\"115\" r=\"130\" stroke-dasharray=\"2 9\"/>\r\n</g>\r\n\u003c!-- Central anatomy -->\r\n<g transform=\"translate(600 110)\">\r\n <path class=\"anatomy\" d=\"M-35 -48C-58 -55-76 -40-83 -20L-115 -39Q-130 -47-140 -33Q-148 -20-130 -10L-83 15Q-70 42-45 52Q-28 62-20 90L-14 104L14 104L20 90Q28 62 45 52Q70 42 83 15L130 -10Q148 -20 140 -33Q130 -47 115 -39L83 -20Q58 -55 35 -48Q0 -64-35 -48Z\"/>\r\n <path d=\"M-48 -40Q0 -65 48 -40Q65 -10 48 25Q20 52 0 46Q-20 52-48 25Q-65 -10-48 -40Z\" fill=\"#fb7185\" opacity=\".11\" stroke=\"#fda4af\" stroke-width=\"1.4\"/>\r\n <path d=\"M0 46V96M-83 15L-135 -18M83 15L135 -18\" fill=\"none\" stroke=\"#fda4af\" stroke-width=\"2\"/>\r\n <path d=\"M-15 48Q0 68 15 48\" fill=\"none\" stroke=\"#fda4af\"/>\r\n <g fill=\"#f472b6\"><circle cx=\"-139\" cy=\"-33\" r=\"3\"/><circle cx=\"139\" cy=\"-33\" r=\"3\"/><circle cx=\"0\" cy=\"103\" r=\"3\"/></g>\r\n</g>\r\n\u003c!-- Measurement geometry -->\r\n<g class=\"guide\">\r\n <path d=\"M440 35V195M760 35V195M440 35H455M440 195H455M745 35H760M745 195H760\"/>\r\n <path d=\"M420 110H780\" stroke-dasharray=\"3 5\"/>\r\n <path d=\"M500 20L520 40M700 20L680 40M500 210L520 190M700 210L680 190\"/>\r\n</g>\r\n<g class=\"rotate\" fill=\"none\" stroke=\"#fb7185\" opacity=\".35\">\r\n <circle cx=\"600\" cy=\"115\" r=\"85\" stroke-dasharray=\"2 9\"/>\r\n <circle cx=\"600\" cy=\"115\" r=\"110\" stroke-dasharray=\"1 12\"/>\r\n</g>\r\n\u003c!-- Callout connectors -->\r\n<g fill=\"none\" stroke=\"#fb7185\" opacity=\".7\">\r\n <path d=\"M465 76H330L300 55H180\"/>\r\n <path d=\"M735 76H870L900 55H1020\"/>\r\n <path d=\"M600 205V215H850\"/>\r\n</g>\r\n<g fill=\"#fda4af\" font-size=\"11\">\r\n <text x=\"38\" y=\"42\" letter-spacing=\"3\">OBSTETRICS / GYNAECOLOGY</text>\r\n <text x=\"38\" y=\"65\" fill=\"#a78bfa\">ANATOMY / REFERENCE</text>\r\n <text x=\"930\" y=\"42\">SURGICAL PRECISION</text>\r\n <text x=\"930\" y=\"65\" fill=\"#a78bfa\">STRUCTURE / FUNCTION</text>\r\n <text x=\"600\" y=\"222\" text-anchor=\"middle\">GEEK × DR.</text>\r\n</g>\r\n<g class=\"pulse\" fill=\"#fb7185\">\r\n <circle cx=\"300\" cy=\"55\" r=\"3\"/><circle cx=\"900\" cy=\"55\" r=\"3\"/>\r\n</g>\r\n<rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\r\n</g>\r\n</svg>"},{"id":"vault-1796507908838-h6dl-11","name":"banner11.svg","title":"BIOLOGICAL ALGORITHM — Geek × Dr.","bytes":2993,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Biological algorithm, animated DNA helix and circuits\">\r\n<title>BIOLOGICAL ALGORITHM — Geek × Dr.</title>\r\n<defs>\r\n <linearGradient id=\"bg3\" x2=\"1\" y2=\"1\"><stop stop-color=\"#030508\"/><stop offset=\"1\" stop-color=\"#061916\"/></linearGradient>\r\n <linearGradient id=\"dna3\"><stop stop-color=\"#22d3ee\"/><stop offset=\".5\" stop-color=\"#00e676\"/><stop offset=\"1\" stop-color=\"#a78bfa\"/></linearGradient>\r\n <clipPath id=\"clip3\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\r\n</defs>\r\n<style>\r\ntext{font-family:'Cascadia Code','JetBrains Mono',Consolas,monospace}\r\n.helix{fill:none;stroke-width:3;stroke-linecap:round}\r\n.dash{stroke-dasharray:7 7;animation:dash3 8s linear infinite}\r\n.glow{animation:glow3 3s ease-in-out infinite}\r\n@keyframes dash3{to{stroke-dashoffset:-200}}\r\n@keyframes glow3{50%{opacity:.35}}\r\n@media(prefers-reduced-motion:reduce){*{animation:none!important}.dash{stroke-dasharray:none}}\r\n</style>\r\n<g clip-path=\"url(#clip3)\">\r\n<rect width=\"1200\" height=\"230\" fill=\"url(#bg3)\"/>\r\n<g stroke=\"#00e676\" stroke-width=\"1\" fill=\"none\" opacity=\".18\">\r\n <path d=\"M0 45H300V85H400M0 185H260V145H400\"/>\r\n <path d=\"M1200 45H900V85H800M1200 185H940V145H800\"/>\r\n <path d=\"M40 45V20H100M1100 185V210H1040\"/>\r\n</g>\r\n\u003c!-- Circuit nodes -->\r\n<g fill=\"#00e676\">\r\n <circle cx=\"300\" cy=\"85\" r=\"3\"/><circle cx=\"260\" cy=\"145\" r=\"3\"/>\r\n <circle cx=\"900\" cy=\"85\" r=\"3\"/><circle cx=\"940\" cy=\"145\" r=\"3\"/>\r\n</g>\r\n\u003c!-- DNA helix -->\r\n<g transform=\"translate(600 115)\">\r\n <path d=\"M0 -95C140 -65 140 -20 0 0S-140 65 0 95\" class=\"helix\" stroke=\"#22d3ee\"/>\r\n <path d=\"M0 -95C-140 -65-140 -20 0 0S140 65 0 95\" class=\"helix\" stroke=\"#00e676\"/>\r\n <g class=\"dash\" stroke=\"url(#dna3)\" stroke-width=\"2\">\r\n  <path d=\"M-55 -76H55M-103 -51H103M-119 -24H119M-95 0H95M-119 24H119M-103 51H103M-55 76H55\"/>\r\n </g>\r\n <g fill=\"#22d3ee\">\r\n  <circle cx=\"0\" cy=\"-95\" r=\"4\"/><circle cx=\"0\" cy=\"95\" r=\"4\"/>\r\n </g>\r\n</g>\r\n\u003c!-- Floating molecular nodes -->\r\n<g fill=\"none\" stroke=\"#22d3ee\" opacity=\".65\">\r\n <path d=\"M390 80L425 60L460 80L495 60M705 150L740 130L775 150L810 130\"/>\r\n</g>\r\n<g fill=\"#00e676\">\r\n <circle cx=\"425\" cy=\"60\" r=\"4\"/><circle cx=\"460\" cy=\"80\" r=\"4\"/><circle cx=\"740\" cy=\"130\" r=\"4\"/>\r\n</g>\r\n<g fill=\"#b5c8d3\" font-size=\"11\">\r\n <text x=\"38\" y=\"45\" fill=\"#22d3ee\" letter-spacing=\"3\">BIOLOGY / CODE</text>\r\n <text x=\"38\" y=\"72\">GENETIC ARCHITECTURE</text>\r\n <text x=\"38\" y=\"95\">LIFE / LOGIC / SYSTEMS</text>\r\n <text x=\"1160\" y=\"45\" text-anchor=\"end\" fill=\"#00e676\">GEEK × DR.</text>\r\n <text x=\"1160\" y=\"72\" text-anchor=\"end\">MOLECULAR INTERFACE</text>\r\n <text x=\"1160\" y=\"95\" text-anchor=\"end\">VERSION 001</text>\r\n</g>\r\n<g class=\"glow\" fill=\"#00e676\"><circle cx=\"38\" cy=\"180\" r=\"3\"/><circle cx=\"1160\" cy=\"180\" r=\"3\"/></g>\r\n<path d=\"M38 202H1160\" stroke=\"#22d3ee\" opacity=\".25\"/>\r\n<rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\r\n</g>\r\n</svg>"},{"id":"vault-1796507908838-fzay-12","name":"banner12.svg","title":"ZERO-BLOAT SURGERY — Geek × Dr.","bytes":3147,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Zero bloat surgery, neon scalpel and branching digital graph\">\r\n<title>ZERO-BLOAT SURGERY — Geek × Dr.</title>\r\n<defs>\r\n <linearGradient id=\"bg4\" x2=\"1\" y2=\"1\"><stop stop-color=\"#030508\"/><stop offset=\"1\" stop-color=\"#09151d\"/></linearGradient>\r\n <linearGradient id=\"blade4\" x2=\"1\" y2=\"1\"><stop stop-color=\"#e0f2fe\"/><stop offset=\".5\" stop-color=\"#22d3ee\"/><stop offset=\"1\" stop-color=\"#00e676\"/></linearGradient>\r\n <clipPath id=\"clip4\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\r\n</defs>\r\n<style>\r\ntext{font-family:'Cascadia Code','JetBrains Mono',Consolas,monospace}\r\n.graph{fill:none;stroke:#10b981;stroke-width:2}\r\n.trace{stroke-dasharray:6 10;animation:trace4 8s linear infinite}\r\n.cut{animation:cut4 4s ease-in-out infinite}\r\n@keyframes trace4{to{stroke-dashoffset:-200}}\r\n@keyframes cut4{50%{opacity:.4}}\r\n@media(prefers-reduced-motion:reduce){*{animation:none!important}.trace{stroke-dasharray:none}}\r\n</style>\r\n<g clip-path=\"url(#clip4)\">\r\n<rect width=\"1200\" height=\"230\" fill=\"url(#bg4)\"/>\r\n\u003c!-- Network -->\r\n<g class=\"graph\">\r\n <path d=\"M100 115H330L410 55H520M330 115L410 175H520\"/>\r\n <path d=\"M680 55H790L870 115H1100M680 175H790L870 115\"/>\r\n <path d=\"M180 115V45H250M180 115V185H250\"/>\r\n <path d=\"M1020 115V45H950M1020 115V185H950\"/>\r\n</g>\r\n<g class=\"trace\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2\">\r\n <path d=\"M100 115H330L410 55H520\"/>\r\n <path d=\"M680 175H790L870 115H1100\"/>\r\n</g>\r\n\u003c!-- Nodes -->\r\n<g fill=\"#00e676\">\r\n <circle cx=\"100\" cy=\"115\" r=\"5\"/><circle cx=\"330\" cy=\"115\" r=\"5\"/>\r\n <circle cx=\"410\" cy=\"55\" r=\"5\"/><circle cx=\"410\" cy=\"175\" r=\"5\"/>\r\n <circle cx=\"520\" cy=\"55\" r=\"5\"/><circle cx=\"520\" cy=\"175\" r=\"5\"/>\r\n <circle cx=\"680\" cy=\"55\" r=\"5\"/><circle cx=\"680\" cy=\"175\" r=\"5\"/>\r\n <circle cx=\"870\" cy=\"115\" r=\"5\"/><circle cx=\"1100\" cy=\"115\" r=\"5\"/>\r\n</g>\r\n\u003c!-- Central scalpel -->\r\n<g transform=\"translate(600 115) rotate(-35)\">\r\n <path d=\"M-15 -88L15 -88L15 45L0 88L-15 45Z\" fill=\"url(#blade4)\" opacity=\".16\" stroke=\"#22d3ee\" stroke-width=\"2\"/>\r\n <path d=\"M-15 -88L15 -88L15 45L0 88L-15 45Z\" fill=\"none\" stroke=\"#e0f2fe\" stroke-width=\"2\"/>\r\n <path d=\"M-15 -50H15M-15 -38H15M-15 -26H15\" stroke=\"#22d3ee\" opacity=\".7\"/>\r\n <path d=\"M0 -88V88\" stroke=\"#00e676\" opacity=\".5\" stroke-dasharray=\"3 5\"/>\r\n</g>\r\n<g class=\"cut\" stroke=\"#22d3ee\" stroke-width=\"2\">\r\n <path d=\"M530 115H670\" stroke-dasharray=\"3 5\"/>\r\n <circle cx=\"600\" cy=\"115\" r=\"65\" fill=\"none\" opacity=\".3\"/>\r\n</g>\r\n<g fill=\"#a8c2cf\" font-size=\"11\">\r\n <text x=\"38\" y=\"37\" fill=\"#00e676\" letter-spacing=\"3\">GIT / SYSTEMS</text>\r\n <text x=\"38\" y=\"58\">CLEAN HISTORY</text>\r\n <text x=\"38\" y=\"77\">ZERO TRACKERS</text>\r\n <text x=\"1160\" y=\"37\" text-anchor=\"end\" fill=\"#22d3ee\">GEEK × DR.</text>\r\n <text x=\"1160\" y=\"58\" text-anchor=\"end\">LESS BLOAT</text>\r\n <text x=\"1160\" y=\"77\" text-anchor=\"end\">MORE PRECISION</text>\r\n <text x=\"600\" y=\"215\" text-anchor=\"middle\" fill=\"#00e676\">CUT COMPLEXITY. KEEP FUNCTION.</text>\r\n</g>\r\n<rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\r\n</g>\r\n</svg>"},{"id":"vault-1796507908838-0ogl-13","name":"banner13.svg","title":"CANYON PROTOCOL — Geek × Dr.","bytes":2858,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Canyon protocol, warm sunset and blue digital horizon\">\r\n<title>CANYON PROTOCOL — Geek × Dr.</title>\r\n<defs>\r\n <linearGradient id=\"bg5\" x2=\"1\" y2=\"1\"><stop stop-color=\"#030508\"/><stop offset=\".55\" stop-color=\"#11101a\"/><stop offset=\"1\" stop-color=\"#061521\"/></linearGradient>\r\n <linearGradient id=\"horizon5\" x1=\"0\" x2=\"1\">\r\n  <stop stop-color=\"#fb923c\"/><stop offset=\".45\" stop-color=\"#fb7185\"/><stop offset=\"1\" stop-color=\"#38bdf8\"/>\r\n </linearGradient>\r\n <radialGradient id=\"sun5\"><stop stop-color=\"#fbbf24\" stop-opacity=\".3\"/><stop offset=\"1\" stop-color=\"#fb7185\" stop-opacity=\"0\"/></radialGradient>\r\n <clipPath id=\"clip5\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\r\n</defs>\r\n<style>\r\ntext{font-family:'Cascadia Code','JetBrains Mono',Consolas,monospace}\r\n.wave{fill:none;stroke:url(#horizon5);stroke-width:2}\r\n.drift{stroke-dasharray:8 12;animation:drift5 14s linear infinite}\r\n.sun{animation:sun5 5s ease-in-out infinite}\r\n@keyframes drift5{to{stroke-dashoffset:-300}}\r\n@keyframes sun5{50%{opacity:.4}}\r\n@media(prefers-reduced-motion:reduce){*{animation:none!important}.drift{stroke-dasharray:none}}\r\n</style>\r\n<g clip-path=\"url(#clip5)\">\r\n<rect width=\"1200\" height=\"230\" fill=\"url(#bg5)\"/>\r\n<ellipse cx=\"600\" cy=\"125\" rx=\"390\" ry=\"130\" fill=\"url(#sun5)\"/>\r\n\u003c!-- Horizon -->\r\n<circle class=\"sun\" cx=\"600\" cy=\"108\" r=\"65\" fill=\"none\" stroke=\"#fb923c\" stroke-width=\"1.5\" opacity=\".65\"/>\r\n<circle cx=\"600\" cy=\"108\" r=\"43\" fill=\"#fb923c\" opacity=\".08\"/>\r\n<path d=\"M0 160Q220 120 400 155T800 150T1200 155\" class=\"wave\"/>\r\n<path d=\"M0 175Q220 135 400 170T800 165T1200 170\" class=\"wave drift\" opacity=\".6\"/>\r\n<path d=\"M0 190Q220 150 400 185T800 180T1200 185\" class=\"wave drift\" opacity=\".3\"/>\r\n\u003c!-- Vertical data rays -->\r\n<g stroke=\"url(#horizon5)\" opacity=\".35\">\r\n <path d=\"M250 65V185M350 48V172M850 48V172M950 65V185\"/>\r\n</g>\r\n\u003c!-- Telemetry -->\r\n<g fill=\"#d5c6c5\" font-size=\"11\">\r\n <text x=\"38\" y=\"43\" fill=\"#fb923c\" letter-spacing=\"3\">CANYON / PROTOCOL</text>\r\n <text x=\"38\" y=\"65\">MEDICINE × TECHNOLOGY</text>\r\n <text x=\"38\" y=\"86\">LOCAL-FIRST / HUMAN-CENTRED</text>\r\n <text x=\"1160\" y=\"43\" fill=\"#38bdf8\" text-anchor=\"end\">GEEK × DR.</text>\r\n <text x=\"1160\" y=\"65\" text-anchor=\"end\">GUWAHATI / INDIA</text>\r\n <text x=\"1160\" y=\"86\" text-anchor=\"end\">BUILD WITH PURPOSE</text>\r\n</g>\r\n\u003c!-- Central markers -->\r\n<g fill=\"none\" stroke=\"url(#horizon5)\">\r\n <circle cx=\"600\" cy=\"108\" r=\"78\" stroke-dasharray=\"2 9\"/>\r\n <path d=\"M600 18V48M600 168V198M510 108H540M660 108H690\"/>\r\n</g>\r\n<g fill=\"#fbbf24\">\r\n <circle cx=\"600\" cy=\"108\" r=\"3\"/>\r\n <circle cx=\"510\" cy=\"108\" r=\"2\"/>\r\n <circle cx=\"690\" cy=\"108\" r=\"2\"/>\r\n</g>\r\n<rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\r\n</g>\r\n</svg>"},{"id":"vault-1796507897488-nejl-8","name":"banner8.svg","title":"Dr. Rishabh Kumar Mahato - Geek x Dr.","bytes":11455,"width":"1200","height":"320","viewBox":"0 0 1200 320","hasBlurFilter":true,"hasReducedMotion":false,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"320\" viewBox=\"0 0 1200 320\" role=\"img\" aria-label=\"Dr. Rishabh Kumar Mahato - Geek x Dr. GitHub Profile Banner\">\n  <title>Dr. Rishabh Kumar Mahato - Geek x Dr.</title>\n  <defs>\n    <linearGradient id=\"bgGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#05070a\"/>\n      <stop offset=\"55%\" stop-color=\"#0a0e14\"/>\n      <stop offset=\"100%\" stop-color=\"#0d131c\"/>\n    </linearGradient>\n\n    <linearGradient id=\"beamGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#10b981\" stop-opacity=\"0\"/>\n      <stop offset=\"35%\" stop-color=\"#10b981\" stop-opacity=\"0.95\"/>\n      <stop offset=\"65%\" stop-color=\"#38bdf8\" stop-opacity=\"0.95\"/>\n      <stop offset=\"100%\" stop-color=\"#38bdf8\" stop-opacity=\"0\"/>\n    </linearGradient>\n\n    <linearGradient id=\"titleGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#ffffff\"/>\n      <stop offset=\"72%\" stop-color=\"#e6edf3\"/>\n      <stop offset=\"100%\" stop-color=\"#a5d6ff\"/>\n    </linearGradient>\n\n    <linearGradient id=\"accentBarGrad\" x1=\"0%\" y1=\"0%\" x2=\"0%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#00e676\"/>\n      <stop offset=\"55%\" stop-color=\"#10b981\"/>\n      <stop offset=\"100%\" stop-color=\"#38bdf8\"/>\n    </linearGradient>\n\n    <linearGradient id=\"waveGrad\" x1=\"812\" y1=\"0\" x2=\"1128\" y2=\"0\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#00e676\"/>\n      <stop offset=\"46%\" stop-color=\"#10b981\"/>\n      <stop offset=\"58%\" stop-color=\"#22d3ee\"/>\n      <stop offset=\"100%\" stop-color=\"#38bdf8\"/>\n    </linearGradient>\n\n    <radialGradient id=\"ambientEmerald\" cx=\"79%\" cy=\"48%\" r=\"42%\">\n      <stop offset=\"0%\" stop-color=\"#10b981\" stop-opacity=\"0.16\"/>\n      <stop offset=\"55%\" stop-color=\"#38bdf8\" stop-opacity=\"0.06\"/>\n      <stop offset=\"100%\" stop-color=\"#05070a\" stop-opacity=\"0\"/>\n    </radialGradient>\n\n    <radialGradient id=\"ambientTop\" cx=\"18%\" cy=\"12%\" r=\"45%\">\n      <stop offset=\"0%\" stop-color=\"#38bdf8\" stop-opacity=\"0.08\"/>\n      <stop offset=\"100%\" stop-color=\"#05070a\" stop-opacity=\"0\"/>\n    </radialGradient>\n\n    <pattern id=\"dotGrid\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\">\n      <circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"#30363d\" opacity=\"0.38\"/>\n    </pattern>\n\n    <pattern id=\"scopeGrid\" width=\"16\" height=\"16\" patternUnits=\"userSpaceOnUse\">\n      <path d=\"M 16 0 L 0 0 0 16\" fill=\"none\" stroke=\"#1f2937\" stroke-width=\"0.7\" opacity=\"0.55\"/>\n    </pattern>\n\n    <filter id=\"glow\" x=\"-20%\" y=\"-40%\" width=\"140%\" height=\"180%\">\n      <feGaussianBlur stdDeviation=\"3.2\" result=\"blur\"/>\n      <feMerge>\n        <feMergeNode in=\"blur\"/>\n        <feMergeNode in=\"SourceGraphic\"/>\n      </feMerge>\n    </filter>\n\n    <clipPath id=\"bannerClip\">\n      <rect x=\"1\" y=\"1\" width=\"1198\" height=\"318\" rx=\"18\"/>\n    </clipPath>\n\n    <clipPath id=\"scopeClip\">\n      <rect x=\"812\" y=\"84\" width=\"316\" height=\"114\" rx=\"8\"/>\n    </clipPath>\n  </defs>\n\n  <style>\n    @keyframes blink {\n      0%, 49% { opacity: 1; }\n      50%, 100% { opacity: 0; }\n    }\n    .cursor {\n      animation: blink 1.1s steps(1, end) infinite;\n    }\n\n    @keyframes ping {\n      0% { transform: scale(1); opacity: 0.75; }\n      75%, 100% { transform: scale(2.5); opacity: 0; }\n    }\n    .ping-ring {\n      animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;\n    }\n\n    @keyframes waveSweep {\n      0% {\n        stroke-dashoffset: 240;\n        opacity: 0.25;\n      }\n      10% {\n        opacity: 1;\n      }\n      85% {\n        opacity: 1;\n      }\n      100% {\n        stroke-dashoffset: -768;\n        opacity: 0.15;\n      }\n    }\n    .wave-active {\n      stroke-dasharray: 240 768;\n      stroke-dashoffset: 240;\n      animation: waveSweep 3.2s linear infinite;\n    }\n\n    @keyframes beamSlide {\n      0% { transform: translateX(-420px); }\n      100% { transform: translateX(1320px); }\n    }\n    .beam {\n      animation: beamSlide 5.5s ease-in-out infinite;\n    }\n\n    @keyframes liveFade {\n      0%, 100% { opacity: 1; }\n      50% { opacity: 0.3; }\n    }\n    .live-dot {\n      animation: liveFade 1.8s ease-in-out infinite;\n    }\n  </style>\n\n  <g clip-path=\"url(#bannerClip)\">\n    <rect x=\"0\" y=\"0\" width=\"1200\" height=\"320\" fill=\"url(#bgGrad)\"/>\n    <rect x=\"0\" y=\"0\" width=\"1200\" height=\"320\" fill=\"url(#dotGrid)\"/>\n    <rect x=\"0\" y=\"0\" width=\"1200\" height=\"320\" fill=\"url(#ambientEmerald)\"/>\n    <rect x=\"0\" y=\"0\" width=\"1200\" height=\"320\" fill=\"url(#ambientTop)\"/>\n\n    <rect class=\"beam\" x=\"0\" y=\"0\" width=\"360\" height=\"2.5\" fill=\"url(#beamGrad)\"/>\n    <rect x=\"34\" y=\"46\" width=\"3\" height=\"226\" rx=\"1.5\" fill=\"url(#accentBarGrad)\" opacity=\"0.8\"/>\n\n    \u003c!-- LEFT HERO BILLBOARD -->\n    <g>\n      <rect x=\"56\" y=\"46\" width=\"144\" height=\"30\" rx=\"15\" fill=\"#0d1f18\" stroke=\"#10b981\" stroke-opacity=\"0.45\" stroke-width=\"1\"/>\n      <g transform=\"translate(74, 61)\">\n        <circle class=\"ping-ring\" cx=\"0\" cy=\"0\" r=\"4.2\" fill=\"#10b981\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"3.8\" fill=\"#00e676\" filter=\"url(#glow)\"/>\n      </g>\n      <text x=\"89\" y=\"65.5\" font-family=\"Cascadia Code, JetBrains Mono, Consolas, ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"12.5\" font-weight=\"700\" fill=\"#d1fae5\" letter-spacing=\"1.2\">GEEK × DR.</text>\n\n      <rect x=\"210\" y=\"46\" width=\"122\" height=\"30\" rx=\"15\" fill=\"#11161f\" stroke=\"#30363d\" stroke-width=\"1\"/>\n      <text x=\"271\" y=\"65.5\" text-anchor=\"middle\" font-family=\"Cascadia Code, JetBrains Mono, Consolas, ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"12.5\" font-weight=\"500\" fill=\"#8b949e\" letter-spacing=\"0.4\">@rishabhkrm</text>\n    </g>\n\n    <text x=\"56\" y=\"138\" font-family=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif\" font-size=\"44\" font-weight=\"700\" fill=\"url(#titleGrad)\" letter-spacing=\"-0.8\">Dr. Rishabh Kumar Mahato</text>\n\n    <text x=\"56\" y=\"176\" font-family=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif\" font-size=\"18.5\" font-weight=\"500\" fill=\"#c9d1d9\">\n      MBBS Physician<tspan fill=\"#10b981\" font-weight=\"700\">  ·  </tspan>Minimalist Builder<tspan fill=\"#38bdf8\" font-weight=\"700\">  ·  </tspan>Offline-First &amp; FOSS\n    </text>\n\n    <text x=\"56\" y=\"206\" font-family=\"-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif\" font-size=\"14.5\" font-weight=\"400\" fill=\"#8b949e\">\n      Building lean, practical tools &amp; scripts to strip away everyday digital friction.\n    </text>\n\n    <g>\n      <rect x=\"56\" y=\"232\" width=\"676\" height=\"40\" rx=\"9\" fill=\"#090d13\" stroke=\"#21262d\" stroke-width=\"1\"/>\n      <circle cx=\"690\" cy=\"252\" r=\"3.2\" fill=\"#30363d\"/>\n      <circle cx=\"702\" cy=\"252\" r=\"3.2\" fill=\"#30363d\"/>\n      <circle cx=\"714\" cy=\"252\" r=\"3.2\" fill=\"#10b981\" opacity=\"0.75\"/>\n\n      <text x=\"72\" y=\"257\" font-family=\"Cascadia Code, JetBrains Mono, Consolas, ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"13.5\">\n        <tspan fill=\"#00e676\" font-weight=\"700\">&gt;</tspan>\n        <tspan fill=\"#38bdf8\"> ~/rishabhkrm</tspan>\n        <tspan fill=\"#6e7681\"> $ </tspan>\n        <tspan fill=\"#e6edf3\">build --minimal --foss --zero-bloat</tspan>\n        <tspan class=\"cursor\" fill=\"#00e676\"> _</tspan>\n      </text>\n    </g>\n\n    \u003c!-- RIGHT HUD MONITOR CARD -->\n    <g>\n      <rect x=\"796\" y=\"44\" width=\"348\" height=\"232\" rx=\"14\" fill=\"#090d13\" fill-opacity=\"0.94\" stroke=\"#21262d\" stroke-width=\"1.2\"/>\n\n      <circle class=\"live-dot\" cx=\"816\" cy=\"64\" r=\"3.5\" fill=\"#00e676\"/>\n      <text x=\"828\" y=\"68\" font-family=\"Cascadia Code, JetBrains Mono, Consolas, ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"11\" font-weight=\"600\" fill=\"#8b949e\" letter-spacing=\"1.2\">SIGNAL // LIVE</text>\n      <text x=\"1126\" y=\"68\" text-anchor=\"end\" font-family=\"Cascadia Code, JetBrains Mono, Consolas, ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"11\" font-weight=\"600\" fill=\"#38bdf8\" letter-spacing=\"0.6\">ECG → CODE</text>\n\n      <rect x=\"812\" y=\"84\" width=\"316\" height=\"114\" rx=\"8\" fill=\"#05080d\" stroke=\"#1b2430\" stroke-width=\"1\"/>\n      <g clip-path=\"url(#scopeClip)\">\n        <rect x=\"812\" y=\"84\" width=\"316\" height=\"114\" fill=\"url(#scopeGrid)\"/>\n        <line x1=\"958\" y1=\"84\" x2=\"958\" y2=\"198\" stroke=\"#30363d\" stroke-width=\"1\" stroke-dasharray=\"3 4\" opacity=\"0.5\"/>\n        <line x1=\"812\" y1=\"146\" x2=\"1128\" y2=\"146\" stroke=\"#1f2937\" stroke-width=\"1\" opacity=\"0.6\"/>\n\n        <path d=\"M 812 146 L 840 146 Q 848 134 856 146 L 866 146 L 872 155 L 882 95 L 891 179 L 898 146 L 910 146 Q 922 126 934 146 L 958 146 L 958 118 L 982 118 L 982 164 L 1004 164 L 1004 118 L 1020 118 L 1020 146 L 1040 146 L 1040 118 L 1072 118 L 1072 164 L 1094 164 L 1094 146 L 1128 146\" fill=\"none\" stroke=\"url(#waveGrad)\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.24\"/>\n        <path class=\"wave-active\" d=\"M 812 146 L 840 146 Q 848 134 856 146 L 866 146 L 872 155 L 882 95 L 891 179 L 898 146 L 910 146 Q 922 126 934 146 L 958 146 L 958 118 L 982 118 L 982 164 L 1004 164 L 1004 118 L 1020 118 L 1020 146 L 1040 146 L 1040 118 L 1072 118 L 1072 164 L 1094 164 L 1094 146 L 1128 146\" fill=\"none\" stroke=\"url(#waveGrad)\" stroke-width=\"2.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" filter=\"url(#glow)\"/>\n\n        <text x=\"822\" y=\"190\" font-family=\"Cascadia Code, JetBrains Mono, Consolas, ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"9.5\" font-weight=\"600\" fill=\"#10b981\" opacity=\"0.9\">72 BPM</text>\n        <text x=\"1118\" y=\"190\" text-anchor=\"end\" font-family=\"Cascadia Code, JetBrains Mono, Consolas, ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"9.5\" font-weight=\"600\" fill=\"#38bdf8\" opacity=\"0.9\">0101 // CLI</text>\n      </g>\n\n      <rect x=\"812\" y=\"210\" width=\"98\" height=\"50\" rx=\"8\" fill=\"#0d121a\" stroke=\"#1e2631\" stroke-width=\"1\"/>\n      <text x=\"861\" y=\"228\" text-anchor=\"middle\" font-family=\"Cascadia Code, JetBrains Mono, Consolas, ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"9.5\" fill=\"#6e7681\" letter-spacing=\"1.2\">ROLE</text>\n      <text x=\"861\" y=\"248\" text-anchor=\"middle\" font-family=\"Cascadia Code, JetBrains Mono, Consolas, ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"13.5\" font-weight=\"700\" fill=\"#e6edf3\">MBBS</text>\n\n      <rect x=\"921\" y=\"210\" width=\"98\" height=\"50\" rx=\"8\" fill=\"#0d121a\" stroke=\"#1e2631\" stroke-width=\"1\"/>\n      <text x=\"970\" y=\"228\" text-anchor=\"middle\" font-family=\"Cascadia Code, JetBrains Mono, Consolas, ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"9.5\" fill=\"#6e7681\" letter-spacing=\"1.2\">ETHOS</text>\n      <text x=\"970\" y=\"248\" text-anchor=\"middle\" font-family=\"Cascadia Code, JetBrains Mono, Consolas, ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"13.5\" font-weight=\"700\" fill=\"#38bdf8\">FOSS</text>\n\n      <rect x=\"1030\" y=\"210\" width=\"98\" height=\"50\" rx=\"8\" fill=\"#0d121a\" stroke=\"#1e2631\" stroke-width=\"1\"/>\n      <text x=\"1079\" y=\"228\" text-anchor=\"middle\" font-family=\"Cascadia Code, JetBrains Mono, Consolas, ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"9.5\" fill=\"#6e7681\" letter-spacing=\"1.2\">BLOAT</text>\n      <text x=\"1079\" y=\"248\" text-anchor=\"middle\" font-family=\"Cascadia Code, JetBrains Mono, Consolas, ui-monospace, SFMono-Regular, Menlo, monospace\" font-size=\"13.5\" font-weight=\"700\" fill=\"#00e676\">0.0%</text>\n    </g>\n  </g>\n\n  <rect x=\"1\" y=\"1\" width=\"1198\" height=\"318\" rx=\"18\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\n</svg>"},{"id":"vault-1796507897452-v7wb-7","name":"banner7.svg","title":"Dr. Rishabh Kumar Mahato — Geek × Dr. (OB-GYN)","bytes":10827,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Dr. Rishabh Kumar Mahato - Geek x Dr. (OB-GYN) CTG and CLI Telemetry Banner\">\n  <title>Dr. Rishabh Kumar Mahato — Geek × Dr. (OB-GYN)</title>\n  <defs>\n    <linearGradient id=\"bgGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#030508\"/>\n      <stop offset=\"55%\" stop-color=\"#080c12\"/>\n      <stop offset=\"100%\" stop-color=\"#0c121b\"/>\n    </linearGradient>\n\n    <linearGradient id=\"beamGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#10b981\" stop-opacity=\"0\"/>\n      <stop offset=\"30%\" stop-color=\"#10b981\" stop-opacity=\"0.95\"/>\n      <stop offset=\"60%\" stop-color=\"#38bdf8\" stop-opacity=\"0.95\"/>\n      <stop offset=\"85%\" stop-color=\"#fb7185\" stop-opacity=\"0.8\"/>\n      <stop offset=\"100%\" stop-color=\"#fb7185\" stop-opacity=\"0\"/>\n    </linearGradient>\n\n    <linearGradient id=\"fhrWaveGrad\" x1=\"24\" y1=\"0\" x2=\"1176\" y2=\"0\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#00e676\"/>\n      <stop offset=\"46%\" stop-color=\"#10b981\"/>\n      <stop offset=\"53%\" stop-color=\"#22d3ee\"/>\n      <stop offset=\"100%\" stop-color=\"#38bdf8\"/>\n    </linearGradient>\n\n    <linearGradient id=\"tocoWaveGrad\" x1=\"24\" y1=\"0\" x2=\"1176\" y2=\"0\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#fb7185\"/>\n      <stop offset=\"46%\" stop-color=\"#f472b6\"/>\n      <stop offset=\"53%\" stop-color=\"#a78bfa\"/>\n      <stop offset=\"100%\" stop-color=\"#38bdf8\"/>\n    </linearGradient>\n\n    <radialGradient id=\"ambientEmerald\" cx=\"25%\" cy=\"38%\" r=\"38%\">\n      <stop offset=\"0%\" stop-color=\"#10b981\" stop-opacity=\"0.12\"/>\n      <stop offset=\"100%\" stop-color=\"#030508\" stop-opacity=\"0\"/>\n    </radialGradient>\n\n    <radialGradient id=\"ambientRose\" cx=\"27%\" cy=\"76%\" r=\"32%\">\n      <stop offset=\"0%\" stop-color=\"#fb7185\" stop-opacity=\"0.10\"/>\n      <stop offset=\"100%\" stop-color=\"#030508\" stop-opacity=\"0\"/>\n    </radialGradient>\n\n    <radialGradient id=\"ambientCyan\" cx=\"76%\" cy=\"52%\" r=\"42%\">\n      <stop offset=\"0%\" stop-color=\"#38bdf8\" stop-opacity=\"0.11\"/>\n      <stop offset=\"100%\" stop-color=\"#030508\" stop-opacity=\"0\"/>\n    </radialGradient>\n\n    <pattern id=\"dotGrid\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\">\n      <circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"#30363d\" opacity=\"0.34\"/>\n    </pattern>\n\n    <pattern id=\"ctgGrid\" width=\"16\" height=\"16\" patternUnits=\"userSpaceOnUse\">\n      <path d=\"M 16 0 L 0 0 0 16\" fill=\"none\" stroke=\"#1e293b\" stroke-width=\"0.65\" opacity=\"0.45\"/>\n    </pattern>\n\n    <clipPath id=\"bannerClip\">\n      <rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\"/>\n    </clipPath>\n\n    \u003c!-- Channel 1: OB-GYN FHR (baseline y=90, reactive acceleration y=62) -> Reticle Bridge -> Digital Logic Pulse Train -->\n    <path id=\"fhrTrace\" d=\"M 24 90 L 36 88 L 46 94 L 56 86 L 66 93 L 78 85 L 88 94 L 98 87 L 110 95 L 122 86 L 134 93 L 146 85 L 158 94 L 170 86 L 182 93 L 194 86 L 206 91 L 218 84 L 228 87 L 240 77 L 250 79 L 262 69 L 272 72 L 284 62 L 294 66 L 306 62 L 316 68 L 328 73 L 338 81 L 350 85 L 362 92 L 374 85 L 386 94 L 398 86 L 410 95 L 422 86 L 434 93 L 446 85 L 458 94 L 470 86 L 482 95 L 494 87 L 506 94 L 518 85 L 530 93 L 542 87 L 554 94 L 565 90 L 635 90 L 652 90 L 652 72 L 686 72 L 686 108 L 718 108 L 718 72 L 748 72 L 748 90 L 780 90 L 780 72 L 826 72 L 826 108 L 860 108 L 860 72 L 896 72 L 896 90 L 926 90 L 926 72 L 954 72 L 954 108 L 992 108 L 992 72 L 1034 72 L 1034 90 L 1068 90 L 1068 72 L 1104 72 L 1104 108 L 1138 108 L 1138 90 L 1176 90\"/>\n\n    \u003c!-- Channel 2: OB-GYN TOCO (baseline y=174, contraction bell curve y=134) -> Reticle Bridge -> Stepped Local Telemetry Bus -->\n    <path id=\"tocoTrace\" d=\"M 24 174 L 188 174 C 232 174 256 134 300 134 C 344 134 368 174 412 174 L 565 174 L 635 174 L 660 174 L 660 156 L 702 156 L 702 174 L 742 174 L 742 144 L 796 144 L 796 162 L 838 162 L 838 174 L 882 174 L 882 152 L 928 152 L 928 140 L 976 140 L 976 174 L 1018 174 L 1018 156 L 1068 156 L 1068 144 L 1118 144 L 1118 174 L 1176 174\"/>\n  </defs>\n\n  <style>\n    @keyframes beamSlide {\n      0% { transform: translateX(-420px); }\n      100% { transform: translateX(1320px); }\n    }\n    .beam {\n      animation: beamSlide 5.6s ease-in-out infinite;\n    }\n\n    @keyframes liveFade {\n      0%, 100% { opacity: 1; }\n      50% { opacity: 0.28; }\n    }\n    .live-dot {\n      animation: liveFade 1.6s ease-in-out infinite;\n    }\n\n    @keyframes ping {\n      0% { transform: scale(1); opacity: 0.78; }\n      75%, 100% { transform: scale(2.4); opacity: 0; }\n    }\n    .ping-ring {\n      transform-box: fill-box;\n      transform-origin: center;\n      animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;\n    }\n\n    @keyframes fhrSweep {\n      0% { stroke-dashoffset: 420; opacity: 0.25; }\n      10% { opacity: 1; }\n      85% { opacity: 1; }\n      100% { stroke-dashoffset: -1750; opacity: 0.20; }\n    }\n    .fhr-sweep {\n      stroke-dasharray: 420 1750;\n      stroke-dashoffset: 420;\n      animation: fhrSweep 4.2s linear infinite;\n    }\n\n    @keyframes tocoSweep {\n      0% { stroke-dashoffset: 380; opacity: 0.25; }\n      12% { opacity: 0.96; }\n      85% { opacity: 0.96; }\n      100% { stroke-dashoffset: -1460; opacity: 0.20; }\n    }\n    .toco-sweep {\n      stroke-dasharray: 380 1460;\n      stroke-dashoffset: 380;\n      animation: tocoSweep 4.2s linear infinite;\n      animation-delay: -0.65s;\n    }\n\n    @media (prefers-reduced-motion: reduce) {\n      .beam, .live-dot, .ping-ring, .fhr-sweep, .toco-sweep { animation: none !important; }\n      .fhr-sweep, .toco-sweep { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 1; }\n      .beam, .ping-ring { opacity: 0; }\n    }\n  </style>\n\n  <g clip-path=\"url(#bannerClip)\">\n    <rect x=\"0\" y=\"0\" width=\"1200\" height=\"230\" fill=\"url(#bgGrad)\"/>\n    <rect x=\"0\" y=\"0\" width=\"1200\" height=\"230\" fill=\"url(#dotGrid)\"/>\n    <rect x=\"16\" y=\"40\" width=\"1168\" height=\"150\" rx=\"8\" fill=\"url(#ctgGrid)\"/>\n    <rect x=\"0\" y=\"0\" width=\"1200\" height=\"230\" fill=\"url(#ambientEmerald)\"/>\n    <rect x=\"0\" y=\"0\" width=\"1200\" height=\"230\" fill=\"url(#ambientRose)\"/>\n    <rect x=\"0\" y=\"0\" width=\"1200\" height=\"230\" fill=\"url(#ambientCyan)\"/>\n\n    <rect class=\"beam\" x=\"0\" y=\"0\" width=\"380\" height=\"2.5\" fill=\"url(#beamGrad)\"/>\n\n    \u003c!-- Subtle Channel Baselines -->\n    <line x1=\"24\" y1=\"90\" x2=\"1176\" y2=\"90\" stroke=\"#16202e\" stroke-width=\"0.9\" opacity=\"0.72\"/>\n    <line x1=\"24\" y1=\"124\" x2=\"1176\" y2=\"124\" stroke=\"#1e293b\" stroke-width=\"0.75\" opacity=\"0.45\"/>\n    <line x1=\"24\" y1=\"174\" x2=\"1176\" y2=\"174\" stroke=\"#16202e\" stroke-width=\"0.9\" opacity=\"0.72\"/>\n\n    \u003c!-- Center Bridge: Laparoscopic Surgical Reticle (x: 565..635, centered 600, 115) -->\n    <g>\n      <line x1=\"600\" y1=\"40\" x2=\"600\" y2=\"190\" stroke=\"#30363d\" stroke-width=\"1\" stroke-dasharray=\"3 4\" opacity=\"0.75\"/>\n      \u003c!-- Surgical corner brackets -->\n      <path d=\"M 565 90 L 565 80 L 575 80 M 625 80 L 635 80 L 635 90 M 565 140 L 565 150 L 575 150 M 625 150 L 635 150 L 635 140\" fill=\"none\" stroke=\"#475569\" stroke-width=\"1.15\" opacity=\"0.88\"/>\n      \u003c!-- Crosshair ticks -->\n      <line x1=\"569\" y1=\"115\" x2=\"578\" y2=\"115\" stroke=\"#475569\" stroke-width=\"1\" opacity=\"0.8\"/>\n      <line x1=\"622\" y1=\"115\" x2=\"631\" y2=\"115\" stroke=\"#475569\" stroke-width=\"1\" opacity=\"0.8\"/>\n      <line x1=\"600\" y1=\"84\" x2=\"600\" y2=\"93\" stroke=\"#475569\" stroke-width=\"1\" opacity=\"0.8\"/>\n      <line x1=\"600\" y1=\"137\" x2=\"600\" y2=\"146\" stroke=\"#475569\" stroke-width=\"1\" opacity=\"0.8\"/>\n      \u003c!-- Concentric target rings -->\n      <circle cx=\"600\" cy=\"115\" r=\"28\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.1\" opacity=\"0.9\"/>\n      <circle cx=\"600\" cy=\"115\" r=\"14\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"0.9\" stroke-dasharray=\"2 3\" opacity=\"0.65\"/>\n      \u003c!-- Focal point & signal conversion nodes -->\n      <g transform=\"translate(600, 115)\">\n        <circle class=\"ping-ring\" cx=\"0\" cy=\"0\" r=\"3.8\" fill=\"#22d3ee\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"2.8\" fill=\"#22d3ee\"/>\n      </g>\n      <circle cx=\"600\" cy=\"90\" r=\"2.2\" fill=\"#22d3ee\" opacity=\"0.85\"/>\n      <circle cx=\"600\" cy=\"174\" r=\"2.2\" fill=\"#a78bfa\" opacity=\"0.85\"/>\n    </g>\n\n    \u003c!-- Channel 1 Layered Traces -->\n    <use href=\"#fhrTrace\" fill=\"none\" stroke=\"url(#fhrWaveGrad)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.22\"/>\n    <g opacity=\"0.20\">\n      <use class=\"fhr-sweep\" href=\"#fhrTrace\" fill=\"none\" stroke=\"url(#fhrWaveGrad)\" stroke-width=\"6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </g>\n    <use class=\"fhr-sweep\" href=\"#fhrTrace\" fill=\"none\" stroke=\"url(#fhrWaveGrad)\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n\n    \u003c!-- Channel 2 Layered Traces -->\n    <use href=\"#tocoTrace\" fill=\"none\" stroke=\"url(#tocoWaveGrad)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.22\"/>\n    <g opacity=\"0.20\">\n      <use class=\"toco-sweep\" href=\"#tocoTrace\" fill=\"none\" stroke=\"url(#tocoWaveGrad)\" stroke-width=\"6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </g>\n    <use class=\"toco-sweep\" href=\"#tocoTrace\" fill=\"none\" stroke=\"url(#tocoWaveGrad)\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n\n    \u003c!-- Minimal Corner Instrument Stamps -->\n    <g transform=\"translate(28, 25)\">\n      <circle class=\"ping-ring\" cx=\"0\" cy=\"0\" r=\"4\" fill=\"#10b981\"/>\n      <circle class=\"live-dot\" cx=\"0\" cy=\"0\" r=\"3.4\" fill=\"#00e676\"/>\n    </g>\n    <text x=\"41\" y=\"29\" xml:space=\"preserve\" font-family=\"'Cascadia Code', 'JetBrains Mono', Consolas, ui-monospace, monospace\" font-size=\"11.5\" font-weight=\"700\" fill=\"#e6edf3\" letter-spacing=\"0.9\">GEEK × DR.  <tspan fill=\"#475569\">//</tspan>  <tspan fill=\"#fb7185\" font-weight=\"600\">OB-GYN TRACK</tspan></text>\n\n    <text x=\"1176\" y=\"29\" text-anchor=\"end\" xml:space=\"preserve\" font-family=\"'Cascadia Code', 'JetBrains Mono', Consolas, ui-monospace, monospace\" font-size=\"11.5\" font-weight=\"600\" fill=\"#38bdf8\" letter-spacing=\"0.8\">FHR → CLI  <tspan fill=\"#475569\">//</tspan>  <tspan fill=\"#e6edf3\">LOCAL-FIRST</tspan></text>\n\n    <text x=\"24\" y=\"207\" xml:space=\"preserve\" font-family=\"'Cascadia Code', 'JetBrains Mono', Consolas, ui-monospace, monospace\" font-size=\"11.5\" font-weight=\"600\" letter-spacing=\"0.6\"><tspan fill=\"#10b981\">FHR 142 BPM</tspan>  <tspan fill=\"#64748b\">·</tspan>  <tspan fill=\"#fb7185\">TOCO 55 mmHg</tspan></text>\n\n    <text x=\"1176\" y=\"207\" text-anchor=\"end\" xml:space=\"preserve\" font-family=\"'Cascadia Code', 'JetBrains Mono', Consolas, ui-monospace, monospace\" font-size=\"11.5\" font-weight=\"600\" letter-spacing=\"0.6\"><tspan fill=\"#38bdf8\">FOSS</tspan>  <tspan fill=\"#64748b\">·</tspan>  <tspan fill=\"#00e676\">0.0% BLOAT</tspan></text>\n  </g>\n\n  <rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\n</svg>"},{"id":"vault-1796507897432-4bzp-6","name":"banner6.svg","title":"Dr. Rishabh Kumar Mahato — Horizon Pulse Emblem","bytes":7177,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Dr. Rishabh Kumar Mahato - Ultra-Minimal Horizon Pulse Emblem Banner\">\n  <title>Dr. Rishabh Kumar Mahato — Horizon Pulse Emblem</title>\n  <defs>\n    <linearGradient id=\"bgGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"100%\">\n      <stop offset=\"0%\" stop-color=\"#030508\"/>\n      <stop offset=\"55%\" stop-color=\"#080c12\"/>\n      <stop offset=\"100%\" stop-color=\"#0c121b\"/>\n    </linearGradient>\n\n    <linearGradient id=\"beamGrad\" x1=\"0%\" y1=\"0%\" x2=\"100%\" y2=\"0%\">\n      <stop offset=\"0%\" stop-color=\"#10b981\" stop-opacity=\"0\"/>\n      <stop offset=\"30%\" stop-color=\"#10b981\" stop-opacity=\"0.95\"/>\n      <stop offset=\"60%\" stop-color=\"#38bdf8\" stop-opacity=\"0.95\"/>\n      <stop offset=\"85%\" stop-color=\"#fb7185\" stop-opacity=\"0.8\"/>\n      <stop offset=\"100%\" stop-color=\"#fb7185\" stop-opacity=\"0\"/>\n    </linearGradient>\n\n    <linearGradient id=\"horizonGrad\" x1=\"290\" y1=\"0\" x2=\"1156\" y2=\"0\" gradientUnits=\"userSpaceOnUse\">\n      <stop offset=\"0%\" stop-color=\"#10b981\"/>\n      <stop offset=\"25%\" stop-color=\"#00e676\"/>\n      <stop offset=\"36%\" stop-color=\"#fb7185\"/>\n      <stop offset=\"47%\" stop-color=\"#f472b6\"/>\n      <stop offset=\"57%\" stop-color=\"#22d3ee\"/>\n      <stop offset=\"100%\" stop-color=\"#38bdf8\"/>\n    </linearGradient>\n\n    <radialGradient id=\"ambientHorizonEmerald\" cx=\"38%\" cy=\"54%\" r=\"36%\">\n      <stop offset=\"0%\" stop-color=\"#10b981\" stop-opacity=\"0.11\"/>\n      <stop offset=\"100%\" stop-color=\"#030508\" stop-opacity=\"0\"/>\n    </radialGradient>\n\n    <radialGradient id=\"ambientHorizonCyan\" cx=\"76%\" cy=\"54%\" r=\"38%\">\n      <stop offset=\"0%\" stop-color=\"#38bdf8\" stop-opacity=\"0.11\"/>\n      <stop offset=\"100%\" stop-color=\"#030508\" stop-opacity=\"0\"/>\n    </radialGradient>\n\n    <pattern id=\"dotGrid\" width=\"24\" height=\"24\" patternUnits=\"userSpaceOnUse\">\n      <circle cx=\"2\" cy=\"2\" r=\"1\" fill=\"#30363d\" opacity=\"0.28\"/>\n    </pattern>\n\n    <clipPath id=\"bannerClip\">\n      <rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\"/>\n    </clipPath>\n\n    \u003c!-- Uninterrupted Horizon Trace: baseline -> FHR variability -> TOCO contraction arc -> digital square-wave burst -> baseline -->\n    <path id=\"horizonTrace\" d=\"M 290 128 L 366 128 L 378 125 L 390 132 L 402 123 L 414 131 L 426 121 L 438 115 L 450 106 L 462 101 L 474 105 L 486 99 L 498 106 L 510 116 L 522 124 L 534 132 L 546 125 L 558 128 L 578 128 C 608 128 622 78 648 78 C 674 78 688 128 718 128 L 748 128 L 748 104 L 784 104 L 784 148 L 818 148 L 818 104 L 854 104 L 854 128 L 888 128 L 888 104 L 932 104 L 932 148 L 968 148 L 968 104 L 1002 104 L 1002 128 L 1156 128\"/>\n  </defs>\n\n  <style>\n    @keyframes beamSlide {\n      0% { transform: translateX(-420px); }\n      100% { transform: translateX(1320px); }\n    }\n    .beam {\n      animation: beamSlide 5.6s ease-in-out infinite;\n    }\n\n    @keyframes liveFade {\n      0%, 100% { opacity: 1; }\n      50% { opacity: 0.28; }\n    }\n    .live-dot {\n      animation: liveFade 1.6s ease-in-out infinite;\n    }\n\n    @keyframes ping {\n      0% { transform: scale(1); opacity: 0.78; }\n      75%, 100% { transform: scale(2.4); opacity: 0; }\n    }\n    .ping-ring {\n      transform-box: fill-box;\n      transform-origin: center;\n      animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;\n    }\n\n    @keyframes horizonSweep {\n      0% { stroke-dashoffset: 340; opacity: 0.25; }\n      10% { opacity: 1; }\n      85% { opacity: 1; }\n      100% { stroke-dashoffset: -1240; opacity: 0.20; }\n    }\n    .horizon-sweep {\n      stroke-dasharray: 340 1240;\n      stroke-dashoffset: 340;\n      animation: horizonSweep 4.2s linear infinite;\n    }\n\n    @media (prefers-reduced-motion: reduce) {\n      .beam, .live-dot, .ping-ring, .horizon-sweep { animation: none !important; }\n      .horizon-sweep { stroke-dasharray: none; stroke-dashoffset: 0; opacity: 1; }\n      .beam, .ping-ring { opacity: 0; }\n    }\n  </style>\n\n  <g clip-path=\"url(#bannerClip)\">\n    <rect x=\"0\" y=\"0\" width=\"1200\" height=\"230\" fill=\"url(#bgGrad)\"/>\n    <rect x=\"0\" y=\"0\" width=\"1200\" height=\"230\" fill=\"url(#dotGrid)\"/>\n    <rect x=\"0\" y=\"0\" width=\"1200\" height=\"230\" fill=\"url(#ambientHorizonEmerald)\"/>\n    <rect x=\"0\" y=\"0\" width=\"1200\" height=\"230\" fill=\"url(#ambientHorizonCyan)\"/>\n\n    <rect class=\"beam\" x=\"0\" y=\"0\" width=\"380\" height=\"2.5\" fill=\"url(#beamGrad)\"/>\n\n    \u003c!-- LEFT CREST (x: 48..250, vertically centered at y=115) -->\n    <g>\n      <g transform=\"translate(74, 115)\">\n        <circle cx=\"0\" cy=\"0\" r=\"22\" fill=\"none\" stroke=\"#334155\" stroke-width=\"1.2\"/>\n        <circle cx=\"0\" cy=\"0\" r=\"13\" fill=\"none\" stroke=\"#10b981\" stroke-opacity=\"0.45\" stroke-width=\"0.9\"/>\n        <line x1=\"-26\" y1=\"0\" x2=\"-17\" y2=\"0\" stroke=\"#475569\" stroke-width=\"1\"/>\n        <line x1=\"17\" y1=\"0\" x2=\"26\" y2=\"0\" stroke=\"#475569\" stroke-width=\"1\"/>\n        <line x1=\"0\" y1=\"-26\" x2=\"0\" y2=\"-17\" stroke=\"#475569\" stroke-width=\"1\"/>\n        <line x1=\"0\" y1=\"17\" x2=\"0\" y2=\"26\" stroke=\"#475569\" stroke-width=\"1\"/>\n        <circle class=\"ping-ring\" cx=\"0\" cy=\"0\" r=\"3.6\" fill=\"#10b981\"/>\n        <circle class=\"live-dot\" cx=\"0\" cy=\"0\" r=\"3.1\" fill=\"#00e676\"/>\n      </g>\n\n      <text x=\"112\" y=\"111\" font-family=\"'Cascadia Code', 'JetBrains Mono', Consolas, ui-monospace, monospace\" font-size=\"16\" font-weight=\"700\" fill=\"#e6edf3\" letter-spacing=\"0.8\">GEEK × DR.</text>\n      <text x=\"112\" y=\"130\" font-family=\"'Cascadia Code', 'JetBrains Mono', Consolas, ui-monospace, monospace\" font-size=\"10.5\" font-weight=\"500\" fill=\"#8b949e\" letter-spacing=\"1.4\">OB-GYN · SYSTEMS</text>\n    </g>\n\n    \u003c!-- Subtle horizon guide hairline -->\n    <line x1=\"290\" y1=\"128\" x2=\"1156\" y2=\"128\" stroke=\"#16202e\" stroke-width=\"0.9\" opacity=\"0.72\"/>\n\n    \u003c!-- CENTER-TO-RIGHT: Layered Uninterrupted Horizon Pulse -->\n    <use href=\"#horizonTrace\" fill=\"none\" stroke=\"url(#horizonGrad)\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\" opacity=\"0.22\"/>\n    <g opacity=\"0.18\">\n      <use class=\"horizon-sweep\" href=\"#horizonTrace\" fill=\"none\" stroke=\"url(#horizonGrad)\" stroke-width=\"6.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n    </g>\n    <use class=\"horizon-sweep\" href=\"#horizonTrace\" fill=\"none\" stroke=\"url(#horizonGrad)\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>\n\n    \u003c!-- Minimal Corner Stamps (right side only for negative space) -->\n    <text x=\"1156\" y=\"32\" text-anchor=\"end\" xml:space=\"preserve\" font-family=\"'Cascadia Code', 'JetBrains Mono', Consolas, ui-monospace, monospace\" font-size=\"11.5\" font-weight=\"600\" letter-spacing=\"0.9\"><tspan fill=\"#38bdf8\">SIGNAL</tspan> <tspan fill=\"#475569\">//</tspan> <tspan fill=\"#e6edf3\">ZERO-BLOAT</tspan></text>\n\n    <text x=\"1156\" y=\"204\" text-anchor=\"end\" xml:space=\"preserve\" font-family=\"'Cascadia Code', 'JetBrains Mono', Consolas, ui-monospace, monospace\" font-size=\"11.5\" font-weight=\"600\" letter-spacing=\"0.7\"><tspan fill=\"#10b981\">FHR 142</tspan> <tspan fill=\"#64748b\">·</tspan> <tspan fill=\"#38bdf8\">FOSS</tspan> <tspan fill=\"#64748b\">·</tspan> <tspan fill=\"#e6edf3\">LOCAL-FIRST</tspan></text>\n  </g>\n\n  <rect x=\"1\" y=\"1\" width=\"1198\" height=\"228\" rx=\"16\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\n</svg>"},{"id":"vault-1796507897430-fob9-5","name":"banner5.svg","title":"Geek × Dr. — partograph as a git graph","bytes":3523,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Geek × Dr. banner: a labour partograph drawn as a git commit graph climbing to 10 cm\">\n<title>Geek × Dr. — partograph as a git graph</title>\n<defs>\n<clipPath id=\"k\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\n<linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#030508\"/><stop offset=\"1\" stop-color=\"#0c121b\"/></linearGradient>\n<radialGradient id=\"h\" cx=\"1100\" cy=\"44\" r=\"320\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#00e676\" stop-opacity=\".2\"/><stop offset=\"1\" stop-color=\"#00e676\" stop-opacity=\"0\"/></radialGradient>\n<pattern id=\"g\" width=\"75\" height=\"25\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 0H75M0 0V25\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".06\"/></pattern>\n<path id=\"m\" pathLength=\"100\" d=\"M80 190L170 184 260 170 350 148 440 120 530 92 620 66 710 50 800 44H1100\"/>\n</defs>\n<style>\ntext{font:700 12px 'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,monospace;paint-order:stroke;stroke:#030508;stroke-width:3px;stroke-linejoin:round}\n.pl{stroke-dasharray:3 97;animation:pl 5s linear infinite}\n.mr{stroke-dasharray:8 6;animation:mr 1.2s linear infinite}\n.rp{transform-box:fill-box;transform-origin:center;opacity:.35;animation:rp 2.4s ease-out infinite}\n@keyframes pl{to{stroke-dashoffset:-100}}\n@keyframes mr{to{stroke-dashoffset:-14}}\n@keyframes rp{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}.bm{display:none}}\n</style>\n<g clip-path=\"url(#k)\">\n<rect width=\"1200\" height=\"230\" fill=\"url(#b)\"/>\n<rect width=\"1200\" height=\"230\" fill=\"url(#g)\"/>\n<rect width=\"1200\" height=\"230\" fill=\"url(#h)\"/>\n<path class=\"mr\" d=\"M80 190L860 44\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"1.6\"/>\n<path class=\"mr\" d=\"M400 190L1180 44\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"1.6\"/>\n<text x=\"88\" y=\"212\" fill=\"#22d3ee\">ALERT</text>\n<text x=\"408\" y=\"212\" fill=\"#fb7185\">ACTION</text>\n<path d=\"M900 44L918 26H1040L1058 44\" fill=\"none\" stroke=\"#a78bfa\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<g fill=\"#030508\" stroke=\"#a78bfa\" stroke-width=\"2.5\"><circle cx=\"960\" cy=\"26\" r=\"4.5\"/><circle cx=\"1000\" cy=\"26\" r=\"4.5\"/></g>\n<use href=\"#m\" fill=\"none\" stroke=\"#00e676\" stroke-opacity=\".16\" stroke-width=\"12\" stroke-linejoin=\"round\"/>\n<use href=\"#m\" fill=\"none\" stroke=\"#00e676\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/>\n<use class=\"pl bm\" href=\"#m\" fill=\"none\" stroke=\"#d1fae5\" stroke-width=\"4.5\" stroke-linecap=\"round\"/>\n<g fill=\"#030508\" stroke=\"#00e676\" stroke-width=\"2.5\"><circle cx=\"80\" cy=\"190\" r=\"5\"/><circle cx=\"170\" cy=\"184\" r=\"5\"/><circle cx=\"260\" cy=\"170\" r=\"5\"/><circle cx=\"350\" cy=\"148\" r=\"5\"/><circle cx=\"440\" cy=\"120\" r=\"5\"/><circle cx=\"530\" cy=\"92\" r=\"5\"/><circle cx=\"620\" cy=\"66\" r=\"5\"/><circle cx=\"710\" cy=\"50\" r=\"5\"/><circle cx=\"800\" cy=\"44\" r=\"5\"/><circle cx=\"900\" cy=\"44\" r=\"5\"/><circle cx=\"1000\" cy=\"44\" r=\"5\"/></g>\n<circle class=\"rp\" cx=\"1100\" cy=\"44\" r=\"12\" fill=\"none\" stroke=\"#00e676\" stroke-width=\"2\"/>\n<circle cx=\"1100\" cy=\"44\" r=\"9\" fill=\"#00e676\"/>\n<circle cx=\"1100\" cy=\"44\" r=\"3.5\" fill=\"#030508\"/>\n<text x=\"1086\" y=\"80\" fill=\"#00e676\">10 cm</text>\n<text x=\"28\" y=\"34\" fill=\"#00e676\">PARTOGRAPH // git log --graph</text>\n<text x=\"1172\" y=\"214\" text-anchor=\"end\" fill=\"#e6edf3\">GEEK × DR.</text>\n</g>\n<rect x=\".75\" y=\".75\" width=\"1198.5\" height=\"228.5\" rx=\"15.25\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\n</svg>"},{"id":"vault-1796507897421-1wm5-4","name":"banner4.svg","title":"Geek × Dr. — pelvis as a PCB","bytes":5159,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Geek × Dr. banner: the uterus, tubes and ovaries drawn as a symmetric neon circuit board with data pulses running along the traces\">\n<title>Geek × Dr. — pelvis as a PCB</title>\n<defs>\n<clipPath id=\"k\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\n<linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#030508\"/><stop offset=\"1\" stop-color=\"#0c121b\"/></linearGradient>\n<radialGradient id=\"u\" cx=\"600\" cy=\"110\" r=\"90\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#00e676\" stop-opacity=\".26\"/><stop offset=\"1\" stop-color=\"#00e676\" stop-opacity=\".03\"/></radialGradient>\n<radialGradient id=\"a\" cx=\"600\" cy=\"115\" r=\"560\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#a78bfa\" stop-opacity=\".14\"/><stop offset=\"1\" stop-color=\"#a78bfa\" stop-opacity=\"0\"/></radialGradient>\n<pattern id=\"d\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\"><circle cx=\"1\" cy=\"1\" r=\".9\" fill=\"#fff\" fill-opacity=\".1\"/></pattern>\n<polygon id=\"y\" points=\"562,58 638,58 656,76 634,148 619,178 581,178 566,148 544,76\"/>\n<path id=\"t\" pathLength=\"100\" d=\"M650 70H692L716 46H772L806 80\"/>\n<path id=\"e\" pathLength=\"100\" d=\"M871 92H922L948 66H1150\"/>\n<path id=\"f\" pathLength=\"100\" d=\"M874 102H1150\"/>\n<path id=\"g\" pathLength=\"100\" d=\"M870 112H922L948 138H1150\"/>\n<path id=\"c\" pathLength=\"100\" d=\"M600 178V190L612 202H1040\"/>\n<g id=\"h\">\n<use href=\"#t\" fill=\"none\" stroke=\"#a78bfa\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>\n<use href=\"#e\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n<use href=\"#f\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.2\"/>\n<use href=\"#g\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n<use href=\"#c\" fill=\"none\" stroke=\"#10b981\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n<rect x=\"810\" y=\"78\" width=\"64\" height=\"44\" rx=\"22\" fill=\"#0a1017\" stroke=\"#fb7185\" stroke-width=\"2\"/>\n<circle cx=\"830\" cy=\"100\" r=\"7\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2\"/>\n<g fill=\"#fb7185\"><circle cx=\"854\" cy=\"91\" r=\"3\"/><circle cx=\"855\" cy=\"111\" r=\"3.5\"/><circle cx=\"841\" cy=\"116\" r=\"2.5\"/></g>\n<g fill=\"#030508\" stroke=\"#e6edf3\" stroke-width=\"1.6\"><circle cx=\"806\" cy=\"80\" r=\"5\"/><circle cx=\"1154\" cy=\"66\" r=\"4\"/><circle cx=\"1154\" cy=\"102\" r=\"4\"/><circle cx=\"1154\" cy=\"138\" r=\"4\"/><circle cx=\"1044\" cy=\"202\" r=\"4\"/></g>\n</g>\n</defs>\n<style>\ntext{font:700 12px 'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,monospace;paint-order:stroke;stroke:#030508;stroke-width:3px;stroke-linejoin:round}\n.pl{stroke-dasharray:4 96;animation:pl 3.2s linear infinite}\n.rp{transform-box:fill-box;transform-origin:center;opacity:.35;animation:rp 3.2s ease-out infinite}\n@keyframes pl{to{stroke-dashoffset:-100}}\n@keyframes rp{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}.bm{display:none}}\n</style>\n<g clip-path=\"url(#k)\">\n<rect width=\"1200\" height=\"230\" fill=\"url(#b)\"/>\n<rect width=\"1200\" height=\"230\" fill=\"url(#d)\"/>\n<rect width=\"1200\" height=\"230\" fill=\"url(#a)\"/>\n<use href=\"#h\"/>\n<use href=\"#h\" transform=\"translate(1200 0) scale(-1 1)\"/>\n<use href=\"#y\" fill=\"none\" stroke=\"#00e676\" stroke-opacity=\".2\" stroke-width=\"12\" stroke-linejoin=\"round\"/>\n<use href=\"#y\" fill=\"url(#u)\" stroke=\"#00e676\" stroke-width=\"3\" stroke-linejoin=\"round\"/>\n<use href=\"#y\" fill=\"none\" stroke=\"#00e676\" stroke-opacity=\".4\" stroke-width=\"1\" transform=\"translate(600 118) scale(.84) translate(-600 -118)\"/>\n<path d=\"M572 88H628L600 138Z\" fill=\"none\" stroke=\"#a78bfa\" stroke-width=\"2\" stroke-linejoin=\"round\"/>\n<path d=\"M600 138V178\" stroke=\"#a78bfa\" stroke-width=\"2\" stroke-dasharray=\"3 4\"/>\n<g fill=\"#030508\" stroke=\"#a78bfa\" stroke-width=\"1.6\"><circle cx=\"572\" cy=\"88\" r=\"3\"/><circle cx=\"628\" cy=\"88\" r=\"3\"/><circle cx=\"600\" cy=\"138\" r=\"3\"/></g>\n<g fill=\"none\" stroke-linecap=\"round\" stroke-width=\"4.5\">\n<use class=\"pl bm\" href=\"#t\" stroke=\"#f3e8ff\"/>\n<use class=\"pl bm\" href=\"#e\" stroke=\"#cffafe\" style=\"animation-delay:-.8s\"/>\n<use class=\"pl bm\" href=\"#g\" stroke=\"#ffe4e6\" style=\"animation-delay:-2.4s\"/>\n<use class=\"pl bm\" href=\"#c\" stroke=\"#d1fae5\" style=\"animation-delay:-1.2s\"/>\n</g>\n<g transform=\"translate(1200 0) scale(-1 1)\" fill=\"none\" stroke-linecap=\"round\" stroke-width=\"4.5\">\n<use class=\"pl bm\" href=\"#t\" stroke=\"#f3e8ff\" style=\"animation-delay:-1.6s\"/>\n<use class=\"pl bm\" href=\"#e\" stroke=\"#cffafe\" style=\"animation-delay:-2.4s\"/>\n<use class=\"pl bm\" href=\"#g\" stroke=\"#ffe4e6\" style=\"animation-delay:-.4s\"/>\n<use class=\"pl bm\" href=\"#c\" stroke=\"#d1fae5\" style=\"animation-delay:-2s\"/>\n</g>\n<circle class=\"rp\" cx=\"830\" cy=\"100\" r=\"9\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2\"/>\n<circle class=\"rp\" cx=\"370\" cy=\"100\" r=\"9\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"2\" style=\"animation-delay:-1.6s\"/>\n<text x=\"28\" y=\"34\" fill=\"#00e676\">pelvis.sch · rev A</text>\n<text x=\"1172\" y=\"218\" text-anchor=\"end\" fill=\"#e6edf3\">GEEK × DR.</text>\n</g>\n<rect x=\".75\" y=\".75\" width=\"1198.5\" height=\"228.5\" rx=\"15.25\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\n</svg>"},{"id":"vault-1796507897419-7nk1-3","name":"banner3.svg","title":"Geek × Dr. — Canyon Doppler","bytes":3441,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Geek × Dr. banner: a scrolling umbilical-artery Doppler spectral trace in canyon gold fading to azure, with systolic and diastolic caliper levels\">\n<title>Geek × Dr. — Canyon Doppler</title>\n<defs>\n<clipPath id=\"k\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\n<linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#030508\"/><stop offset=\"1\" stop-color=\"#0c121b\"/></linearGradient>\n<radialGradient id=\"o\" cx=\"1060\" cy=\"230\" r=\"460\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#fb923c\" stop-opacity=\".24\"/><stop offset=\"1\" stop-color=\"#fb923c\" stop-opacity=\"0\"/></radialGradient>\n<radialGradient id=\"z\" cx=\"90\" cy=\"0\" r=\"400\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#38bdf8\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"#38bdf8\" stop-opacity=\"0\"/></radialGradient>\n<linearGradient id=\"f\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stop-color=\"#fde68a\" stop-opacity=\".95\"/><stop offset=\".3\" stop-color=\"#fbbf24\" stop-opacity=\".75\"/><stop offset=\".55\" stop-color=\"#fb923c\" stop-opacity=\".4\"/><stop offset=\"1\" stop-color=\"#38bdf8\" stop-opacity=\".1\"/></linearGradient>\n<pattern id=\"l\" width=\"3\" height=\"3\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 0V3\" stroke=\"#030508\" stroke-opacity=\".5\"/></pattern>\n<path id=\"w\" d=\"M-150 122c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22V178H-150Z\"/>\n</defs>\n<style>\ntext{font:700 12px 'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,monospace;paint-order:stroke;stroke:#030508;stroke-width:3px;stroke-linejoin:round}\n.sl{animation:sl 2.4s linear infinite}\n@keyframes sl{to{transform:translateX(-150px)}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}.bm{display:none}}\n</style>\n<g clip-path=\"url(#k)\">\n<rect width=\"1200\" height=\"230\" fill=\"url(#b)\"/>\n<rect width=\"1200\" height=\"230\" fill=\"url(#o)\"/>\n<rect width=\"1200\" height=\"230\" fill=\"url(#z)\"/>\n<path d=\"M0 56H1200M0 122H1200\" stroke=\"#fde68a\" stroke-opacity=\".3\" stroke-dasharray=\"2 6\"/>\n<g class=\"sl\">\n<use href=\"#w\" fill=\"none\" stroke=\"#fb923c\" stroke-opacity=\".22\" stroke-width=\"9\" stroke-linejoin=\"round\"/>\n<use href=\"#w\" fill=\"url(#f)\"/>\n<use href=\"#w\" fill=\"url(#l)\"/>\n<use href=\"#w\" fill=\"none\" stroke=\"#fde68a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/>\n<path d=\"M-150 192H1350\" stroke=\"#38bdf8\" stroke-opacity=\".55\" stroke-width=\"8\" stroke-dasharray=\"1.5 28.5\"/>\n</g>\n<text x=\"24\" y=\"52\" fill=\"#fde68a\">S</text>\n<text x=\"24\" y=\"118\" fill=\"#fde68a\">D</text>\n<text x=\"28\" y=\"26\" fill=\"#fde68a\">UA DOPPLER · S/D 2.2 · RI 0.54</text>\n<text x=\"1172\" y=\"218\" text-anchor=\"end\" fill=\"#e6edf3\">GEEK × DR.</text>\n</g>\n<rect x=\".75\" y=\".75\" width=\"1198.5\" height=\"228.5\" rx=\"15.25\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\n</svg>"},{"id":"vault-1796507897403-txcx-2","name":"banner2.svg","title":"Geek × Dr. — laparoscope HUD","bytes":4503,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Geek × Dr. banner: a laparoscope camera view with two graspers triangulating on a pulsing target, wrapped in a surgical HUD\">\n<title>Geek × Dr. — laparoscope HUD</title>\n<defs>\n<clipPath id=\"k\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\n<clipPath id=\"d\"><circle cx=\"600\" cy=\"115\" r=\"104\"/></clipPath>\n<linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#030508\"/><stop offset=\"1\" stop-color=\"#0c121b\"/></linearGradient>\n<radialGradient id=\"t\" cx=\"596\" cy=\"105\" r=\"110\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#5b1a3a\"/><stop offset=\".55\" stop-color=\"#220c1c\"/><stop offset=\"1\" stop-color=\"#030508\"/></radialGradient>\n<pattern id=\"l\" width=\"4\" height=\"4\" patternUnits=\"userSpaceOnUse\"><path d=\"M0 0H4\" stroke=\"#fff\" stroke-opacity=\".04\"/></pattern>\n<path id=\"vs\" d=\"M500 150C540 128 560 160 600 140S690 96 720 112M556 56C580 92 600 84 622 104S660 166 646 206M506 196C550 176 574 196 614 186\"/>\n<g id=\"sh\" fill=\"none\" stroke-linecap=\"round\"><path d=\"M452 215L588 125\" stroke=\"#05080d\" stroke-width=\"12\"/><path d=\"M452 215L588 125\" stroke=\"#7c8aa0\" stroke-width=\"8.5\"/><path d=\"M452 215L588 125\" stroke=\"#e2e8f0\" stroke-width=\"2.5\" opacity=\".8\"/></g>\n</defs>\n<style>\ntext{font:700 12px 'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,monospace;paint-order:stroke;stroke:#030508;stroke-width:3px;stroke-linejoin:round}\n.f{transform-box:fill-box;transform-origin:center}\n.j{transform-origin:var(--o);animation:o 3.2s ease-in-out infinite}\n.tg{animation:pu 2s ease-in-out infinite}\n.rt{animation:rt 14s linear infinite}\n.bk{animation:bk 1.6s ease-in-out infinite}\n.sc{animation:sc 4s ease-in-out infinite alternate}\n@keyframes o{50%{transform:rotate(var(--r))}}\n@keyframes pu{50%{transform:scale(1.3);opacity:.45}}\n@keyframes rt{to{transform:rotate(360deg)}}\n@keyframes bk{50%{opacity:.15}}\n@keyframes sc{to{transform:translateX(208px)}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}.bm{display:none}}\n</style>\n<g clip-path=\"url(#k)\">\n<rect width=\"1200\" height=\"230\" fill=\"url(#b)\"/>\n<rect width=\"1200\" height=\"230\" fill=\"url(#l)\"/>\n<path d=\"M24 115H490M710 115H1176\" stroke=\"#22d3ee\" stroke-opacity=\".55\" stroke-width=\"1.5\"/>\n<path d=\"M24 115H490M710 115H1176\" stroke=\"#22d3ee\" stroke-opacity=\".5\" stroke-width=\"12\" stroke-dasharray=\"1.5 18.5\"/>\n<path d=\"M20 52V20H52M1148 20H1180V52M20 178V210H52M1180 178V210H1148\" fill=\"none\" stroke=\"#22d3ee\" stroke-opacity=\".5\" stroke-width=\"2\"/>\n<circle cx=\"600\" cy=\"115\" r=\"104\" fill=\"url(#t)\"/>\n<g clip-path=\"url(#d)\">\n<use href=\"#vs\" fill=\"none\" stroke=\"#fb7185\" stroke-opacity=\".3\" stroke-width=\"3.5\" stroke-linecap=\"round\"/>\n<use href=\"#vs\" fill=\"none\" stroke=\"#fda4af\" stroke-opacity=\".5\" stroke-width=\"1\"/>\n<use href=\"#sh\"/>\n<use href=\"#sh\" transform=\"translate(1200 0) scale(-1 1)\"/>\n<g fill=\"none\" stroke=\"#e2e8f0\" stroke-width=\"4\" stroke-linecap=\"round\">\n<path class=\"j\" style=\"--o:588px 125px;--r:-14deg\" d=\"M588 125L600 113\"/>\n<path class=\"j\" style=\"--o:588px 125px;--r:14deg\" d=\"M588 125L603 118\"/>\n<path class=\"j\" style=\"--o:612px 125px;--r:14deg\" d=\"M612 125L600 113\"/>\n<path class=\"j\" style=\"--o:612px 125px;--r:-14deg\" d=\"M612 125L597 118\"/>\n</g>\n<circle class=\"tg f\" cx=\"600\" cy=\"112\" r=\"16\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2\"/>\n<circle class=\"rt f\" cx=\"600\" cy=\"112\" r=\"32\" fill=\"none\" stroke=\"#fb7185\" stroke-width=\"1.6\" stroke-dasharray=\"3 7\"/>\n<path d=\"M600 86V96M600 128V138M574 112H584M616 112H626\" stroke=\"#22d3ee\" stroke-width=\"2\"/>\n<rect class=\"sc bm\" x=\"496\" y=\"0\" width=\"2.5\" height=\"230\" fill=\"#22d3ee\" opacity=\".5\"/>\n<path d=\"M524 66A92 92 0 0 1 574 32\" fill=\"none\" stroke=\"#fff\" stroke-opacity=\".3\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n</g>\n<circle cx=\"600\" cy=\"115\" r=\"104\" fill=\"none\" stroke=\"#22d3ee\" stroke-width=\"2.5\"/>\n<circle class=\"rt f\" cx=\"600\" cy=\"115\" r=\"110\" fill=\"none\" stroke=\"#22d3ee\" stroke-opacity=\".55\" stroke-width=\"2\" stroke-dasharray=\"2 9\"/>\n<circle class=\"bk\" cx=\"42\" cy=\"31\" r=\"5\" fill=\"#fb7185\"/>\n<text x=\"54\" y=\"35\" fill=\"#fb7185\">REC · 30° · 10 mm</text>\n<text x=\"24\" y=\"100\" fill=\"#22d3ee\">INSUFF 12 mmHg</text>\n<text x=\"1176\" y=\"100\" text-anchor=\"end\" fill=\"#22d3ee\">TRIANGULATION</text>\n<text x=\"1160\" y=\"200\" text-anchor=\"end\" fill=\"#e6edf3\">GEEK × DR.</text>\n</g>\n<rect x=\".75\" y=\".75\" width=\"1198.5\" height=\"228.5\" rx=\"15.25\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\n</svg>"},{"id":"vault-1796507897399-0pjo-1","name":"banner1.svg","title":"Geek × Dr. — karyotype 46,XX as barcodes","bytes":4648,"width":"1200","height":"230","viewBox":"0 0 1200 230","hasBlurFilter":false,"hasReducedMotion":true,"svgCode":"<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"1200\" height=\"230\" viewBox=\"0 0 1200 230\" role=\"img\" aria-label=\"Geek × Dr. banner: a neon karyotype, 46,XX, with 23 banded chromosome pairs like barcodes and a scanning beam\">\n<title>Geek × Dr. — karyotype 46,XX as barcodes</title>\n<defs>\n<clipPath id=\"k\"><rect width=\"1200\" height=\"230\" rx=\"16\"/></clipPath>\n<linearGradient id=\"b\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"1\"><stop offset=\"0\" stop-color=\"#030508\"/><stop offset=\"1\" stop-color=\"#0c121b\"/></linearGradient>\n<radialGradient id=\"v\" cx=\"600\" cy=\"110\" r=\"560\" gradientUnits=\"userSpaceOnUse\"><stop offset=\"0\" stop-color=\"#a78bfa\" stop-opacity=\".16\"/><stop offset=\"1\" stop-color=\"#a78bfa\" stop-opacity=\"0\"/></radialGradient>\n<linearGradient id=\"s\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop offset=\"0\" stop-color=\"#22d3ee\" stop-opacity=\"0\"/><stop offset=\".85\" stop-color=\"#22d3ee\" stop-opacity=\".28\"/><stop offset=\"1\" stop-color=\"#e0fbff\" stop-opacity=\".7\"/></linearGradient>\n<g id=\"p\" fill=\"currentColor\"><rect width=\"13\" height=\"100\" rx=\"6.5\"/><rect x=\"17\" width=\"13\" height=\"100\" rx=\"6.5\"/><path d=\"M0 36H30\" stroke=\"#030508\" stroke-width=\"5\"/><path d=\"M0 14H30M0 52H30M0 73H30M0 90H30\" stroke=\"#030508\" stroke-width=\"2.6\"/><path d=\"M0 24H30M0 62H30M0 82H30\" stroke=\"#030508\" stroke-width=\"1.2\"/></g>\n</defs>\n<style>\ntext{font:700 12px 'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,monospace;paint-order:stroke;stroke:#030508;stroke-width:3px;stroke-linejoin:round}\n.q{animation:q 8s ease-in-out infinite}\n.sw{animation:sw 7s linear infinite}\n@keyframes q{0%,100%{opacity:.6}50%{opacity:1}}\n@keyframes sw{from{transform:translateX(-110px)}to{transform:translateX(1210px)}}\n@media (prefers-reduced-motion:reduce){*{animation:none!important}.bm{display:none}}\n</style>\n<g clip-path=\"url(#k)\">\n<rect width=\"1200\" height=\"230\" fill=\"url(#b)\"/>\n<rect width=\"1200\" height=\"230\" fill=\"url(#v)\"/>\n<path d=\"M24 92H1176\" stroke=\"#fff\" stroke-opacity=\".14\" stroke-dasharray=\"3 7\"/>\n<path d=\"M24 192H1176\" stroke=\"#38bdf8\" stroke-opacity=\".5\" stroke-width=\"8\" stroke-dasharray=\"1.5 18.5\"/>\n<g class=\"q\" style=\"animation-delay:-8s\">\n<use href=\"#p\" transform=\"translate(57 50.2) scale(1 1.16)\" color=\"#00e676\"/>\n<use href=\"#p\" transform=\"translate(105 51.7) scale(1 1.12)\" color=\"#00e676\"/>\n<use href=\"#p\" transform=\"translate(153 57.4) scale(1 .96)\" color=\"#00e676\"/>\n</g>\n<g class=\"q\" style=\"animation-delay:-7.1s\">\n<use href=\"#p\" transform=\"translate(201 59.6) scale(1 .9)\" color=\"#10b981\"/>\n<use href=\"#p\" transform=\"translate(249 60.3) scale(1 .88)\" color=\"#10b981\"/>\n</g>\n<g class=\"q\" style=\"animation-delay:-6.2s\">\n<use href=\"#p\" transform=\"translate(297 62.5) scale(1 .82)\" color=\"#22d3ee\"/>\n<use href=\"#p\" transform=\"translate(345 63.9) scale(1 .78)\" color=\"#22d3ee\"/>\n<use href=\"#p\" transform=\"translate(393 65.4) scale(1 .74)\" color=\"#22d3ee\"/>\n<use href=\"#p\" transform=\"translate(441 66.8) scale(1 .7)\" color=\"#22d3ee\"/>\n<use href=\"#p\" transform=\"translate(489 67.5) scale(1 .68)\" color=\"#22d3ee\"/>\n<use href=\"#p\" transform=\"translate(537 67.5) scale(1 .68)\" color=\"#22d3ee\"/>\n<use href=\"#p\" transform=\"translate(585 68.2) scale(1 .66)\" color=\"#22d3ee\"/>\n</g>\n<g class=\"q\" style=\"animation-delay:-5.3s\">\n<use href=\"#p\" transform=\"translate(633 71.1) scale(1 .58)\" color=\"#38bdf8\"/>\n<use href=\"#p\" transform=\"translate(681 72.2) scale(1 .55)\" color=\"#38bdf8\"/>\n<use href=\"#p\" transform=\"translate(729 72.9) scale(1 .53)\" color=\"#38bdf8\"/>\n</g>\n<g class=\"q\" style=\"animation-delay:-4.4s\">\n<use href=\"#p\" transform=\"translate(777 75.1) scale(1 .47)\" color=\"#a78bfa\"/>\n<use href=\"#p\" transform=\"translate(825 75.8) scale(1 .45)\" color=\"#a78bfa\"/>\n<use href=\"#p\" transform=\"translate(873 76.9) scale(1 .42)\" color=\"#a78bfa\"/>\n</g>\n<g class=\"q\" style=\"animation-delay:-3.5s\">\n<use href=\"#p\" transform=\"translate(921 78.3) scale(1 .38)\" color=\"#f472b6\"/>\n<use href=\"#p\" transform=\"translate(969 78.3) scale(1 .38)\" color=\"#f472b6\"/>\n</g>\n<g class=\"q\" style=\"animation-delay:-2.6s\">\n<use href=\"#p\" transform=\"translate(1017 81.2) scale(1 .3)\" color=\"#fb7185\"/>\n<use href=\"#p\" transform=\"translate(1065 80.5) scale(1 .32)\" color=\"#fb7185\"/>\n</g>\n<g class=\"q\" style=\"animation-delay:-1.7s\">\n<use href=\"#p\" transform=\"translate(1113 63.2) scale(1 .8)\" color=\"#fbbf24\"/>\n</g>\n<rect class=\"sw bm\" width=\"110\" height=\"230\" fill=\"url(#s)\"/>\n<text x=\"1128\" y=\"170\" text-anchor=\"middle\" fill=\"#fbbf24\">XX</text>\n<text x=\"28\" y=\"34\" fill=\"#00e676\">KARYOTYPE 46,XX</text>\n<text x=\"1172\" y=\"214\" text-anchor=\"end\" fill=\"#e6edf3\">GEEK × DR.</text>\n</g>\n<rect x=\".75\" y=\".75\" width=\"1198.5\" height=\"228.5\" rx=\"15.25\" fill=\"none\" stroke=\"#262e39\" stroke-width=\"1.5\"/>\n</svg>"}]}</script>
+  <script>
+    (function () {
+      'use strict';
+
+      var STORAGE_PINS = 'bannerVault.pins';
+      var STORAGE_SURFACE = 'bannerVault.surface';
+      var STORAGE_DRAFT = 'bannerVault.draft';
+
+      var DEFAULT_PROFILE = {
+        name: 'Dr. Rishabh Kumar Mahato',
+        headline: 'MBBS \u00b7 Future MS OB-GYN \u00b7 Systems Tinkerer \u00b7 Offline-First & FOSS',
+        tagline: 'Surgical precision in craft. Zero-bloat utilities & automation for everyday workflows.',
+        badge1Label: 'Website',
+        badge1Value: 'drrkm.pages.dev/web',
+        badge2Label: 'Profile Hub',
+        badge2Value: 'drrkm.pages.dev/me'
+      };
+
+      var SURFACES = {
+        'gh-dark': {
+          label: 'GH Dark',
+          bg: '#0d1117',
+          border: '#30363d',
+          text: '#f0f6fc',
+          muted: '#8b949e',
+          divider: '#21262d'
+        },
+        'dimmed': {
+          label: 'Dimmed',
+          bg: '#22272e',
+          border: '#444c56',
+          text: '#adbac7',
+          muted: '#768390',
+          divider: '#373e47'
+        },
+        'gh-light': {
+          label: 'GH Light',
+          bg: '#ffffff',
+          border: '#d0d7de',
+          text: '#1f2328',
+          muted: '#656d76',
+          divider: '#d8dee4'
+        },
+        'amoled': {
+          label: 'AMOLED',
+          bg: '#000000',
+          border: '#262e39',
+          text: '#f0f6fc',
+          muted: '#8b949e',
+          divider: '#1b222c'
+        }
+      };
+
+      var SURFACE_ORDER = ['gh-dark', 'dimmed', 'gh-light', 'amoled'];
+
+      var VIEWPORTS = {
+        'gh-desktop': { max: '896px', grid: false },
+        'native': { max: '1200px', grid: false },
+        'mobile': { max: '390px', grid: false },
+        'grid-2': { max: '896px', grid: true }
+      };
+
+      var activeRootItem = {
+        id: 'active-root-banner',
+        name: 'banner.svg',
+        title: 'Pinned Active Root Banner (../banner.svg)',
+        path: '../banner.svg',
+        source: 'active',
+        active: true,
+        width: '',
+        height: '',
+        viewBox: '',
+        loadError: false
+      };
+
+      var initial = loadInitialVaultState();
+
+      var state = {
+        savedAt: initial.savedAt,
+        draftUpdatedAt: initial.draftUpdatedAt,
+        dirtyCount: initial.dirtyCount,
+        isDirty: initial.isDirty,
+        profile: initial.profile,
+        banners: initial.banners,
+        intakeSeq: 0,
+        filter: 'all',
+        query: '',
+        surface: loadSurface(),
+        viewport: 'gh-desktop',
+        profileContext: false,
+        comparePinned: false,
+        pins: loadPins(),
+        lightboxId: null,
+        lightboxNative: false
+      };
+
+      var blobUrlMap = new Map();
+      var saveVaultBlobUrl = null;
+      var toastTimer = null;
+      var dragDepth = 0;
+
+      var els = {
+        gallery: document.getElementById('gallery'),
+        counter: document.getElementById('vaultCounter'),
+        stamp: document.getElementById('vaultStamp'),
+        searchInput: document.getElementById('searchInput'),
+        searchClear: document.getElementById('searchClear'),
+        profileToggle: document.getElementById('profileToggle'),
+        editProfileBtn: document.getElementById('editProfileBtn'),
+        compareToggle: document.getElementById('compareToggle'),
+        addSvgBtn: document.getElementById('addSvgBtn'),
+        saveVaultBtn: document.getElementById('saveVaultBtn'),
+        unsavedBar: document.getElementById('unsavedBar'),
+        unsavedBarLabel: document.getElementById('unsavedBarLabel'),
+        unsavedBarSaveBtn: document.getElementById('unsavedBarSaveBtn'),
+        intakeBackdrop: document.getElementById('intakeBackdrop'),
+        intakeClose: document.getElementById('intakeClose'),
+        intakeTextarea: document.getElementById('intakeTextarea'),
+        intakeFileInput: document.getElementById('intakeFileInput'),
+        intakeClearBtn: document.getElementById('intakeClearBtn'),
+        intakeSubmitBtn: document.getElementById('intakeSubmitBtn'),
+        intakeError: document.getElementById('intakeError'),
+        profileBackdrop: document.getElementById('profileBackdrop'),
+        profileClose: document.getElementById('profileClose'),
+        profileForm: document.getElementById('profileForm'),
+        profName: document.getElementById('profName'),
+        profHeadline: document.getElementById('profHeadline'),
+        profTagline: document.getElementById('profTagline'),
+        profBadge1Label: document.getElementById('profBadge1Label'),
+        profBadge1Value: document.getElementById('profBadge1Value'),
+        profBadge2Label: document.getElementById('profBadge2Label'),
+        profBadge2Value: document.getElementById('profBadge2Value'),
+        profileResetBtn: document.getElementById('profileResetBtn'),
+        profileCancelBtn: document.getElementById('profileCancelBtn'),
+        saveVaultBackdrop: document.getElementById('saveVaultBackdrop'),
+        saveVaultClose: document.getElementById('saveVaultClose'),
+        saveVaultDownloadLink: document.getElementById('saveVaultDownloadLink'),
+        saveVaultStats: document.getElementById('saveVaultStats'),
+        saveMoveCmd: document.getElementById('saveMoveCmd'),
+        copyMoveCmdBtn: document.getElementById('copyMoveCmdBtn'),
+        saveDoneBtn: document.getElementById('saveDoneBtn'),
+        lightboxBackdrop: document.getElementById('lightboxBackdrop'),
+        lbClose: document.getElementById('lbClose'),
+        lbTitle: document.getElementById('lbTitle'),
+        lbSubtitle: document.getElementById('lbSubtitle'),
+        lbChips: document.getElementById('lbChips'),
+        lbStage: document.getElementById('lbStage'),
+        lbImg: document.getElementById('lbImg'),
+        lbScaleFit: document.getElementById('lbScaleFit'),
+        lbScaleNative: document.getElementById('lbScaleNative'),
+        lbPrev: document.getElementById('lbPrev'),
+        lbNext: document.getElementById('lbNext'),
+        lbPin: document.getElementById('lbPin'),
+        lbCopy: document.getElementById('lbCopy'),
+        lbExport: document.getElementById('lbExport'),
+        lbPromote: document.getElementById('lbPromote'),
+        dropOverlay: document.getElementById('dropOverlay'),
+        toast: document.getElementById('toast')
+      };
+
+      function cloneProfile(raw) {
+        var src = raw && typeof raw === 'object' ? raw : {};
+        return {
+          name: typeof src.name === 'string' ? src.name : DEFAULT_PROFILE.name,
+          headline: typeof src.headline === 'string' ? src.headline : DEFAULT_PROFILE.headline,
+          tagline: typeof src.tagline === 'string' ? src.tagline : DEFAULT_PROFILE.tagline,
+          badge1Label: typeof src.badge1Label === 'string' ? src.badge1Label : DEFAULT_PROFILE.badge1Label,
+          badge1Value: typeof src.badge1Value === 'string' ? src.badge1Value : DEFAULT_PROFILE.badge1Value,
+          badge2Label: typeof src.badge2Label === 'string' ? src.badge2Label : DEFAULT_PROFILE.badge2Label,
+          badge2Value: typeof src.badge2Value === 'string' ? src.badge2Value : DEFAULT_PROFILE.badge2Value
+        };
+      }
+
+      function normalizeVaultBanner(raw, index) {
+        if (!raw || typeof raw !== 'object' || typeof raw.svgCode !== 'string') return null;
+        var cleanSvg = stripSvgMetadata(raw.svgCode);
+        if (!/<svg\b/i.test(cleanSvg)) return null;
+        var meta = extractSvgTelemetry(cleanSvg);
+        return {
+          id: (typeof raw.id === 'string' && raw.id) ? raw.id : ('vault-' + Date.now() + '-' + (index + 1)),
+          name: (typeof raw.name === 'string' && raw.name) ? raw.name : ('banner' + (index + 1) + '.svg'),
+          title: typeof raw.title === 'string' ? raw.title : meta.title,
+          source: 'vault',
+          active: false,
+          bytes: typeof raw.bytes === 'number' && raw.bytes > 0 ? raw.bytes : meta.bytes,
+          width: typeof raw.width === 'string' && raw.width ? raw.width : meta.width,
+          height: typeof raw.height === 'string' && raw.height ? raw.height : meta.height,
+          viewBox: typeof raw.viewBox === 'string' && raw.viewBox ? raw.viewBox : meta.viewBox,
+          hasMetadata: /<metadata\b|xmlns:c2pa/i.test(cleanSvg),
+          hasBlurFilter: typeof raw.hasBlurFilter === 'boolean' ? raw.hasBlurFilter : meta.hasBlurFilter,
+          hasReducedMotion: typeof raw.hasReducedMotion === 'boolean' ? raw.hasReducedMotion : meta.hasReducedMotion,
+          svgCode: cleanSvg
+        };
+      }
+
+      function normalizeBannerList(list) {
+        if (!Array.isArray(list)) return [];
+        var out = [];
+        for (var i = 0; i < list.length; i++) {
+          var item = normalizeVaultBanner(list[i], i);
+          if (item) out.push(item);
+        }
+        return out;
+      }
+
+      function parseBakedVault() {
+        var el = document.getElementById('banner-vault');
+        var fallback = { savedAt: 0, profile: cloneProfile(DEFAULT_PROFILE), banners: [] };
+        if (!el) return fallback;
+        try {
+          var parsed = JSON.parse(el.textContent || '{}');
+          return {
+            savedAt: Number(parsed.savedAt || 0),
+            profile: cloneProfile(parsed.profile),
+            banners: normalizeBannerList(parsed.banners)
+          };
+        } catch (err) {
+          return fallback;
+        }
+      }
+
+      function readDraft() {
+        try {
+          var raw = localStorage.getItem(STORAGE_DRAFT);
+          if (!raw) return null;
+          var parsed = JSON.parse(raw);
+          if (!parsed || typeof parsed !== 'object') return null;
+          return parsed;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function clearDraft() {
+        try {
+          localStorage.removeItem(STORAGE_DRAFT);
+        } catch (err) { /* ignore storage errors */ }
+      }
+
+      function loadInitialVaultState() {
+        var baked = parseBakedVault();
+        var draft = readDraft();
+        var draftUpdated = draft ? Number(draft.updatedAt || 0) : 0;
+
+        if (draft && draftUpdated > baked.savedAt) {
+          return {
+            savedAt: baked.savedAt,
+            draftUpdatedAt: draftUpdated,
+            dirtyCount: Math.max(1, Number(draft.dirtyCount || 1)),
+            isDirty: true,
+            profile: cloneProfile(draft.profile || baked.profile),
+            banners: normalizeBannerList(draft.banners)
+          };
+        }
+
+        if (draft && baked.savedAt >= draftUpdated) {
+          clearDraft();
+        }
+
+        return {
+          savedAt: baked.savedAt,
+          draftUpdatedAt: 0,
+          dirtyCount: 0,
+          isDirty: false,
+          profile: baked.profile,
+          banners: baked.banners
+        };
+      }
+
+      function persistDraft() {
+        try {
+          localStorage.setItem(STORAGE_DRAFT, JSON.stringify({
+            updatedAt: state.draftUpdatedAt,
+            dirtyCount: state.dirtyCount,
+            profile: state.profile,
+            banners: state.banners
+          }));
+        } catch (err) {
+          showToast('Storage quota exceeded — save HTML file immediately!');
+        }
+      }
+
+      function handleBeforeUnload(e) {
+        if (!state.isDirty) return undefined;
+        e.preventDefault();
+        e.returnValue = '';
+        return '';
+      }
+
+      function syncDirtyUi() {
+        window.onbeforeunload = state.isDirty ? handleBeforeUnload : null;
+
+        els.unsavedBar.classList.toggle('visible', state.isDirty);
+        els.unsavedBarLabel.textContent = 'UNSAVED VAULT CHANGES (' + state.dirtyCount + ') \u2014 Click "Save Vault HTML" and overwrite assets/studio/preview.html';
+
+        els.saveVaultBtn.classList.toggle('is-dirty', state.isDirty);
+        els.saveVaultBtn.textContent = state.isDirty
+          ? ('Save Vault HTML (' + state.dirtyCount + ')')
+          : 'Save Vault HTML';
+
+        if (state.isDirty) {
+          els.stamp.textContent = 'Draft unsaved (' + state.dirtyCount + ' change' + (state.dirtyCount === 1 ? '' : 's') + ')';
+        } else if (state.savedAt > 0) {
+          els.stamp.textContent = 'Saved ' + formatTimestamp(state.savedAt);
+        } else {
+          els.stamp.textContent = 'Vault clean';
+        }
+      }
+
+      function markDirty(delta) {
+        var step = typeof delta === 'number' && delta > 0 ? delta : 1;
+        state.dirtyCount += step;
+        state.isDirty = true;
+        state.draftUpdatedAt = Math.max(Date.now(), (state.draftUpdatedAt || 0) + 1, (state.savedAt || 0) + 1);
+        persistDraft();
+        syncDirtyUi();
+      }
+
+      function clearDirtyAlertForSession() {
+        state.isDirty = false;
+        state.dirtyCount = 0;
+        syncDirtyUi();
+      }
+
+      function formatTimestamp(ms) {
+        var d = new Date(ms);
+        if (isNaN(d.getTime())) return '';
+        var pad = function (n) { return n < 10 ? ('0' + n) : String(n); };
+        return pad(d.getDate()) + '-' + pad(d.getMonth() + 1) + '-' + d.getFullYear() + ' ' +
+          pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+
+      function loadSurface() {
+        try {
+          var saved = localStorage.getItem(STORAGE_SURFACE);
+          return (saved && SURFACES[saved]) ? saved : 'gh-dark';
+        } catch (err) {
+          return 'gh-dark';
+        }
+      }
+
+      function saveSurface(surfaceKey) {
+        try {
+          localStorage.setItem(STORAGE_SURFACE, surfaceKey);
+        } catch (err) { /* ignore storage errors */ }
+      }
+
+      function loadPins() {
+        try {
+          var raw = localStorage.getItem(STORAGE_PINS);
+          var parsed = raw ? JSON.parse(raw) : [];
+          return new Set(Array.isArray(parsed) ? parsed : []);
+        } catch (err) {
+          return new Set();
+        }
+      }
+
+      function savePins() {
+        try {
+          localStorage.setItem(STORAGE_PINS, JSON.stringify(Array.from(state.pins)));
+        } catch (err) { /* ignore storage errors */ }
+      }
+
+      function showToast(msg) {
+        els.toast.textContent = msg;
+        els.toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          els.toast.classList.remove('show');
+        }, 2600);
+      }
+
+      function copyText(text) {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          return navigator.clipboard.writeText(text).catch(function () {
+            return fallbackCopy(text);
+          });
+        }
+        return fallbackCopy(text);
+      }
+
+      function fallbackCopy(text) {
+        return new Promise(function (resolve, reject) {
+          var ta = document.createElement('textarea');
+          ta.value = text;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            var ok = document.execCommand('copy');
+            document.body.removeChild(ta);
+            if (ok) resolve(); else reject(new Error('copy failed'));
+          } catch (err) {
+            document.body.removeChild(ta);
+            reject(err);
+          }
+        });
+      }
+
+      function getAllItems() {
+        return [activeRootItem].concat(state.banners);
+      }
+
+      function getBlobUrl(item) {
+        if (!item.svgCode) return item.path || '';
+        if (blobUrlMap.has(item.id)) return blobUrlMap.get(item.id);
+        var blob = new Blob([item.svgCode], { type: 'image/svg+xml;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        blobUrlMap.set(item.id, url);
+        return url;
+      }
+
+      function revokeItemBlob(item) {
+        if (blobUrlMap.has(item.id)) {
+          var url = blobUrlMap.get(item.id);
+          blobUrlMap.delete(item.id);
+          setTimeout(function () {
+            URL.revokeObjectURL(url);
+          }, 250);
+        }
+      }
+
+      function stripSvgMetadata(svgCode) {
+        return String(svgCode || '')
+          .replace(/\s+xmlns:c2pa\s*=\s*(?:"[^"]*"|'[^']*')/gi, '')
+          .replace(/<metadata\b[^>]*\/>/gi, '')
+          .replace(/<metadata\b[\s\S]*?<\/metadata>/gi, '')
+          .trim();
+      }
+
+      function getAttr(attrs, name) {
+        var re = new RegExp('(?:^|\\s)' + name + '\\s*=\\s*(?:"([^"]*)"|\'([^\']*)\')', 'i');
+        var m = re.exec(attrs);
+        if (!m) return '';
+        return (m[1] !== undefined ? m[1] : m[2] || '').trim();
+      }
+
+      function decodeTitle(raw) {
+        var doc = new DOMParser().parseFromString('<!doctype html><body>' + raw, 'text/html');
+        return (doc.body.textContent || '').replace(/\s+/g, ' ').trim();
+      }
+
+      function extractSvgBlocks(rawText) {
+        var text = String(rawText || '');
+        var blocks = [];
+        var tagRe = /<\/?svg\b[^>]*>/gi;
+        var depth = 0;
+        var startIdx = -1;
+        var m;
+
+        while ((m = tagRe.exec(text)) !== null) {
+          var tag = m[0];
+          var isClose = tag.charAt(1) === '/';
+          var isSelfClose = !isClose && /\/\s*>$/.test(tag);
+
+          if (!isClose) {
+            if (depth === 0) {
+              if (isSelfClose) {
+                blocks.push(tag);
+                continue;
+              }
+              startIdx = m.index;
+            }
+            if (!isSelfClose) depth += 1;
+          } else if (depth > 0) {
+            depth -= 1;
+            if (depth === 0 && startIdx !== -1) {
+              blocks.push(text.slice(startIdx, m.index + tag.length));
+              startIdx = -1;
+            }
+          }
+        }
+        return blocks;
+      }
+
+      function extractSvgTelemetry(cleanSvg) {
+        var titleMatch = /<title\b[^>]*>([\s\S]*?)<\/title>/i.exec(cleanSvg);
+        var title = titleMatch ? decodeTitle(titleMatch[1]) : '';
+        var openMatch = /<svg\b([^>]*)>/i.exec(cleanSvg);
+        var attrs = openMatch ? openMatch[1] : '';
+        return {
+          title: title,
+          bytes: new Blob([cleanSvg]).size,
+          width: getAttr(attrs, 'width'),
+          height: getAttr(attrs, 'height'),
+          viewBox: getAttr(attrs, 'viewBox'),
+          hasBlurFilter: /feGaussianBlur/i.test(cleanSvg),
+          hasReducedMotion: /prefers-reduced-motion/i.test(cleanSvg)
+        };
+      }
+
+      function getMaxBannerIndex() {
+        var max = 0;
+        for (var i = 0; i < state.banners.length; i++) {
+          var m = /^banner(\d+)\.svg$/i.exec(state.banners[i].name || '');
+          if (m) {
+            var n = parseInt(m[1], 10);
+            if (n > max) max = n;
+          }
+        }
+        return max;
+      }
+
+      function makeUniqueVaultId() {
+        var existing = new Set();
+        for (var i = 0; i < state.banners.length; i++) {
+          existing.add(state.banners[i].id);
+        }
+        var candidate;
+        do {
+          state.intakeSeq += 1;
+          candidate = 'vault-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6) + '-' + state.intakeSeq;
+        } while (existing.has(candidate));
+        return candidate;
+      }
+
+      function createVaultItem(rawSvg, assignedName) {
+        var cleanSvg = stripSvgMetadata(rawSvg);
+        var meta = extractSvgTelemetry(cleanSvg);
+        return {
+          id: makeUniqueVaultId(),
+          name: assignedName,
+          title: meta.title,
+          source: 'vault',
+          active: false,
+          bytes: meta.bytes,
+          width: meta.width,
+          height: meta.height,
+          viewBox: meta.viewBox,
+          hasMetadata: /<metadata\b|xmlns:c2pa/i.test(cleanSvg),
+          hasBlurFilter: meta.hasBlurFilter,
+          hasReducedMotion: meta.hasReducedMotion,
+          svgCode: cleanSvg
+        };
+      }
+
+      function ingestSvgText(rawText) {
+        var blocks = extractSvgBlocks(rawText);
+        if (!blocks.length) return [];
+
+        var nextIdx = getMaxBannerIndex();
+        var addedItems = [];
+        for (var i = 0; i < blocks.length; i++) {
+          nextIdx += 1;
+          addedItems.push(createVaultItem(blocks[i], 'banner' + nextIdx + '.svg'));
+        }
+
+        state.banners = addedItems.concat(state.banners);
+        markDirty(addedItems.length);
+        render();
+        return addedItems;
+      }
+
+      function formatDimensions(item) {
+        if (item.width && item.height) return item.width + '\u00d7' + item.height;
+        if (item.viewBox) {
+          var parts = item.viewBox.trim().split(/[\s,]+/);
+          if (parts.length === 4) return parts[2] + '\u00d7' + parts[3];
+          return item.viewBox;
+        }
+        return item.active ? '../banner.svg' : 'auto';
+      }
+
+      function formatBytes(bytes) {
+        return (Number(bytes || 0) / 1024).toFixed(1) + ' KB';
+      }
+
+      function getActiveReadmeImgSnippet() {
+        var alt = (state.profile.name + ' \u2014 Geek x Dr. (OB-GYN)').replace(/"/g, '&quot;');
+        return '<img src="./assets/banner.svg" alt="' + alt + '" width="100%" />';
+      }
+
+      function downloadCleanSvg(item, targetFilename) {
+        if (!item || !item.svgCode) return;
+        var cleaned = stripSvgMetadata(item.svgCode) + '\n';
+        var filename = targetFilename || item.name || 'banner.svg';
+        var blob = new Blob([cleaned], { type: 'image/svg+xml;charset=utf-8' });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast('Exported ' + filename);
+      }
+
+      function getVisibleItems() {
+        var all = getAllItems();
+        var q = state.query.trim().toLowerCase();
+
+        return all.filter(function (item) {
+          if (state.comparePinned && !state.pins.has(item.id)) return false;
+
+          if (state.filter === 'active' && !item.active) return false;
+          if (state.filter === 'vault' && item.active) return false;
+          if (state.filter === 'pinned' && !state.pins.has(item.id)) return false;
+
+          if (!q) return true;
+          var dims = formatDimensions(item);
+          var haystack = [item.name, item.title, item.id, item.source, dims, dims.replace('\u00d7', 'x')].join(' ').toLowerCase();
+          return haystack.indexOf(q) !== -1;
+        });
+      }
+
+      function applySurface() {
+        var s = SURFACES[state.surface] || SURFACES['gh-dark'];
+        var rootStyle = document.documentElement.style;
+        rootStyle.setProperty('--stage-bg', s.bg);
+        rootStyle.setProperty('--stage-border', s.border);
+        rootStyle.setProperty('--stage-text', s.text);
+        rootStyle.setProperty('--stage-muted', s.muted);
+        rootStyle.setProperty('--stage-divider', s.divider);
+
+        document.querySelectorAll('[data-surface]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.surface === state.surface);
+        });
+        document.querySelectorAll('[data-lb-surface]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.lbSurface === state.surface);
+        });
+      }
+
+      function applyViewport() {
+        var vp = VIEWPORTS[state.viewport] || VIEWPORTS['gh-desktop'];
+        document.documentElement.style.setProperty('--canvas-max', vp.max);
+
+        var isGrid = vp.grid && !state.comparePinned;
+        els.gallery.classList.toggle('mode-grid', isGrid);
+        els.gallery.classList.toggle('mode-compare', state.comparePinned);
+        els.gallery.classList.toggle('show-profile', state.profileContext);
+
+        document.querySelectorAll('[data-viewport]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.viewport === state.viewport);
+        });
+
+        els.profileToggle.classList.toggle('active', state.profileContext);
+        els.profileToggle.setAttribute('aria-pressed', String(state.profileContext));
+        els.compareToggle.classList.toggle('active', state.comparePinned);
+        els.compareToggle.setAttribute('aria-pressed', String(state.comparePinned));
+      }
+
+      function makeChip(text, className) {
+        var span = document.createElement('span');
+        span.className = 'chip' + (className ? ' ' + className : '');
+        span.textContent = text;
+        return span;
+      }
+
+      function populateItemChips(container, item) {
+        container.textContent = '';
+        if (item.active) {
+          container.appendChild(makeChip('ACTIVE', 'chip-active'));
+          container.appendChild(makeChip('../banner.svg', 'chip-root'));
+          if (item.width && item.height) {
+            container.appendChild(makeChip(item.width + '\u00d7' + item.height));
+          }
+          if (item.loadError) {
+            container.appendChild(makeChip('NOT FOUND', 'chip-blur'));
+          }
+          return;
+        }
+
+        container.appendChild(makeChip('VAULT', 'chip-vault'));
+        container.appendChild(makeChip(formatDimensions(item)));
+        container.appendChild(makeChip(formatBytes(item.bytes)));
+        if (item.hasMetadata) container.appendChild(makeChip('METADATA', 'chip-meta'));
+        if (item.hasBlurFilter) container.appendChild(makeChip('BLUR', 'chip-blur'));
+        if (!item.hasReducedMotion) container.appendChild(makeChip('NO-PRM', 'chip-noprm'));
+      }
+
+      function buildProfileMock() {
+        var pData = state.profile;
+        var box = document.createElement('div');
+        box.className = 'profile-mock';
+
+        var h2 = document.createElement('h2');
+        h2.textContent = pData.name || DEFAULT_PROFILE.name;
+        box.appendChild(h2);
+
+        if (pData.headline || pData.tagline) {
+          var p = document.createElement('p');
+          if (pData.headline) {
+            var strong = document.createElement('strong');
+            strong.textContent = pData.headline;
+            p.appendChild(strong);
+          }
+          if (pData.headline && pData.tagline) {
+            p.appendChild(document.createElement('br'));
+          }
+          if (pData.tagline) {
+            var em = document.createElement('em');
+            em.className = 'sub-em';
+            em.textContent = pData.tagline;
+            p.appendChild(em);
+          }
+          box.appendChild(p);
+        }
+
+        var badges = document.createElement('div');
+        badges.className = 'gh-badges';
+
+        function createFlatBadge(label, value, colorClass) {
+          var badge = document.createElement('span');
+          badge.className = 'gh-badge';
+          var k = document.createElement('span');
+          k.className = 'gh-badge-k';
+          k.textContent = label;
+          var v = document.createElement('span');
+          v.className = 'gh-badge-v ' + colorClass;
+          v.textContent = value;
+          badge.appendChild(k);
+          badge.appendChild(v);
+          return badge;
+        }
+
+        if (pData.badge1Label || pData.badge1Value) {
+          badges.appendChild(createFlatBadge(pData.badge1Label || 'Link', pData.badge1Value || '', 'emerald'));
+        }
+        if (pData.badge2Label || pData.badge2Value) {
+          badges.appendChild(createFlatBadge(pData.badge2Label || 'Hub', pData.badge2Value || '', 'sky'));
+        }
+
+        if (badges.childNodes.length) {
+          box.appendChild(badges);
+        }
+        return box;
+      }
+
+      function togglePin(id) {
+        if (state.pins.has(id)) {
+          state.pins.delete(id);
+        } else {
+          state.pins.add(id);
+        }
+        savePins();
+        render();
+        if (state.lightboxId === id) {
+          syncLightboxMeta();
+        }
+      }
+
+      function deleteVaultBanner(item) {
+        state.banners = state.banners.filter(function (x) { return x.id !== item.id; });
+        if (state.pins.has(item.id)) {
+          state.pins.delete(item.id);
+          savePins();
+        }
+        if (state.lightboxId === item.id) {
+          closeLightbox();
+        }
+        markDirty(1);
+        render();
+        revokeItemBlob(item);
+        showToast('Deleted ' + item.name);
+      }
+
+      function buildCard(item) {
+        var isPinned = state.pins.has(item.id);
+        var card = document.createElement('article');
+        card.className = 'card' + (isPinned ? ' is-pinned' : '') + (item.active ? ' is-active-banner' : '');
+
+        // Header
+        var head = document.createElement('div');
+        head.className = 'card-head';
+
+        var ident = document.createElement('div');
+        ident.className = 'card-ident';
+
+        var titleRow = document.createElement('div');
+        titleRow.className = 'card-title-row';
+
+        var nameSpan = document.createElement('span');
+        nameSpan.className = 'card-name';
+        nameSpan.textContent = item.name;
+        titleRow.appendChild(nameSpan);
+        ident.appendChild(titleRow);
+
+        if (item.title && item.title !== item.name) {
+          var sub = document.createElement('div');
+          sub.className = 'card-subtitle';
+          sub.textContent = item.title;
+          ident.appendChild(sub);
+        }
+
+        var chips = document.createElement('div');
+        chips.className = 'chips';
+        populateItemChips(chips, item);
+
+        head.appendChild(ident);
+        head.appendChild(chips);
+        card.appendChild(head);
+
+        // Stage
+        var stageWrap = document.createElement('div');
+        stageWrap.className = 'stage-wrap';
+
+        var canvas = document.createElement('div');
+        canvas.className = 'stage-canvas';
+
+        var bannerBtn = document.createElement('button');
+        bannerBtn.type = 'button';
+        bannerBtn.className = 'banner-btn';
+        bannerBtn.title = 'Click to inspect ' + item.name;
+        bannerBtn.addEventListener('click', function () {
+          openLightbox(item.id);
+        });
+
+        var img = document.createElement('img');
+        img.className = 'banner-img';
+        img.alt = item.title || item.name;
+        img.src = getBlobUrl(item);
+
+        if (item.active) {
+          img.addEventListener('load', function () {
+            item.loadError = false;
+            if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+              item.width = String(img.naturalWidth);
+              item.height = String(img.naturalHeight);
+              populateItemChips(chips, item);
+              if (state.lightboxId === item.id) syncLightboxMeta();
+            }
+          });
+          img.addEventListener('error', function () {
+            item.loadError = true;
+            populateItemChips(chips, item);
+          });
+        }
+
+        bannerBtn.appendChild(img);
+        canvas.appendChild(bannerBtn);
+        canvas.appendChild(buildProfileMock());
+        stageWrap.appendChild(canvas);
+        card.appendChild(stageWrap);
+
+        // Footer
+        var foot = document.createElement('div');
+        foot.className = 'card-foot';
+
+        var leftActions = document.createElement('div');
+        leftActions.className = 'foot-actions';
+
+        var pinBtn = document.createElement('button');
+        pinBtn.type = 'button';
+        pinBtn.className = 'act-btn' + (isPinned ? ' pinned' : '');
+        pinBtn.textContent = isPinned ? '\u2605 Pinned' : '\u2606 Pin';
+        pinBtn.addEventListener('click', function () {
+          togglePin(item.id);
+        });
+        leftActions.appendChild(pinBtn);
+
+        var inspectBtn = document.createElement('button');
+        inspectBtn.type = 'button';
+        inspectBtn.className = 'act-btn';
+        inspectBtn.textContent = 'Inspect';
+        inspectBtn.addEventListener('click', function () {
+          openLightbox(item.id);
+        });
+        leftActions.appendChild(inspectBtn);
+
+        if (item.active) {
+          var copyBtn = document.createElement('button');
+          copyBtn.type = 'button';
+          copyBtn.className = 'act-btn';
+          copyBtn.textContent = 'Copy README <img>';
+          copyBtn.addEventListener('click', function () {
+            copyText(getActiveReadmeImgSnippet()).then(function () {
+              showToast('Copied README <img> snippet for ./assets/banner.svg');
+            }).catch(function () {
+              showToast('Clipboard copy failed');
+            });
+          });
+          leftActions.appendChild(copyBtn);
+        } else {
+          var exportBtn = document.createElement('button');
+          exportBtn.type = 'button';
+          exportBtn.className = 'act-btn';
+          exportBtn.textContent = 'Export .svg';
+          exportBtn.addEventListener('click', function () {
+            downloadCleanSvg(item, item.name);
+          });
+          leftActions.appendChild(exportBtn);
+
+          var promoteBtn = document.createElement('button');
+          promoteBtn.type = 'button';
+          promoteBtn.className = 'act-btn promote';
+          promoteBtn.textContent = 'Export as banner.svg';
+          promoteBtn.addEventListener('click', function () {
+            downloadCleanSvg(item, 'banner.svg');
+          });
+          leftActions.appendChild(promoteBtn);
+        }
+
+        var openLink = document.createElement('a');
+        openLink.className = 'act-btn';
+        openLink.textContent = 'Open Raw';
+        openLink.href = getBlobUrl(item);
+        openLink.target = '_blank';
+        openLink.rel = 'noopener noreferrer';
+        leftActions.appendChild(openLink);
+
+        foot.appendChild(leftActions);
+
+        if (!item.active) {
+          var delBtn = document.createElement('button');
+          delBtn.type = 'button';
+          delBtn.className = 'act-btn danger';
+          delBtn.textContent = 'Delete';
+          delBtn.addEventListener('click', function () {
+            deleteVaultBanner(item);
+          });
+          foot.appendChild(delBtn);
+        }
+
+        card.appendChild(foot);
+        return card;
+      }
+
+      function buildVaultOnboardingCard() {
+        var box = document.createElement('div');
+        box.className = 'empty-card';
+
+        var h2 = document.createElement('h2');
+        h2.textContent = 'Vault is empty \u2014 ready for candidate banners';
+
+        var p = document.createElement('p');
+        p.appendChild(document.createTextNode('Press '));
+        var kbdPaste = document.createElement('code');
+        kbdPaste.textContent = 'Ctrl+V';
+        p.appendChild(kbdPaste);
+        p.appendChild(document.createTextNode(' anywhere, drop '));
+        var extCode = document.createElement('code');
+        extCode.textContent = '.svg / .txt';
+        p.appendChild(extCode);
+        p.appendChild(document.createTextNode(' files, or click '));
+        var addCode = document.createElement('code');
+        addCode.textContent = '+ Add SVG';
+        p.appendChild(addCode);
+        p.appendChild(document.createTextNode(' to add banners sequentially. Then click '));
+        var saveCode = document.createElement('code');
+        saveCode.textContent = 'Save Vault HTML';
+        p.appendChild(saveCode);
+        p.appendChild(document.createTextNode(' and overwrite '));
+        var pathCode = document.createElement('code');
+        pathCode.textContent = 'assets/studio/preview.html';
+        p.appendChild(pathCode);
+        p.appendChild(document.createTextNode('.'));
+
+        var cta = document.createElement('button');
+        cta.type = 'button';
+        cta.className = 'primary-btn';
+        cta.textContent = '+ Add SVG';
+        cta.addEventListener('click', openIntake);
+
+        box.appendChild(h2);
+        box.appendChild(p);
+        box.appendChild(cta);
+        return box;
+      }
+
+      function renderEmptyState() {
+        var box = document.createElement('div');
+        box.className = 'empty-card';
+
+        var h2 = document.createElement('h2');
+        var p = document.createElement('p');
+
+        if (state.comparePinned && state.pins.size === 0) {
+          h2.textContent = 'No pinned banners to compare';
+          p.textContent = 'Pin 2 or more banners using the Pin button on any card, then toggle Compare Pinned.';
+        } else if (state.filter === 'vault' && state.banners.length === 0 && !state.query.trim()) {
+          return buildVaultOnboardingCard();
+        } else {
+          h2.textContent = 'No banners match this filter';
+          p.textContent = 'Clear your search query or switch back to All to inspect every banner.';
+        }
+
+        box.appendChild(h2);
+        box.appendChild(p);
+        return box;
+      }
+
+      function render() {
+        applySurface();
+        applyViewport();
+        syncDirtyUi();
+
+        var all = getAllItems();
+        var visible = getVisibleItems();
+
+        els.counter.textContent = visible.length + ' / ' + all.length + ' shown' +
+          ' (' + state.banners.length + ' in vault)' +
+          (state.pins.size ? (' \u00b7 ' + state.pins.size + ' pinned') : '');
+
+        document.querySelectorAll('[data-filter]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.dataset.filter === state.filter);
+        });
+
+        els.searchClear.classList.toggle('visible', state.query.length > 0);
+
+        els.gallery.textContent = '';
+        if (!visible.length) {
+          els.gallery.appendChild(renderEmptyState());
+          return;
+        }
+
+        var frag = document.createDocumentFragment();
+        for (var i = 0; i < visible.length; i++) {
+          frag.appendChild(buildCard(visible[i]));
+        }
+
+        if (state.banners.length === 0 && state.filter === 'all' && !state.query.trim() && !state.comparePinned) {
+          frag.appendChild(buildVaultOnboardingCard());
+        }
+
+        els.gallery.appendChild(frag);
+      }
+
+      /* Lightbox */
+      function getLightboxItem() {
+        if (!state.lightboxId) return null;
+        var all = getAllItems();
+        for (var i = 0; i < all.length; i++) {
+          if (all[i].id === state.lightboxId) return all[i];
+        }
+        return null;
+      }
+
+      function syncLightboxMeta() {
+        var item = getLightboxItem();
+        if (!item) return;
+
+        els.lbTitle.textContent = item.name;
+        els.lbSubtitle.textContent = (item.title && item.title !== item.name) ? item.title : '';
+        populateItemChips(els.lbChips, item);
+        els.lbImg.src = getBlobUrl(item);
+        els.lbImg.alt = item.title || item.name;
+
+        var isPinned = state.pins.has(item.id);
+        els.lbPin.classList.toggle('pinned', isPinned);
+        els.lbPin.textContent = isPinned ? '\u2605 Pinned (P)' : '\u2606 Pin (P)';
+
+        els.lbCopy.style.display = item.active ? 'inline-flex' : 'none';
+        els.lbExport.style.display = (!item.active && item.svgCode) ? 'inline-flex' : 'none';
+        els.lbPromote.style.display = (!item.active && item.svgCode) ? 'inline-flex' : 'none';
+
+        els.lbStage.classList.toggle('native-mode', state.lightboxNative);
+        els.lbScaleFit.classList.toggle('active', !state.lightboxNative);
+        els.lbScaleNative.classList.toggle('active', state.lightboxNative);
+      }
+
+      function openLightbox(id) {
+        state.lightboxId = id;
+        syncLightboxMeta();
+        els.lightboxBackdrop.classList.add('open');
+      }
+
+      function closeLightbox() {
+        state.lightboxId = null;
+        els.lightboxBackdrop.classList.remove('open');
+        els.lbImg.removeAttribute('src');
+        els.lbImg.removeAttribute('alt');
+      }
+
+      function stepLightbox(delta) {
+        var list = getVisibleItems();
+        if (!list.length) return;
+        var idx = -1;
+        for (var i = 0; i < list.length; i++) {
+          if (list[i].id === state.lightboxId) {
+            idx = i;
+            break;
+          }
+        }
+        var nextIdx = idx === -1 ? 0 : (idx + delta + list.length) % list.length;
+        state.lightboxId = list[nextIdx].id;
+        syncLightboxMeta();
+      }
+
+      /* Intake Modal */
+      function openIntake() {
+        els.intakeError.classList.remove('visible');
+        els.intakeError.textContent = '';
+        els.intakeBackdrop.classList.add('open');
+        setTimeout(function () { els.intakeTextarea.focus(); }, 30);
+      }
+
+      function closeIntake() {
+        els.intakeBackdrop.classList.remove('open');
+      }
+
+      function handleDroppedOrPickedFiles(fileList) {
+        if (!fileList || !fileList.length) return;
+        var files = Array.prototype.slice.call(fileList);
+        var loadedItems = [];
+        var pending = files.length;
+
+        files.forEach(function (file) {
+          var reader = new FileReader();
+          reader.onload = function () {
+            var text = String(reader.result || '');
+            var added = ingestSvgText(text);
+            loadedItems = loadedItems.concat(added);
+            pending -= 1;
+            if (pending === 0) {
+              if (loadedItems.length > 0) {
+                closeIntake();
+                var names = loadedItems.map(function (x) { return x.name; }).join(', ');
+                showToast('Added ' + loadedItems.length + ' SVG(s): ' + names);
+              } else {
+                showToast('No <svg>...</svg> markup found in selected file(s)');
+              }
+            }
+          };
+          reader.onerror = function () {
+            pending -= 1;
+            if (pending === 0 && loadedItems.length === 0) {
+              showToast('Could not read selected file');
+            }
+          };
+          reader.readAsText(file);
+        });
+      }
+
+      /* Profile Modal */
+      function fillProfileForm(pData) {
+        els.profName.value = pData.name || '';
+        els.profHeadline.value = pData.headline || '';
+        els.profTagline.value = pData.tagline || '';
+        els.profBadge1Label.value = pData.badge1Label || '';
+        els.profBadge1Value.value = pData.badge1Value || '';
+        els.profBadge2Label.value = pData.badge2Label || '';
+        els.profBadge2Value.value = pData.badge2Value || '';
+      }
+
+      function openProfileModal() {
+        fillProfileForm(state.profile);
+        els.profileBackdrop.classList.add('open');
+        setTimeout(function () { els.profName.focus(); }, 30);
+      }
+
+      function closeProfileModal() {
+        els.profileBackdrop.classList.remove('open');
+      }
+
+      /* Self-Contained Vault Serialization */
+      function buildSerializedVaultHtml(saveTimestamp) {
+        var payload = {
+          savedAt: saveTimestamp,
+          profile: state.profile,
+          banners: state.banners.map(function (b) {
+            return {
+              id: b.id,
+              name: b.name,
+              title: b.title,
+              bytes: b.bytes,
+              width: b.width,
+              height: b.height,
+              viewBox: b.viewBox,
+              hasBlurFilter: Boolean(b.hasBlurFilter),
+              hasReducedMotion: Boolean(b.hasReducedMotion),
+              svgCode: stripSvgMetadata(b.svgCode)
+            };
+          })
+        };
+
+        var jsonText = JSON.stringify(payload)
+          .replace(/<\/(script)/gi, '<\\/$1')
+          .replace(/<!--/g, '\\u003c!--');
+
+        var clone = document.documentElement.cloneNode(true);
+        clone.removeAttribute('style');
+
+        var cloneGallery = clone.querySelector('#gallery');
+        if (cloneGallery) {
+          cloneGallery.textContent = '';
+          cloneGallery.className = 'gallery';
+        }
+
+        var cloneCounter = clone.querySelector('#vaultCounter');
+        if (cloneCounter) cloneCounter.textContent = '0 / 0 shown';
+
+        var cloneStamp = clone.querySelector('#vaultStamp');
+        if (cloneStamp) cloneStamp.textContent = '';
+
+        var cloneSearch = clone.querySelector('#searchInput');
+        if (cloneSearch) cloneSearch.setAttribute('value', '');
+
+        var cloneSearchClear = clone.querySelector('#searchClear');
+        if (cloneSearchClear) cloneSearchClear.classList.remove('visible');
+
+        clone.querySelectorAll('[data-filter]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-filter') === 'all');
+        });
+        clone.querySelectorAll('[data-surface], [data-lb-surface]').forEach(function (btn) {
+          btn.classList.remove('active');
+        });
+        clone.querySelectorAll('[data-viewport]').forEach(function (btn) {
+          btn.classList.toggle('active', btn.getAttribute('data-viewport') === 'gh-desktop');
+        });
+
+        var cloneProfileToggle = clone.querySelector('#profileToggle');
+        if (cloneProfileToggle) {
+          cloneProfileToggle.classList.remove('active');
+          cloneProfileToggle.setAttribute('aria-pressed', 'false');
+        }
+        var cloneCompareToggle = clone.querySelector('#compareToggle');
+        if (cloneCompareToggle) {
+          cloneCompareToggle.classList.remove('active');
+          cloneCompareToggle.setAttribute('aria-pressed', 'false');
+        }
+
+        var cloneSaveBtn = clone.querySelector('#saveVaultBtn');
+        if (cloneSaveBtn) {
+          cloneSaveBtn.classList.remove('is-dirty');
+          cloneSaveBtn.textContent = 'Save Vault HTML';
+        }
+
+        var cloneUnsavedBar = clone.querySelector('#unsavedBar');
+        if (cloneUnsavedBar) cloneUnsavedBar.classList.remove('visible');
+
+        var cloneUnsavedLabel = clone.querySelector('#unsavedBarLabel');
+        if (cloneUnsavedLabel) {
+          cloneUnsavedLabel.textContent = 'UNSAVED VAULT CHANGES (0) \u2014 Click "Save Vault HTML" and overwrite assets/studio/preview.html';
+        }
+
+        clone.querySelectorAll('.backdrop').forEach(function (el) {
+          el.classList.remove('open');
+        });
+
+        var cloneIntakeTa = clone.querySelector('#intakeTextarea');
+        if (cloneIntakeTa) cloneIntakeTa.textContent = '';
+
+        var cloneIntakeErr = clone.querySelector('#intakeError');
+        if (cloneIntakeErr) {
+          cloneIntakeErr.classList.remove('visible');
+          cloneIntakeErr.textContent = '';
+        }
+
+        clone.querySelectorAll('#profileForm input').forEach(function (inp) {
+          inp.removeAttribute('value');
+        });
+
+        var cloneSaveLink = clone.querySelector('#saveVaultDownloadLink');
+        if (cloneSaveLink) cloneSaveLink.removeAttribute('href');
+
+        var cloneSaveStats = clone.querySelector('#saveVaultStats');
+        if (cloneSaveStats) cloneSaveStats.textContent = '';
+
+        var cloneLbImg = clone.querySelector('#lbImg');
+        if (cloneLbImg) {
+          cloneLbImg.removeAttribute('src');
+          cloneLbImg.removeAttribute('alt');
+        }
+
+        var cloneDrop = clone.querySelector('#dropOverlay');
+        if (cloneDrop) cloneDrop.classList.remove('active');
+
+        var cloneToast = clone.querySelector('#toast');
+        if (cloneToast) {
+          cloneToast.classList.remove('show');
+          cloneToast.textContent = '';
+        }
+
+        var cloneVaultEl = clone.querySelector('#banner-vault');
+        if (cloneVaultEl) cloneVaultEl.textContent = jsonText;
+
+        return '<!doctype html>\n' + clone.outerHTML + '\n';
+      }
+
+      function revokeSaveVaultBlob() {
+        if (saveVaultBlobUrl) {
+          URL.revokeObjectURL(saveVaultBlobUrl);
+          saveVaultBlobUrl = null;
+        }
+      }
+
+      function openSaveVaultModal() {
+        var saveTimestamp = Math.max(Date.now(), (state.draftUpdatedAt || 0) + 1, (state.savedAt || 0) + 1);
+        var htmlOut = buildSerializedVaultHtml(saveTimestamp);
+        var htmlBytes = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+
+        revokeSaveVaultBlob();
+        saveVaultBlobUrl = URL.createObjectURL(htmlBytes);
+
+        els.saveVaultDownloadLink.href = saveVaultBlobUrl;
+        els.saveVaultDownloadLink.download = 'preview.html';
+        els.saveVaultStats.textContent = state.banners.length + ' vault banner(s) \u00b7 ' + formatBytes(htmlBytes.size);
+
+        els.saveVaultBackdrop.classList.add('open');
+      }
+
+      function closeSaveVaultModal() {
+        els.saveVaultBackdrop.classList.remove('open');
+      }
+
+      /* Event Wiring */
+      els.searchInput.addEventListener('input', function () {
+        state.query = els.searchInput.value;
+        render();
+      });
+
+      els.searchClear.addEventListener('click', function () {
+        state.query = '';
+        els.searchInput.value = '';
+        render();
+        els.searchInput.focus();
+      });
+
+      document.querySelectorAll('[data-filter]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.filter = btn.dataset.filter;
+          render();
+        });
+      });
+
+      document.querySelectorAll('[data-surface]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.surface = btn.dataset.surface;
+          saveSurface(state.surface);
+          applySurface();
+        });
+      });
+
+      document.querySelectorAll('[data-lb-surface]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.surface = btn.dataset.lbSurface;
+          saveSurface(state.surface);
+          applySurface();
+        });
+      });
+
+      document.querySelectorAll('[data-viewport]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.viewport = btn.dataset.viewport;
+          applyViewport();
+        });
+      });
+
+      els.profileToggle.addEventListener('click', function () {
+        state.profileContext = !state.profileContext;
+        applyViewport();
+      });
+
+      els.editProfileBtn.addEventListener('click', openProfileModal);
+      els.profileClose.addEventListener('click', closeProfileModal);
+      els.profileCancelBtn.addEventListener('click', closeProfileModal);
+      els.profileBackdrop.addEventListener('click', function (e) {
+        if (e.target === els.profileBackdrop) closeProfileModal();
+      });
+      els.profileResetBtn.addEventListener('click', function () {
+        fillProfileForm(DEFAULT_PROFILE);
+      });
+      els.profileForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        state.profile = {
+          name: els.profName.value.trim() || DEFAULT_PROFILE.name,
+          headline: els.profHeadline.value.trim(),
+          tagline: els.profTagline.value.trim(),
+          badge1Label: els.profBadge1Label.value.trim(),
+          badge1Value: els.profBadge1Value.value.trim(),
+          badge2Label: els.profBadge2Label.value.trim(),
+          badge2Value: els.profBadge2Value.value.trim()
+        };
+        markDirty(1);
+        closeProfileModal();
+        render();
+        showToast('Updated Profile Context mock');
+      });
+
+      els.compareToggle.addEventListener('click', function () {
+        state.comparePinned = !state.comparePinned;
+        render();
+      });
+
+      els.addSvgBtn.addEventListener('click', openIntake);
+      els.intakeClose.addEventListener('click', closeIntake);
+      els.intakeBackdrop.addEventListener('click', function (e) {
+        if (e.target === els.intakeBackdrop) closeIntake();
+      });
+
+      els.intakeClearBtn.addEventListener('click', function () {
+        els.intakeTextarea.value = '';
+        els.intakeError.classList.remove('visible');
+        els.intakeTextarea.focus();
+      });
+
+      els.intakeSubmitBtn.addEventListener('click', function () {
+        var added = ingestSvgText(els.intakeTextarea.value);
+        if (!added.length) {
+          els.intakeError.textContent = 'No complete <svg>...</svg> markup found.';
+          els.intakeError.classList.add('visible');
+          return;
+        }
+        els.intakeTextarea.value = '';
+        closeIntake();
+        var names = added.map(function (x) { return x.name; }).join(', ');
+        showToast('Added ' + added.length + ' SVG(s): ' + names);
+      });
+
+      els.intakeFileInput.addEventListener('change', function () {
+        handleDroppedOrPickedFiles(els.intakeFileInput.files);
+        els.intakeFileInput.value = '';
+      });
+
+      /* Save Vault Modal Events */
+      els.saveVaultBtn.addEventListener('click', openSaveVaultModal);
+      els.unsavedBarSaveBtn.addEventListener('click', openSaveVaultModal);
+      els.saveVaultClose.addEventListener('click', closeSaveVaultModal);
+      els.saveVaultBackdrop.addEventListener('click', function (e) {
+        if (e.target === els.saveVaultBackdrop) closeSaveVaultModal();
+      });
+      els.copyMoveCmdBtn.addEventListener('click', function () {
+        copyText(els.saveMoveCmd.textContent).then(function () {
+          showToast('Copied PowerShell Move-Item command');
+        }).catch(function () {
+          showToast('Clipboard copy failed');
+        });
+      });
+      els.saveDoneBtn.addEventListener('click', function () {
+        clearDirtyAlertForSession();
+        closeSaveVaultModal();
+        showToast('Unsaved alert cleared until next edit');
+      });
+
+      /* Lightbox Events */
+      els.lbClose.addEventListener('click', closeLightbox);
+      els.lightboxBackdrop.addEventListener('click', function (e) {
+        if (e.target === els.lightboxBackdrop) closeLightbox();
+      });
+      els.lbScaleFit.addEventListener('click', function () {
+        state.lightboxNative = false;
+        syncLightboxMeta();
+      });
+      els.lbScaleNative.addEventListener('click', function () {
+        state.lightboxNative = true;
+        syncLightboxMeta();
+      });
+      els.lbPrev.addEventListener('click', function () { stepLightbox(-1); });
+      els.lbNext.addEventListener('click', function () { stepLightbox(1); });
+      els.lbPin.addEventListener('click', function () {
+        if (state.lightboxId) togglePin(state.lightboxId);
+      });
+      els.lbCopy.addEventListener('click', function () {
+        var item = getLightboxItem();
+        if (!item || !item.active) return;
+        copyText(getActiveReadmeImgSnippet()).then(function () {
+          showToast('Copied README <img> snippet for ./assets/banner.svg');
+        }).catch(function () {
+          showToast('Clipboard copy failed');
+        });
+      });
+      els.lbExport.addEventListener('click', function () {
+        var item = getLightboxItem();
+        if (item && !item.active) downloadCleanSvg(item, item.name);
+      });
+      els.lbPromote.addEventListener('click', function () {
+        var item = getLightboxItem();
+        if (item && !item.active) downloadCleanSvg(item, 'banner.svg');
+      });
+
+      /* Global Drag & Drop */
+      window.addEventListener('dragenter', function (e) {
+        if (!e.dataTransfer || Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') === -1) return;
+        e.preventDefault();
+        dragDepth += 1;
+        els.dropOverlay.classList.add('active');
+      });
+
+      window.addEventListener('dragover', function (e) {
+        if (!e.dataTransfer || Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') === -1) return;
+        e.preventDefault();
+      });
+
+      window.addEventListener('dragleave', function (e) {
+        if (!e.dataTransfer || Array.prototype.indexOf.call(e.dataTransfer.types, 'Files') === -1) return;
+        dragDepth = Math.max(0, dragDepth - 1);
+        if (dragDepth === 0) els.dropOverlay.classList.remove('active');
+      });
+
+      window.addEventListener('drop', function (e) {
+        if (!e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return;
+        e.preventDefault();
+        dragDepth = 0;
+        els.dropOverlay.classList.remove('active');
+        handleDroppedOrPickedFiles(e.dataTransfer.files);
+      });
+
+      /* Global Paste */
+      window.addEventListener('paste', function (e) {
+        var active = document.activeElement;
+        if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.isContentEditable)) {
+          return;
+        }
+        var dt = e.clipboardData;
+        if (!dt) return;
+        if (dt.files && dt.files.length) {
+          e.preventDefault();
+          handleDroppedOrPickedFiles(dt.files);
+          return;
+        }
+        var text = dt.getData('text/plain');
+        if (text && /<svg\b/i.test(text)) {
+          var added = ingestSvgText(text);
+          if (added.length) {
+            e.preventDefault();
+            var names = added.map(function (x) { return x.name; }).join(', ');
+            showToast('Added ' + added.length + ' SVG(s): ' + names);
+          }
+        }
+      });
+
+      /* Keyboard Shortcuts */
+      window.addEventListener('keydown', function (e) {
+        var active = document.activeElement;
+        var inInput = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA' || active.tagName === 'SELECT' || active.isContentEditable);
+
+        if (e.key === 'Escape') {
+          if (els.lightboxBackdrop.classList.contains('open')) {
+            closeLightbox();
+            return;
+          }
+          if (els.saveVaultBackdrop.classList.contains('open')) {
+            closeSaveVaultModal();
+            return;
+          }
+          if (els.profileBackdrop.classList.contains('open')) {
+            closeProfileModal();
+            return;
+          }
+          if (els.intakeBackdrop.classList.contains('open')) {
+            closeIntake();
+            return;
+          }
+        }
+
+        if (inInput) return;
+
+        if (els.lightboxBackdrop.classList.contains('open')) {
+          if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            stepLightbox(-1);
+          } else if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            stepLightbox(1);
+          } else if (e.key === 'p' || e.key === 'P') {
+            e.preventDefault();
+            if (state.lightboxId) togglePin(state.lightboxId);
+          } else if (e.key === 't' || e.key === 'T') {
+            e.preventDefault();
+            var idx = SURFACE_ORDER.indexOf(state.surface);
+            state.surface = SURFACE_ORDER[(idx + 1) % SURFACE_ORDER.length];
+            saveSurface(state.surface);
+            applySurface();
+            showToast('Surface: ' + SURFACES[state.surface].label);
+          }
+        }
+      });
+
+      window.addEventListener('pagehide', function () {
+        blobUrlMap.forEach(function (url) {
+          URL.revokeObjectURL(url);
+        });
+        blobUrlMap.clear();
+        revokeSaveVaultBlob();
+      });
+
+      render();
+    })();
+  </script>
+
+
+</body></html>

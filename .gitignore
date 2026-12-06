@@ -1,0 +1,6 @@
+export-diff.bat
+*-audit.txt
+Thumbs.db
+.DS_Store
+*.tmp
+*.bak

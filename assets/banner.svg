@@ -1,0 +1,233 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-label="Dr. Rishabh Kumar Mahato - Geek x Dr. Obstetric Ultrasound and Code Matrix Banner">
+  <title>Dr. Rishabh Kumar Mahato — USG OB-GYN × Code Matrix</title>
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030508"/>
+      <stop offset="55%" stop-color="#080c12"/>
+      <stop offset="100%" stop-color="#0c121b"/>
+    </linearGradient>
+
+    <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#10b981" stop-opacity="0.95"/>
+      <stop offset="60%" stop-color="#38bdf8" stop-opacity="0.95"/>
+      <stop offset="85%" stop-color="#a78bfa" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0"/>
+    </linearGradient>
+
+    <radialGradient id="ambientUsg" cx="26%" cy="54%" r="36%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.12"/>
+      <stop offset="60%" stop-color="#22d3ee" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#030508" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="ambientMatrix" cx="76%" cy="50%" r="40%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.11"/>
+      <stop offset="65%" stop-color="#a78bfa" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#030508" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="sectorBg" cx="50%" cy="15%" r="85%">
+      <stop offset="0%" stop-color="#091620" stop-opacity="0.92"/>
+      <stop offset="70%" stop-color="#050a11" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#03060b" stop-opacity="0.98"/>
+    </radialGradient>
+
+    <linearGradient id="wedgeGrad" x1="-42" y1="0" x2="42" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#22d3ee" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1" fill="#30363d" opacity="0.34"/>
+    </pattern>
+
+    <clipPath id="bannerClip">
+      <rect x="1" y="1" width="1198" height="228" rx="16"/>
+    </clipPath>
+
+    <clipPath id="usgSector">
+      <path d="M 284.11 46.81 L 174.09 126.75 A 168 168 0 0 0 445.91 126.75 L 335.89 46.81 A 32 32 0 0 1 284.11 46.81 Z"/>
+    </clipPath>
+  </defs>
+
+  <style>
+    .mono { font-family: 'Cascadia Code', 'JetBrains Mono', Consolas, ui-monospace, monospace; }
+
+    @keyframes beamSlide {
+      0% { transform: translateX(-420px); }
+      100% { transform: translateX(1320px); }
+    }
+    .beam { animation: beamSlide 5.6s ease-in-out infinite; }
+
+    @keyframes liveFade {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.28; }
+    }
+    .live-dot { animation: liveFade 1.6s ease-in-out infinite; }
+
+    @keyframes ping {
+      0% { transform: scale(1); opacity: 0.78; }
+      75%, 100% { transform: scale(2.4); opacity: 0; }
+    }
+    .ping-ring {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: ping 2.4s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes usgSweep {
+      0%, 100% { transform: rotate(-40deg); }
+      50% { transform: rotate(40deg); }
+    }
+    .usg-sweep {
+      transform-origin: 0px 0px;
+      animation: usgSweep 4.8s ease-in-out infinite;
+    }
+
+    @keyframes barPulse {
+      0%, 100% { opacity: 0.42; }
+      50% { opacity: 0.96; }
+    }
+    .pulse-bar { animation: barPulse 2.8s ease-in-out infinite; }
+    .delay-1 { animation-delay: -0.9s; }
+    .delay-2 { animation-delay: -1.8s; }
+    .delay-3 { animation-delay: -2.4s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .beam, .live-dot, .ping-ring, .usg-sweep, .pulse-bar { animation: none !important; }
+      .usg-sweep, .pulse-bar { opacity: 0.75; }
+      .beam, .ping-ring { opacity: 0; }
+    }
+  </style>
+
+  <g clip-path="url(#bannerClip)">
+    <rect x="0" y="0" width="1200" height="230" fill="url(#bgGrad)"/>
+    <rect x="0" y="0" width="1200" height="230" fill="url(#dotGrid)"/>
+    <rect x="0" y="0" width="1200" height="230" fill="url(#ambientUsg)"/>
+    <rect x="0" y="0" width="1200" height="230" fill="url(#ambientMatrix)"/>
+
+    <rect class="beam" x="0" y="0" width="380" height="2.5" fill="url(#beamGrad)"/>
+
+    <!-- LEFT HALF: Convex Obstetric Ultrasound Sector (apex 310, 28 -> y=196) -->
+    <g>
+      <path d="M 282 40 L 290 29 C 302 25 318 25 330 29 L 338 40 L 335.89 46.81 A 32 32 0 0 1 284.11 46.81 Z" fill="#0d1520" stroke="#334155" stroke-width="1.1"/>
+      <path d="M 284.11 46.81 L 174.09 126.75 A 168 168 0 0 0 445.91 126.75 L 335.89 46.81 A 32 32 0 0 1 284.11 46.81 Z" fill="url(#sectorBg)"/>
+
+      <g clip-path="url(#usgSector)">
+        <g stroke="#1e293b" stroke-width="0.7" opacity="0.48">
+          <line x1="310" y1="28" x2="215" y2="180"/>
+          <line x1="310" y1="28" x2="262" y2="192"/>
+          <line x1="310" y1="28" x2="310" y2="196" stroke-dasharray="2 3"/>
+          <line x1="310" y1="28" x2="358" y2="192"/>
+          <line x1="310" y1="28" x2="405" y2="180"/>
+        </g>
+
+        <!-- 3 Concentric depth-range arcs (4, 8, 12 cm) -->
+        <g fill="none" stroke="#1e293b" stroke-width="0.95" opacity="0.9">
+          <path d="M 256.61 66.79 A 66 66 0 0 0 363.39 66.79"/>
+          <path d="M 229.10 86.78 A 100 100 0 0 0 390.90 86.78"/>
+          <path d="M 201.59 106.76 A 134 134 0 0 0 418.41 106.76"/>
+        </g>
+
+        <!-- Biometric echogenic contour & caliper marks -->
+        <ellipse cx="308" cy="126" rx="34" ry="25" transform="rotate(-10 308 126)" fill="none" stroke="#334155" stroke-width="1.1" stroke-dasharray="5 3" opacity="0.6"/>
+        <path d="M 271 124 L 277 124 M 274 121 L 274 127 M 339 128 L 345 128 M 342 125 L 342 131" stroke="#38bdf8" stroke-width="0.9" opacity="0.65"/>
+
+        <!-- Sweeping scan wedge pivoting strictly around apex (310, 28) -->
+        <g transform="translate(310, 28)">
+          <g class="usg-sweep">
+            <path d="M 0 0 L -41.61 166.89 A 172 172 0 0 0 41.61 166.89 Z" fill="url(#wedgeGrad)"/>
+            <line x1="0" y1="0" x2="0" y2="170" stroke="#22d3ee" stroke-width="1.1" opacity="0.55"/>
+          </g>
+        </g>
+
+        <!-- Doppler heartbeat focal marker (142 BPM) -->
+        <circle cx="304" cy="127" r="10" fill="none" stroke="#fb7185" stroke-width="0.9" opacity="0.45"/>
+        <g transform="translate(304, 127)">
+          <circle class="ping-ring" cx="0" cy="0" r="4.2" fill="#10b981"/>
+          <circle class="live-dot" cx="0" cy="0" r="3.2" fill="#fb7185"/>
+        </g>
+        <text class="mono" x="320" y="130" font-size="9" font-weight="600" fill="#fda4af" opacity="0.88">142</text>
+      </g>
+
+      <path d="M 284.11 46.81 L 174.09 126.75 A 168 168 0 0 0 445.91 126.75 L 335.89 46.81 A 32 32 0 0 1 284.11 46.81 Z" fill="none" stroke="#263244" stroke-width="1.2"/>
+
+      <!-- Depth ticks along right sector rim -->
+      <g class="mono" font-size="9" fill="#64748b">
+        <line x1="363.4" y1="66.8" x2="371" y2="62.5" stroke="#475569" stroke-width="1"/>
+        <text x="375" y="65.5">4</text>
+        <line x1="390.9" y1="86.8" x2="398.5" y2="82.5" stroke="#475569" stroke-width="1"/>
+        <text x="402.5" y="85.5">8</text>
+        <line x1="418.4" y1="106.8" x2="426" y2="102.5" stroke="#475569" stroke-width="1"/>
+        <text x="430" y="105.5">12 cm</text>
+      </g>
+    </g>
+
+    <!-- Echo -> Code bridge -->
+    <g opacity="0.65">
+      <line x1="482" y1="115" x2="570" y2="115" stroke="#30363d" stroke-width="1" stroke-dasharray="3 4"/>
+      <circle cx="482" cy="115" r="2.2" fill="#10b981"/>
+      <circle cx="570" cy="115" r="2.2" fill="#38bdf8"/>
+    </g>
+
+    <!-- RIGHT HALF: Geometric Code & Signal Matrix (x: 590..1156) -->
+    <g>
+      <rect x="590" y="42" width="566" height="146" rx="10" fill="#060a10" fill-opacity="0.72" stroke="#1b2430" stroke-width="1"/>
+      <g fill="#334155">
+        <rect x="684" y="57" width="96" height="9" rx="4.5"/><rect x="1064" y="57" width="70" height="9" rx="4.5"/>
+        <rect x="684" y="75" width="134" height="9" rx="4.5"/><rect x="1072" y="75" width="42" height="9" rx="4.5"/>
+        <rect x="732" y="93" width="58" height="9" rx="4.5"/><rect x="970" y="93" width="114" height="9" rx="4.5"/>
+        <rect x="650" y="111" width="58" height="9" rx="4.5"/><rect x="840" y="111" width="64" height="9" rx="4.5"/>
+        <rect x="800" y="129" width="124" height="9" rx="4.5"/><rect x="1018" y="129" width="72" height="9" rx="4.5"/>
+        <rect x="630" y="147" width="68" height="9" rx="4.5"/><rect x="1022" y="147" width="86" height="9" rx="4.5"/>
+        <rect x="610" y="165" width="48" height="9" rx="4.5"/><rect x="876" y="165" width="96" height="9" rx="4.5"/>
+      </g>
+      <g fill="#1e293b">
+        <rect x="848" y="57" width="128" height="9" rx="4.5"/>
+        <rect x="914" y="75" width="84" height="9" rx="4.5"/>
+        <rect x="800" y="93" width="108" height="9" rx="4.5"/>
+        <rect x="1012" y="111" width="122" height="9" rx="4.5"/>
+        <rect x="650" y="129" width="84" height="9" rx="4.5"/>
+        <rect x="874" y="147" width="138" height="9" rx="4.5"/>
+        <rect x="668" y="165" width="116" height="9" rx="4.5"/><rect x="1048" y="165" width="86" height="9" rx="4.5"/>
+      </g>
+      <g fill="#10b981" opacity="0.84">
+        <rect x="610" y="57" width="64" height="9" rx="4.5"/>
+        <rect x="914" y="111" width="88" height="9" rx="4.5"/>
+        <rect x="744" y="129" width="46" height="9" rx="4.5"/>
+        <rect x="794" y="165" width="72" height="9" rx="4.5"/>
+      </g>
+      <g fill="#38bdf8" opacity="0.78">
+        <rect x="790" y="57" width="48" height="9" rx="4.5"/>
+        <rect x="1008" y="75" width="54" height="9" rx="4.5"/>
+        <rect x="630" y="93" width="92" height="9" rx="4.5"/>
+        <rect x="708" y="147" width="94" height="9" rx="4.5"/>
+      </g>
+      <g fill="#a78bfa" opacity="0.80">
+        <rect x="630" y="75" width="44" height="9" rx="4.5"/>
+        <rect x="812" y="147" width="52" height="9" rx="4.5"/>
+        <rect x="982" y="165" width="56" height="9" rx="4.5"/>
+      </g>
+      <rect x="918" y="93" width="42" height="9" rx="4.5" fill="#fb7185" opacity="0.82"/>
+      <!-- Pulsing active telemetry packets -->
+      <rect class="pulse-bar" x="986" y="57" width="68" height="9" rx="4.5" fill="#38bdf8"/>
+      <rect class="pulse-bar delay-1" x="828" y="75" width="76" height="9" rx="4.5" fill="#10b981"/>
+      <rect class="pulse-bar delay-2" x="718" y="111" width="112" height="9" rx="4.5" fill="#a78bfa"/>
+      <rect class="pulse-bar delay-3" x="934" y="129" width="74" height="9" rx="4.5" fill="#38bdf8"/>
+    </g>
+
+    <!-- Minimal Corner Stamps -->
+    <g transform="translate(28, 25)">
+      <circle class="ping-ring" cx="0" cy="0" r="4" fill="#10b981"/>
+      <circle class="live-dot" cx="0" cy="0" r="3.4" fill="#00e676"/>
+    </g>
+    <text class="mono" x="41" y="29" xml:space="preserve" font-size="11.5" font-weight="700" fill="#e6edf3" letter-spacing="0.9">GEEK × DR.  <tspan fill="#475569">//</tspan>  <tspan fill="#10b981" font-weight="600">USG OB-GYN</tspan></text>
+    <text class="mono" x="1176" y="29" text-anchor="end" xml:space="preserve" font-size="11.5" font-weight="600" fill="#38bdf8" letter-spacing="0.8">ECHO → CODE  <tspan fill="#475569">//</tspan>  <tspan fill="#e6edf3">LOCAL-FIRST</tspan></text>
+    <text class="mono" x="24" y="207" xml:space="preserve" font-size="11.5" font-weight="600" letter-spacing="0.6"><tspan fill="#38bdf8">3.5 MHz</tspan>  <tspan fill="#64748b">·</tspan>  <tspan fill="#fb7185">DOPPLER 142 BPM</tspan></text>
+    <text class="mono" x="1176" y="207" text-anchor="end" xml:space="preserve" font-size="11.5" font-weight="600" letter-spacing="0.6"><tspan fill="#38bdf8">FOSS</tspan>  <tspan fill="#64748b">·</tspan>  <tspan fill="#00e676">0.0% BLOAT</tspan></text>
+  </g>
+
+  <rect x="1" y="1" width="1198" height="228" rx="16" fill="none" stroke="#262e39" stroke-width="1.5"/>
+</svg>
