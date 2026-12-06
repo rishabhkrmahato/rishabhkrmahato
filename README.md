@@ -36,7 +36,7 @@ Find me as [1;32m@rishabhkrm[0m everywhere.
 
 **Hardware:** <a href="https://psref.lenovo.com/product/IdeaPad/IdeaPad_Pro_5_16IMH9"><kbd><img src="./assets/ui/icon-laptop.svg" width="15" height="15" alt="" align="absmiddle" /> Windows · Lenovo IdeaPad Pro 5 16IMH9 ↗</kbd></a> <a href="https://store.google.com/in/product/pixel_11_pro?hl=en-IN"><kbd><img src="./assets/ui/icon-pixel.svg" width="15" height="15" alt="" align="absmiddle" /> Android · Google Pixel 11 Pro <img src="./assets/canyon-orb.svg" width="13" height="13" alt="Canyon" align="absmiddle" /> ↗</kbd></a>
 
-<p><strong>Stack:</strong> <img src="./assets/ui/stack-web.svg" alt="HTML / CSS / JS" height="26" align="absmiddle" /> <img src="./assets/ui/stack-ps.svg" alt="PowerShell" height="26" align="absmiddle" /> <img src="./assets/ui/stack-cmd.svg" alt="CMD" height="26" align="absmiddle" /> <img src="./assets/ui/stack-termux.svg" alt="Acode / Termux" height="26" align="absmiddle" /> <img src="./assets/ui/stack-git.svg" alt="Git" height="26" align="absmiddle" /></p>
+<p><strong>Stack:</strong> <img src="./assets/ui/stack-web.svg" alt="HTML / CSS / JS" height="26" align="absmiddle" /> <img src="./assets/ui/stack-ps.svg" alt="PowerShell / CMD" height="26" align="absmiddle" /> <img src="./assets/ui/stack-termux.svg" alt="Termux" height="26" align="absmiddle" /> <img src="./assets/ui/stack-git.svg" alt="Git" height="26" align="absmiddle" /></p>
 
 ### Featured Tools
 
@@ -73,7 +73,7 @@ Find me as [1;32m@rishabhkrm[0m everywhere.
   </tr>
 </table>
 
-The rest lives on my [repositories tab](https://github.com/rishabhkrmahato?tab=repositories).
+<br />
 
 <p align="center">
   <img src="./assets/footer-banner.svg" alt="Dr. Rishabh Kumar Mahato — Canyon Doppler" width="100%" />
@@ -81,8 +81,9 @@ The rest lives on my [repositories tab](https://github.com/rishabhkrmahato?tab=r
 
 ---
 
-<p align="right">
-  <img src="https://komarev.com/ghpvc/?username=rishabhkrmahato&label=%C2%A0%F0%9F%91%80%C2%A0&color=57606a&style=flat" alt="Profile views" />
+<p>
+  <img align="right" src="https://komarev.com/ghpvc/?username=rishabhkrmahato&label=%C2%A0%F0%9F%91%80%C2%A0&color=57606a&style=flat" alt="Profile views" />
+  The rest lives on my <a href="https://github.com/rishabhkrmahato?tab=repositories">repositories tab</a>.
 </p>
 
 <!-- MAINTAINER GUIDE (Zero-AI Self-Serve)
