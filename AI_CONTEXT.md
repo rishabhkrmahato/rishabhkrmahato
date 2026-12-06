@@ -11,7 +11,7 @@
 - `assets/footer-banner.svg` — Active `1200×230` closing sign-off cover (`Geek × Dr. — Canyon Doppler`), extracted from vault `banner3.svg`.
 - `assets/canyon-orb.svg` — `32×32` Canyon sphere orb embedded in the Pixel 11 Pro `<kbd>` pill (`#64748b` rim stroke for Light mode).
 - `assets/ui/` — 17 pure SVG+CSS UI assets: `hero-dark.svg`, `hero-light.svg` (3-line typing cycle + reduced-motion fallback), `btn-web.svg`, `btn-hub.svg`, `icon-laptop.svg`, `icon-pixel.svg`, 4 `stack-*.svg` pills, and 7 `tag-*.svg` Bento micro-tags (including spare `tag-tool.svg`).
-- `assets/studio/preview.html` — Offline Banner Vault Studio (`file://`-compatible; pins `../banner.svg` live as `ACTIVE`, embeds 18-banner `#banner-vault` JSON with `localStorage` draft recovery, C2PA metadata stripping, fixed center transforms on `banner15`/`17`/`18`, `Export .svg` / `Export as banner.svg`, Lightbox, and self-serializing `Save Vault HTML`).
+- `assets/studio/preview.html` — Offline Banner Vault Studio (`file://`-compatible; pins `../banner.svg` live as `ACTIVE`, embeds 18-banner `#banner-vault` JSON with baseline-diff `localStorage` draft recovery/auto-clear, C2PA metadata stripping, fixed center transforms on `banner15`/`17`/`18`, `Export .svg` / `Export as banner.svg`, Lightbox, and self-serializing `Save Vault HTML`).
 - `assets/studio/README.md` — Concise studio quick-start, save/promote workflow, and keyboard shortcuts.
 - `assets/studio/OGbanner.svg` — Preserved original pre-studio `1200×320` profile banner keepsake.
 - `.gitignore` — Ignores local scratch clutter (`export-diff.bat`, `*-audit.txt`, `Thumbs.db`, `.DS_Store`, `*.tmp`, `*.bak`).

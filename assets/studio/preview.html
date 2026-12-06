@@ -1375,10 +1375,12 @@
       var initial = loadInitialVaultState();
 
       var state = {
+        baseline: initial.baseline,
         savedAt: initial.savedAt,
         draftUpdatedAt: initial.draftUpdatedAt,
-        dirtyCount: initial.dirtyCount,
+        diffCount: initial.diffCount,
         isDirty: initial.isDirty,
+        alertDismissed: false,
         profile: initial.profile,
         banners: initial.banners,
         intakeSeq: 0,
@@ -1523,9 +1525,13 @@
           var raw = localStorage.getItem(STORAGE_DRAFT);
           if (!raw) return null;
           var parsed = JSON.parse(raw);
-          if (!parsed || typeof parsed !== 'object') return null;
+          if (!parsed || typeof parsed !== 'object') {
+            clearDraft();
+            return null;
+          }
           return parsed;
         } catch (err) {
+          clearDraft();
           return null;
         }
       }
@@ -1536,33 +1542,108 @@
         } catch (err) { /* ignore storage errors */ }
       }
 
+      function serializeBannerComparable(b) {
+        return JSON.stringify({
+          id: b.id,
+          name: b.name,
+          title: b.title,
+          bytes: b.bytes,
+          width: b.width,
+          height: b.height,
+          viewBox: b.viewBox,
+          hasBlurFilter: Boolean(b.hasBlurFilter),
+          hasReducedMotion: Boolean(b.hasReducedMotion),
+          svgCode: b.svgCode
+        });
+      }
+
+      function serializeProfileComparable(p) {
+        return JSON.stringify(cloneProfile(p));
+      }
+
+      function computeVaultDiff(banners, profile, baseline) {
+        var baseList = (baseline && Array.isArray(baseline.banners)) ? baseline.banners : [];
+        var currList = Array.isArray(banners) ? banners : [];
+        var baseMap = new Map();
+
+        for (var i = 0; i < baseList.length; i++) {
+          baseMap.set(baseList[i].id, serializeBannerComparable(baseList[i]));
+        }
+
+        var seenIds = new Set();
+        var added = 0;
+        var modified = 0;
+
+        for (var j = 0; j < currList.length; j++) {
+          var item = currList[j];
+          if (!item || !item.id || seenIds.has(item.id)) {
+            added += 1;
+            continue;
+          }
+          seenIds.add(item.id);
+          if (!baseMap.has(item.id)) {
+            added += 1;
+          } else if (baseMap.get(item.id) !== serializeBannerComparable(item)) {
+            modified += 1;
+          }
+        }
+
+        var removed = 0;
+        baseMap.forEach(function (_val, id) {
+          if (!seenIds.has(id)) {
+            removed += 1;
+          }
+        });
+
+        var profileChanged = baseline
+          ? (serializeProfileComparable(profile) !== serializeProfileComparable(baseline.profile) ? 1 : 0)
+          : 0;
+
+        return {
+          added: added,
+          removed: removed,
+          modified: modified,
+          profile: profileChanged,
+          total: added + removed + modified + profileChanged
+        };
+      }
+
       function loadInitialVaultState() {
         var baked = parseBakedVault();
         var draft = readDraft();
         var draftUpdated = draft ? Number(draft.updatedAt || 0) : 0;
 
         if (draft && draftUpdated > baked.savedAt) {
-          return {
-            savedAt: baked.savedAt,
-            draftUpdatedAt: draftUpdated,
-            dirtyCount: Math.max(1, Number(draft.dirtyCount || 1)),
-            isDirty: true,
-            profile: cloneProfile(draft.profile || baked.profile),
-            banners: normalizeBannerList(draft.banners)
-          };
-        }
+          var draftProfile = cloneProfile(draft.profile || baked.profile);
+          var draftBanners = Array.isArray(draft.banners)
+            ? normalizeBannerList(draft.banners)
+            : baked.banners.slice();
+          var draftDiff = computeVaultDiff(draftBanners, draftProfile, baked);
 
-        if (draft && baked.savedAt >= draftUpdated) {
+          if (draftDiff.total > 0) {
+            return {
+              baseline: baked,
+              savedAt: baked.savedAt,
+              draftUpdatedAt: draftUpdated,
+              diffCount: draftDiff.total,
+              isDirty: true,
+              profile: draftProfile,
+              banners: draftBanners
+            };
+          }
+          clearDraft();
+        } else if (draft) {
           clearDraft();
         }
 
         return {
+          baseline: baked,
           savedAt: baked.savedAt,
           draftUpdatedAt: 0,
-          dirtyCount: 0,
+          diffCount: 0,
           isDirty: false,
-          profile: baked.profile,
-          banners: baked.banners
+          profile: cloneProfile(baked.profile),
+          banners: baked.banners.slice()
         };
       }
 
@@ -1570,7 +1651,6 @@
         try {
           localStorage.setItem(STORAGE_DRAFT, JSON.stringify({
             updatedAt: state.draftUpdatedAt,
-            dirtyCount: state.dirtyCount,
             profile: state.profile,
             banners: state.banners
           }));
@@ -1580,25 +1660,27 @@
       }
 
       function handleBeforeUnload(e) {
-        if (!state.isDirty) return undefined;
+        if (!state.isDirty || state.alertDismissed) return undefined;
         e.preventDefault();
         e.returnValue = '';
         return '';
       }
 
       function syncDirtyUi() {
-        window.onbeforeunload = state.isDirty ? handleBeforeUnload : null;
+        var showDirty = state.isDirty && !state.alertDismissed;
+        var displayedCount = showDirty ? state.diffCount : 0;
+        window.onbeforeunload = showDirty ? handleBeforeUnload : null;
 
-        els.unsavedBar.classList.toggle('visible', state.isDirty);
-        els.unsavedBarLabel.textContent = 'UNSAVED VAULT CHANGES (' + state.dirtyCount + ') \u2014 Click "Save Vault HTML" and overwrite assets/studio/preview.html';
+        els.unsavedBar.classList.toggle('visible', showDirty);
+        els.unsavedBarLabel.textContent = 'UNSAVED VAULT CHANGES (' + displayedCount + ') \u2014 Click "Save Vault HTML" and overwrite assets/studio/preview.html';
 
-        els.saveVaultBtn.classList.toggle('is-dirty', state.isDirty);
-        els.saveVaultBtn.textContent = state.isDirty
-          ? ('Save Vault HTML (' + state.dirtyCount + ')')
+        els.saveVaultBtn.classList.toggle('is-dirty', showDirty);
+        els.saveVaultBtn.textContent = showDirty
+          ? ('Save Vault HTML (' + state.diffCount + ')')
           : 'Save Vault HTML';
 
-        if (state.isDirty) {
-          els.stamp.textContent = 'Draft unsaved (' + state.dirtyCount + ' change' + (state.dirtyCount === 1 ? '' : 's') + ')';
+        if (showDirty) {
+          els.stamp.textContent = 'Draft unsaved (' + state.diffCount + ' change' + (state.diffCount === 1 ? '' : 's') + ')';
         } else if (state.savedAt > 0) {
           els.stamp.textContent = 'Saved ' + formatTimestamp(state.savedAt);
         } else {
@@ -1606,18 +1688,25 @@
         }
       }
 
-      function markDirty(delta) {
-        var step = typeof delta === 'number' && delta > 0 ? delta : 1;
-        state.dirtyCount += step;
-        state.isDirty = true;
-        state.draftUpdatedAt = Math.max(Date.now(), (state.draftUpdatedAt || 0) + 1, (state.savedAt || 0) + 1);
-        persistDraft();
+      function syncVaultChanges() {
+        var diff = computeVaultDiff(state.banners, state.profile, state.baseline);
+        state.diffCount = diff.total;
+        state.alertDismissed = false;
+
+        if (diff.total === 0) {
+          state.isDirty = false;
+          state.draftUpdatedAt = 0;
+          clearDraft();
+        } else {
+          state.isDirty = true;
+          state.draftUpdatedAt = Math.max(Date.now(), (state.draftUpdatedAt || 0) + 1, (state.savedAt || 0) + 1);
+          persistDraft();
+        }
         syncDirtyUi();
       }
 
       function clearDirtyAlertForSession() {
-        state.isDirty = false;
-        state.dirtyCount = 0;
+        state.alertDismissed = true;
         syncDirtyUi();
       }
 
@@ -1847,7 +1936,7 @@
         }
 
         state.banners = addedItems.concat(state.banners);
-        markDirty(addedItems.length);
+        syncVaultChanges();
         render();
         return addedItems;
       }
@@ -2050,7 +2139,7 @@
         if (state.lightboxId === item.id) {
           closeLightbox();
         }
-        markDirty(1);
+        syncVaultChanges();
         render();
         revokeItemBlob(item);
         showToast('Deleted ' + item.name);
@@ -2663,10 +2752,10 @@
           badge2Label: els.profBadge2Label.value.trim(),
           badge2Value: els.profBadge2Value.value.trim()
         };
-        markDirty(1);
+        syncVaultChanges();
         closeProfileModal();
         render();
-        showToast('Updated Profile Context mock');
+        showToast(state.isDirty ? 'Updated Profile Context mock' : 'Profile matches saved baseline');
       });
 
       els.compareToggle.addEventListener('click', function () {
