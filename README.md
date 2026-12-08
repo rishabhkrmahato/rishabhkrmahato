@@ -67,8 +67,8 @@ Find me as [1;32m@rishabhkrm[0m everywhere.
       Minimalist personal site, contact hub, and standalone browser utilities. <a href="https://drrkm.pages.dev/web">Website ↗</a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/rishabhkrmahato/drrkm-app"><strong>drrkm-app</strong></a> <img src="./assets/ui/tag-android.svg" alt="android" height="20" align="absmiddle" /><br />
-      Native Android wrapper for <code>drrkm.pages.dev</code> — built because why not.
+      <a href="https://github.com/rishabhkrmahato/slate"><strong>slate</strong></a> <img src="./assets/ui/tag-pwa.svg" alt="offline/pwa" height="20" align="absmiddle" /><br />
+      DRRKM Slate — local-first multi-pad scratchpad with checklists &amp; IndexedDB media drop. <a href="https://drrkm.pages.dev/io/slate/">Live app ↗</a>
     </td>
   </tr>
 </table>

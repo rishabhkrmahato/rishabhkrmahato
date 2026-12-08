@@ -6,11 +6,11 @@
 
 ## Key Files
 
-- `README.md` — GitHub profile view: top cover (`./assets/banner.svg`), `<picture>` Dark/Light typing hero, obsidian action buttons, ≤46-char ANSI `$ fastfetch`, two-tier `Toolkit` (`Hardware` `<kbd>` pills + `Stack` SVGs), 2×3 `Featured Tools` Bento grid (`de-reddit`, `my-links`, `git-scrub`, `my-gists`, `portfolio`, `drrkm-app`), closing Canyon Doppler cover (`./assets/footer-banner.svg`), encoded `komarev.com` counter, and zero-AI `MAINTAINER GUIDE`.
+- `README.md` — GitHub profile view: top cover (`./assets/banner.svg`), `<picture>` Dark/Light typing hero, obsidian action buttons, ≤46-char ANSI `$ fastfetch`, two-tier `Toolkit` (`Hardware` `<kbd>` pills + `Stack` SVGs), 2×3 `Featured Tools` Bento grid (`de-reddit`, `my-links`, `git-scrub`, `my-gists`, `portfolio`, `slate`), closing Canyon Doppler cover (`./assets/footer-banner.svg`), encoded `komarev.com` counter, and zero-AI `MAINTAINER GUIDE`.
 - `assets/banner.svg` — Active `1200×230` top cover (`USG OB-GYN × Code Matrix`) with `prefers-reduced-motion` support and zero `feGaussianBlur`.
 - `assets/footer-banner.svg` — Active `1200×230` closing sign-off cover (`Geek × Dr. — Canyon Doppler`), extracted from vault `banner3.svg`.
 - `assets/canyon-orb.svg` — `32×32` Canyon sphere orb embedded in the Pixel 11 Pro `<kbd>` pill (`#64748b` rim stroke for Light mode).
-- `assets/ui/` — 17 pure SVG+CSS UI assets: `hero-dark.svg`, `hero-light.svg` (3-line typing cycle + reduced-motion fallback), `btn-web.svg`, `btn-hub.svg`, `icon-laptop.svg`, `icon-pixel.svg`, 4 `stack-*.svg` pills, and 7 `tag-*.svg` Bento micro-tags (including spare `tag-tool.svg`).
+- `assets/ui/` — 17 pure SVG+CSS UI assets: `hero-dark.svg`, `hero-light.svg` (3-line typing cycle + reduced-motion fallback), `btn-web.svg`, `btn-hub.svg`, `icon-laptop.svg`, `icon-pixel.svg`, 4 `stack-*.svg` pills, and 7 `tag-*.svg` Bento micro-tags (including spare `tag-android.svg` and `tag-tool.svg`).
 - `assets/studio/preview.html` — Offline Banner Vault Studio (`file://`-compatible; pins `../banner.svg` live as `ACTIVE`, embeds 18-banner `#banner-vault` JSON with baseline-diff `localStorage` draft recovery/auto-clear, C2PA metadata stripping, fixed center transforms on `banner15`/`17`/`18`, `Export .svg` / `Export as banner.svg`, Lightbox, and self-serializing `Save Vault HTML`).
 - `assets/studio/README.md` — Concise studio quick-start, save/promote workflow, and keyboard shortcuts.
 - `assets/studio/OGbanner.svg` — Preserved original pre-studio `1200×320` profile banner keepsake.
