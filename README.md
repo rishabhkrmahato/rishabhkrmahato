@@ -21,7 +21,7 @@
 
 Self-taught tinkerer by habit
 [90m──────────────────────────────────────────────[0m
-[36mDoc[0m         MBBS, PDUGMC (Govt. Med), Rajkot
+[36mDoc[0m         MBBS, PDU (Govt. Med), Rajkot
 [36mMain quest[0m  PG prep, AIIMSing for OB-GYN
 [36mSide quest[0m  single-file web tools & OS scripts
 [36mRule #1[0m     local-first, no trackers/paywalls
