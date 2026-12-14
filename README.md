@@ -44,7 +44,7 @@ Find me as [1;32m@rishabhkrm[0m everywhere.
   <tr>
     <td width="50%" valign="top">
       <a href="https://github.com/rishabhkrmahato/de-reddit"><strong>de-reddit</strong></a> <img src="./assets/ui/tag-pwa.svg" alt="offline/pwa" height="20" align="absmiddle" /><br />
-      100% local Reddit Data Export auditor &amp; full-history scrubber past the 1,000-item cap — zero API keys. <a href="https://drrkm.pages.dev/io/de-reddit/">Live app ↗</a>
+      100% local Reddit Data Export auditor &amp; full-history scrubber past the 1,000-item cap — zero API keys. <a href="https://drrkm.pages.dev/dereddit">Live app ↗</a>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/rishabhkrmahato/my-links"><strong>my-links</strong></a> <img src="./assets/ui/tag-cloud.svg" alt="cloudflare/pwa" height="20" align="absmiddle" /><br />
@@ -68,7 +68,7 @@ Find me as [1;32m@rishabhkrm[0m everywhere.
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/rishabhkrmahato/slate"><strong>slate</strong></a> <img src="./assets/ui/tag-pwa.svg" alt="offline/pwa" height="20" align="absmiddle" /><br />
-      DRRKM Slate — local-first multi-pad scratchpad with checklists &amp; IndexedDB media drop. <a href="https://drrkm.pages.dev/io/slate/">Live app ↗</a>
+      DRRKM Slate — local-first multi-pad scratchpad with checklists &amp; IndexedDB media drop. <a href="https://drrkm.pages.dev/slate">Live app ↗</a>
     </td>
   </tr>
 </table>
