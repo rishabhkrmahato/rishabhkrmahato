@@ -58,13 +58,13 @@ Find me as [1;32m@rishabhkrm[0m everywhere.
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/rishabhkrmahato/my-gists"><strong>my-gists</strong></a> <img src="./assets/ui/tag-guides.svg" alt="guides/gists" height="20" align="absmiddle" /><br />
-      Bite-sized practical guides, dual-agent workflow templates, and zero-bloat scripts (<code>yt-dlp</code>, ExifTool, bookmarks, Windows CLI helpers).
+      Interactive field manual for PC setups, dual-agent workflow &amp; zero-bloat scripts. <a href="https://drrkm.pages.dev/gists">Live&nbsp;book&nbsp;↗</a>
     </td>
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/rishabhkrmahato/rishabhkrmahato.github.io"><strong>portfolio</strong></a> <img src="./assets/ui/tag-web.svg" alt="web/site" height="20" align="absmiddle" /><br />
-      Minimalist personal site, contact hub, and standalone browser utilities. <a href="https://drrkm.pages.dev/web">Website ↗</a>
+      <a href="https://github.com/rishabhkrmahato/simkl-search-hub"><strong>simkl-search-hub</strong></a> <img src="./assets/ui/tag-tool.svg" alt="utility/foss" height="20" align="absmiddle" /><br />
+      Customizable multi-site search launchpad PWA integrated with Simkl custom search URLs. <a href="https://drrkm.pages.dev/simklhub">Live app ↗</a>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/rishabhkrmahato/slate"><strong>slate</strong></a> <img src="./assets/ui/tag-pwa.svg" alt="offline/pwa" height="20" align="absmiddle" /><br />

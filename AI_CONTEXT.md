@@ -6,7 +6,7 @@
 
 ## Key Files
 
-- `README.md` — GitHub profile view: top cover (`./assets/banner.svg`), `<picture>` Dark/Light typing hero, obsidian action buttons, ≤46-char ANSI `$ fastfetch`, two-tier `Toolkit` (`Hardware` `<kbd>` pills + `Stack` SVGs), 2×3 `Featured Tools` Bento grid (`de-reddit`, `my-links`, `git-scrub`, `my-gists`, `portfolio`, `slate`), closing Canyon Doppler cover (`./assets/footer-banner.svg`), encoded `komarev.com` counter, and zero-AI `MAINTAINER GUIDE`.
+- `README.md` — GitHub profile view: top cover (`./assets/banner.svg`), `<picture>` Dark/Light typing hero, obsidian action buttons, ≤46-char ANSI `$ fastfetch`, two-tier `Toolkit` (`Hardware` `<kbd>` pills + `Stack` SVGs), 2×3 `Featured Tools` Bento grid (`de-reddit`, `my-links`, `git-scrub`, `my-gists`, `simkl-search-hub`, `slate`), closing Canyon Doppler cover (`./assets/footer-banner.svg`), encoded `komarev.com` counter, and zero-AI `MAINTAINER GUIDE`.
 - `assets/banner.svg` — Active `1200×230` top cover (`USG OB-GYN × Code Matrix`) with `prefers-reduced-motion` support and zero `feGaussianBlur`.
 - `assets/footer-banner.svg` — Active `1200×230` closing sign-off cover (`Geek × Dr. — Canyon Doppler`), extracted from vault `banner3.svg`.
 - `assets/canyon-orb.svg` — `32×32` Canyon sphere orb embedded in the Pixel 11 Pro `<kbd>` pill (`#64748b` rim stroke for Light mode).
