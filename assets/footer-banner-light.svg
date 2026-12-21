@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-label="Geek × Dr. banner: a scrolling 24-week umbilical-artery Doppler spectral trace in AG warm brass with systolic and diastolic caliper levels">
+<title>Geek × Dr. — UA Doppler (24W, Light)</title>
+<defs>
+<clipPath id="k"><rect width="1200" height="230" rx="16"/></clipPath>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FAFBFC"/><stop offset="1" stop-color="#F0F2F5"/></linearGradient>
+<radialGradient id="a" cx="980" cy="210" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#946318" stop-opacity="0.045"/><stop offset="1" stop-color="#946318" stop-opacity="0"/></radialGradient>
+<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#946318" stop-opacity="0.42"/><stop offset="0.55" stop-color="#9A6700" stop-opacity="0.22"/><stop offset="0.82" stop-color="#946318" stop-opacity="0.08"/><stop offset="1" stop-color="#946318" stop-opacity="0.03"/></linearGradient>
+<pattern id="l" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="#FAFBFC" stroke-opacity="0.50"/></pattern>
+<path id="e" d="M-150 146c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90"/>
+<path id="w" d="M-150 146c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90V178H-150Z"/>
+</defs>
+<style>
+text{font:700 12px 'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,monospace;paint-order:stroke;stroke:#FAFBFC;stroke-width:3px;stroke-linejoin:round}
+.sl{animation:sl 2.4s linear infinite}
+@keyframes sl{to{transform:translateX(-150px)}}
+@media (prefers-reduced-motion:reduce){.sl{animation:none!important}}
+</style>
+<g clip-path="url(#k)">
+<rect width="1200" height="230" fill="url(#b)"/>
+<rect width="1200" height="230" fill="url(#a)"/>
+<path d="M0 56H1200M0 146H1200" stroke="#946318" stroke-opacity="0.32" stroke-dasharray="2 6"/>
+<g class="sl">
+<use href="#w" fill="url(#f)"/>
+<use href="#w" fill="url(#l)"/>
+<use href="#e" fill="none" stroke="#946318" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-150 192H1350" stroke="#606875" stroke-opacity="0.42" stroke-width="8" stroke-dasharray="1.5 28.5"/>
+</g>
+<line x1="0" y1="178" x2="1200" y2="178" stroke="#CDD3DD" stroke-width="1"/>
+<text x="24" y="52" fill="#946318">S</text>
+<text x="24" y="142" fill="#946318">D</text>
+<text x="28" y="26" fill="#946318">UA DOPPLER · 24W · S/D 3.8 · RI 0.74</text>
+<text x="1172" y="218" text-anchor="end" fill="#111418">GEEK × DR.</text>
+</g>
+<rect x="0.5" y="0.5" width="1199" height="229" rx="15.5" fill="none" stroke="#D8DEE7" stroke-width="1"/>
+</svg>

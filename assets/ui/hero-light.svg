@@ -1,18 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="840" height="106" viewBox="0 0 840 106" role="img" aria-label="Dr. Rishabh Kumar Mahato — MBBS, Future M.S. OB-GYN, Systems Tinkerer, Offline-First and FOSS">
   <title>Dr. Rishabh Kumar Mahato — Profile Header (Light)</title>
   <defs>
-    <linearGradient id="nameGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#0f172a"/>
-      <stop offset="62%" stop-color="#0c4a6e"/>
-      <stop offset="100%" stop-color="#0369a1"/>
-    </linearGradient>
-
     <linearGradient id="hairlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#059669" stop-opacity="0"/>
-      <stop offset="22%" stop-color="#059669" stop-opacity="0.88"/>
-      <stop offset="50%" stop-color="#0284c7" stop-opacity="0.92"/>
-      <stop offset="78%" stop-color="#e11d48" stop-opacity="0.88"/>
-      <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#946318" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#946318" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#946318" stop-opacity="0.72"/>
+      <stop offset="82%" stop-color="#946318" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#946318" stop-opacity="0"/>
     </linearGradient>
 
     <clipPath id="typeClip">
@@ -71,15 +65,15 @@
     }
   </style>
 
-  <text class="title" x="420" y="42" text-anchor="middle" fill="url(#nameGrad)">Dr. Rishabh Kumar Mahato</text>
+  <text class="title" x="420" y="42" text-anchor="middle"><tspan fill="#111418">Dr. Rishabh Kumar </tspan><tspan fill="#946318">Mahato</tspan></text>
 
   <g class="cycle-wrap" clip-path="url(#typeClip)">
-    <text class="sub t1" x="420" y="74" text-anchor="middle" fill="#047857">MBBS · Future M.S. OB-GYN <tspan class="cur" fill="#059669">_</tspan></text>
-    <text class="sub t2" x="420" y="74" text-anchor="middle" fill="#0369a1">Systems Tinkerer · Offline-First &amp; FOSS <tspan class="cur" fill="#0284c7">_</tspan></text>
-    <text class="sub t3" x="420" y="74" text-anchor="middle" fill="#be123c">Surgical Precision · Zero-Bloat Utilities <tspan class="cur" fill="#e11d48">_</tspan></text>
+    <text class="sub t1" x="420" y="74" text-anchor="middle" fill="#946318">MBBS · Future M.S. OB-GYN <tspan class="cur" fill="#9A6700">_</tspan></text>
+    <text class="sub t2" x="420" y="74" text-anchor="middle" fill="#946318">Systems Tinkerer · Offline-First &amp; FOSS <tspan class="cur" fill="#9A6700">_</tspan></text>
+    <text class="sub t3" x="420" y="74" text-anchor="middle" fill="#946318">Surgical Precision · Zero-Bloat Utilities <tspan class="cur" fill="#9A6700">_</tspan></text>
   </g>
 
-  <text class="sub static-sub" x="420" y="74" text-anchor="middle" fill="#334155">MBBS · Future MS OB-GYN · Systems Tinkerer · Offline-First &amp; FOSS</text>
+  <text class="sub static-sub" x="420" y="74" text-anchor="middle" fill="#606875">MBBS · Future MS OB-GYN · Systems Tinkerer · Offline-First &amp; FOSS</text>
 
-  <rect x="250" y="96" width="340" height="2" rx="1" fill="url(#hairlineGrad)"/>
+  <rect x="250" y="96" width="340" height="1.5" rx="0.75" fill="url(#hairlineGrad)"/>
 </svg>

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="104" height="20" viewBox="0 0 104 20" role="img" aria-label="offline/pwa">
+  <title>offline/pwa (Light)</title>
+  <rect x="0.5" y="0.5" width="103" height="19" rx="10" fill="#FFFFFF"/>
+  <rect x="0.5" y="0.5" width="103" height="19" rx="10" fill="#1A7F37" fill-opacity="0.07" stroke="#1A7F37" stroke-opacity="0.28" stroke-width="1"/>
+  <text x="52" y="13.5" text-anchor="middle" font-family="'Cascadia Code', 'JetBrains Mono', Consolas, ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#1A7F37">offline/pwa</text>
+</svg>

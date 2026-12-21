@@ -1,36 +1,35 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-label="Geek × Dr. banner: a scrolling umbilical-artery Doppler spectral trace in canyon gold fading to azure, with systolic and diastolic caliper levels">
-<title>Geek × Dr. — Canyon Doppler</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="230" viewBox="0 0 1200 230" role="img" aria-label="Geek × Dr. banner: a scrolling 24-week umbilical-artery Doppler spectral trace in AG warm brass with systolic and diastolic caliper levels">
+<title>Geek × Dr. — UA Doppler (24W)</title>
 <defs>
 <clipPath id="k"><rect width="1200" height="230" rx="16"/></clipPath>
-<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#030508"/><stop offset="1" stop-color="#0c121b"/></linearGradient>
-<radialGradient id="o" cx="1060" cy="230" r="460" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#fb923c" stop-opacity=".24"/><stop offset="1" stop-color="#fb923c" stop-opacity="0"/></radialGradient>
-<radialGradient id="z" cx="90" cy="0" r="400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#38bdf8" stop-opacity=".22"/><stop offset="1" stop-color="#38bdf8" stop-opacity="0"/></radialGradient>
-<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fde68a" stop-opacity=".95"/><stop offset=".3" stop-color="#fbbf24" stop-opacity=".75"/><stop offset=".55" stop-color="#fb923c" stop-opacity=".4"/><stop offset="1" stop-color="#38bdf8" stop-opacity=".1"/></linearGradient>
-<pattern id="l" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="#030508" stroke-opacity=".5"/></pattern>
-<path id="w" d="M-150 122c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22c10 0 14-66 24-66c10 0 14 36 26 46c6 4 8-4 16-2c30 8 56 20 84 22V178H-150Z"/>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D0F13"/><stop offset="1" stop-color="#14181F"/></linearGradient>
+<radialGradient id="a" cx="980" cy="210" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D6AA64" stop-opacity="0.07"/><stop offset="1" stop-color="#D6AA64" stop-opacity="0"/></radialGradient>
+<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5B567" stop-opacity="0.82"/><stop offset="0.55" stop-color="#D6AA64" stop-opacity="0.48"/><stop offset="0.82" stop-color="#D6AA64" stop-opacity="0.18"/><stop offset="1" stop-color="#D6AA64" stop-opacity="0.05"/></linearGradient>
+<pattern id="l" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="#0D0F13" stroke-opacity="0.48"/></pattern>
+<path id="e" d="M-150 146c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90"/>
+<path id="w" d="M-150 146c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90V178H-150Z"/>
 </defs>
 <style>
-text{font:700 12px 'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,monospace;paint-order:stroke;stroke:#030508;stroke-width:3px;stroke-linejoin:round}
+text{font:700 12px 'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,monospace;paint-order:stroke;stroke:#0D0F13;stroke-width:3px;stroke-linejoin:round}
 .sl{animation:sl 2.4s linear infinite}
 @keyframes sl{to{transform:translateX(-150px)}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important}.bm{display:none}}
+@media (prefers-reduced-motion:reduce){.sl{animation:none!important}}
 </style>
 <g clip-path="url(#k)">
 <rect width="1200" height="230" fill="url(#b)"/>
-<rect width="1200" height="230" fill="url(#o)"/>
-<rect width="1200" height="230" fill="url(#z)"/>
-<path d="M0 56H1200M0 122H1200" stroke="#fde68a" stroke-opacity=".3" stroke-dasharray="2 6"/>
+<rect width="1200" height="230" fill="url(#a)"/>
+<path d="M0 56H1200M0 146H1200" stroke="#D6AA64" stroke-opacity="0.28" stroke-dasharray="2 6"/>
 <g class="sl">
-<use href="#w" fill="none" stroke="#fb923c" stroke-opacity=".22" stroke-width="9" stroke-linejoin="round"/>
 <use href="#w" fill="url(#f)"/>
 <use href="#w" fill="url(#l)"/>
-<use href="#w" fill="none" stroke="#fde68a" stroke-width="2.2" stroke-linejoin="round"/>
-<path d="M-150 192H1350" stroke="#38bdf8" stroke-opacity=".55" stroke-width="8" stroke-dasharray="1.5 28.5"/>
+<use href="#e" fill="none" stroke="#E5B567" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-150 192H1350" stroke="#868E9B" stroke-opacity="0.45" stroke-width="8" stroke-dasharray="1.5 28.5"/>
 </g>
-<text x="24" y="52" fill="#fde68a">S</text>
-<text x="24" y="118" fill="#fde68a">D</text>
-<text x="28" y="26" fill="#fde68a">UA DOPPLER · S/D 2.2 · RI 0.54</text>
-<text x="1172" y="218" text-anchor="end" fill="#e6edf3">GEEK × DR.</text>
+<line x1="0" y1="178" x2="1200" y2="178" stroke="#323844" stroke-width="1"/>
+<text x="24" y="52" fill="#D6AA64">S</text>
+<text x="24" y="142" fill="#D6AA64">D</text>
+<text x="28" y="26" fill="#D6AA64">UA DOPPLER · 24W · S/D 3.8 · RI 0.74</text>
+<text x="1172" y="218" text-anchor="end" fill="#F2F4F8">GEEK × DR.</text>
 </g>
-<rect x=".75" y=".75" width="1198.5" height="228.5" rx="15.25" fill="none" stroke="#262e39" stroke-width="1.5"/>
+<rect x="0.5" y="0.5" width="1199" height="229" rx="15.5" fill="none" stroke="#252A34" stroke-width="1"/>
 </svg>
