@@ -72,7 +72,7 @@ Find me as [1;33m@rishabhkrm[0m everywhere.
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/rishabhkrmahato/slate"><strong>slate</strong></a> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/tag-pwa.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/tag-pwa-light.svg" /><img src="./assets/ui/tag-pwa.svg" alt="offline/pwa" width="104" height="20" align="absmiddle" /></picture><br />
-      DRRKM Slate — local-first multi-pad scratchpad with checklists &amp; IndexedDB media drop. <a href="https://drrkm.pages.dev/slate">Live app ↗</a>
+      Slate — local-first multi-pad scratchpad with checklists &amp; IndexedDB media drop. <a href="https://drrkm.pages.dev/slate">Live app ↗</a>
     </td>
   </tr>
 </table>
