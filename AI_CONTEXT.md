@@ -36,3 +36,8 @@ None
 ## Next Up (Queue)
 
 - Set-and-forget maintenance only: update hero subtitle / `Main quest` on career milestones or swap Bento cards via `README.md`'s `MAINTAINER GUIDE`.
+
+## Licensing & Headers
+
+- **License:** **All Rights Reserved** with no root `LICENSE` (preserving the strict 4-entry root layout; `README.md` retains raw `0x1B` ANSI bytes and stays untouched by automated header passes).
+- **Headers:** If any future first-party source file (`.js`/`.css`/`.html`/`.py`/`.ps1`) is ever added here, stamp the 7-bit ASCII 2-line `Copyright (c) 2026 Rishabh Kumar Mahato (rishabhkrm) | All Rights Reserved` + `https://github.com/rishabhkrmahato/rishabhkrmahato` header.
