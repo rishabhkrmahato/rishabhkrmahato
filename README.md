@@ -47,8 +47,8 @@ Find me as [1;33m@rishabhkrm[0m everywhere.
 <table>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/rishabhkrmahato/de-reddit"><strong>de-reddit</strong></a> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/tag-pwa.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/tag-pwa-light.svg" /><img src="./assets/ui/tag-pwa.svg" alt="offline/pwa" width="104" height="20" align="absmiddle" /></picture><br />
-      100% local Reddit Data Export auditor &amp; full-history scrubber past the 1,000-item cap — zero API keys. <a href="https://drrkm.pages.dev/dereddit">Live app ↗</a>
+      <a href="https://github.com/rishabhkrmahato/slate"><strong>slate</strong></a> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/tag-pwa.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/tag-pwa-light.svg" /><img src="./assets/ui/tag-pwa.svg" alt="offline/pwa" width="104" height="20" align="absmiddle" /></picture><br />
+      Local-first multi-pad scratchpad with IndexedDB media drop &amp; Markdown Studio (live .md sync). <a href="https://drrkm.pages.dev/slate">Live app ↗</a>
     </td>
     <td width="50%" valign="top">
       <a href="https://github.com/rishabhkrmahato/my-links"><strong>my-links</strong></a> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/tag-cloud.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/tag-cloud-light.svg" /><img src="./assets/ui/tag-cloud.svg" alt="cloudflare/pwa" width="124" height="20" align="absmiddle" /></picture><br />
@@ -71,8 +71,8 @@ Find me as [1;33m@rishabhkrm[0m everywhere.
       Customizable multi-site search launchpad PWA integrated with Simkl custom search URLs. <a href="https://drrkm.pages.dev/simklhub">Live app ↗</a>
     </td>
     <td width="50%" valign="top">
-      <a href="https://github.com/rishabhkrmahato/slate"><strong>slate</strong></a> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/tag-pwa.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/tag-pwa-light.svg" /><img src="./assets/ui/tag-pwa.svg" alt="offline/pwa" width="104" height="20" align="absmiddle" /></picture><br />
-      Slate — local-first multi-pad scratchpad with checklists &amp; IndexedDB media drop. <a href="https://drrkm.pages.dev/slate">Live app ↗</a>
+      <a href="https://github.com/rishabhkrmahato/de-reddit"><strong>de-reddit</strong></a> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/tag-pwa.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/tag-pwa-light.svg" /><img src="./assets/ui/tag-pwa.svg" alt="offline/pwa" width="104" height="20" align="absmiddle" /></picture><br />
+      100% local Reddit Data Export auditor &amp; full-history scrubber past the 1,000-item cap — zero API keys. <a href="https://drrkm.pages.dev/dereddit">Live app ↗</a>
     </td>
   </tr>
 </table>
