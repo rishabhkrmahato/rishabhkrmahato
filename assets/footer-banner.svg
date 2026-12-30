@@ -2,15 +2,15 @@
 <title>Geek × Dr. — UA Doppler (24W)</title>
 <defs>
 <clipPath id="k"><rect width="1200" height="230" rx="16"/></clipPath>
-<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D0F13"/><stop offset="1" stop-color="#14181F"/></linearGradient>
+<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070708"/><stop offset="1" stop-color="#121212"/></linearGradient>
 <radialGradient id="a" cx="980" cy="210" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D6AA64" stop-opacity="0.07"/><stop offset="1" stop-color="#D6AA64" stop-opacity="0"/></radialGradient>
-<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E5B567" stop-opacity="0.82"/><stop offset="0.55" stop-color="#D6AA64" stop-opacity="0.48"/><stop offset="0.82" stop-color="#D6AA64" stop-opacity="0.18"/><stop offset="1" stop-color="#D6AA64" stop-opacity="0.05"/></linearGradient>
-<pattern id="l" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="#0D0F13" stroke-opacity="0.48"/></pattern>
+<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6AA64" stop-opacity="0.82"/><stop offset="0.55" stop-color="#D6AA64" stop-opacity="0.48"/><stop offset="0.82" stop-color="#D6AA64" stop-opacity="0.18"/><stop offset="1" stop-color="#D6AA64" stop-opacity="0.05"/></linearGradient>
+<pattern id="l" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="#070708" stroke-opacity="0.48"/></pattern>
 <path id="e" d="M-150 146c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90"/>
 <path id="w" d="M-150 146c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90V178H-150Z"/>
 </defs>
 <style>
-text{font:700 12px 'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,monospace;paint-order:stroke;stroke:#0D0F13;stroke-width:3px;stroke-linejoin:round}
+text{font:700 12px 'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,monospace;paint-order:stroke;stroke:#070708;stroke-width:3px;stroke-linejoin:round}
 .sl{animation:sl 2.4s linear infinite}
 @keyframes sl{to{transform:translateX(-150px)}}
 @media (prefers-reduced-motion:reduce){.sl{animation:none!important}}
@@ -22,14 +22,14 @@ text{font:700 12px 'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,monosp
 <g class="sl">
 <use href="#w" fill="url(#f)"/>
 <use href="#w" fill="url(#l)"/>
-<use href="#e" fill="none" stroke="#E5B567" stroke-width="2" stroke-linejoin="round"/>
-<path d="M-150 192H1350" stroke="#868E9B" stroke-opacity="0.45" stroke-width="8" stroke-dasharray="1.5 28.5"/>
+<use href="#e" fill="none" stroke="#D6AA64" stroke-width="2" stroke-linejoin="round"/>
+<path d="M-150 192H1350" stroke="#9A9A9A" stroke-opacity="0.45" stroke-width="8" stroke-dasharray="1.5 28.5"/>
 </g>
-<line x1="0" y1="178" x2="1200" y2="178" stroke="#323844" stroke-width="1"/>
+<line x1="0" y1="178" x2="1200" y2="178" stroke="#3A3A3A" stroke-width="1"/>
 <text x="24" y="52" fill="#D6AA64">S</text>
 <text x="24" y="142" fill="#D6AA64">D</text>
 <text x="28" y="26" fill="#D6AA64">UA DOPPLER · 24W · S/D 3.8 · RI 0.74</text>
-<text x="1172" y="218" text-anchor="end" fill="#F2F4F8">GEEK × DR.</text>
+<text x="1172" y="218" text-anchor="end" fill="#FFFFFF">GEEK × DR.</text>
 </g>
-<rect x="0.5" y="0.5" width="1199" height="229" rx="15.5" fill="none" stroke="#252A34" stroke-width="1"/>
+<rect x="0.5" y="0.5" width="1199" height="229" rx="15.5" fill="none" stroke="#2E2E2E" stroke-width="1"/>
 </svg>

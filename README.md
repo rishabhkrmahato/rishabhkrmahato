@@ -67,7 +67,7 @@ Find me as [1;33m@rishabhkrm[0m everywhere.
   </tr>
   <tr>
     <td width="50%" valign="top">
-      <a href="https://github.com/rishabhkrmahato/simkl-search-hub"><strong>simkl-search-hub</strong></a> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/tag-tool.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/tag-tool-light.svg" /><img src="./assets/ui/tag-tool.svg" alt="utility/foss" width="112" height="20" align="absmiddle" /></picture><br />
+      <a href="https://github.com/rishabhkrmahato/simkl-search-hub"><strong>simkl-search-hub</strong></a> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/tag-search.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/tag-search-light.svg" /><img src="./assets/ui/tag-search.svg" alt="search/pwa" width="98" height="20" align="absmiddle" /></picture><br />
       Customizable multi-site search launchpad PWA integrated with Simkl custom search URLs. <a href="https://drrkm.pages.dev/simklhub">Live app ↗</a>
     </td>
     <td width="50%" valign="top">
@@ -96,15 +96,15 @@ Find me as [1;33m@rishabhkrm[0m everywhere.
 
 <!-- MAINTAINER GUIDE (Zero-AI Self-Serve)
 
-1. Design System (AG Dark/Light + Brass, synced 1:1 with my-gists/site/theme.css):
-   Dark: surface #0D0F13..#14181F, card #15181C/#101215, border #22262E, ink #F2F4F8/#DFE3EA, muted #868E9B, brass #D6AA64.
-   Light: surface #FAFBFC..#F0F2F5, card #FFFFFF/#F6F8FA, border #E2E6EC, ink #111418/#1F242C, muted #606875, brass #946318.
+1. Design System (Monochrome Dark/Light + Brass):
+   Dark: anchor #070708/#FFFFFF, card #0C0C0C, surface #121212/#181818, border #242424/#2E2E2E, ink #FFFFFF/#E5E5E5, muted #9A9A9A, brass #D6AA64.
+   Light: anchor #FFFFFF/#0A0A0C, card #FFFFFF, surface #F7F7F7/#F2F2F2, border #E0E0E0/#D4D4D4, ink #0A0A0C/#1C1C1C, muted #595959/#404040, brass #946318.
    Always keep floating UI SVGs on a transparent outer canvas and pair dark + -light.svg files inside <picture>.
 
 2. Add or Swap a Bento Card (6-card cap — keep 3 rows × 2 columns; move older items to the Repositories tab):
    Dual Dark/Light tag pairs in ./assets/ui/ (dark + -light.svg):
-   tag-pwa (104×20), tag-cloud (124×20), tag-web (86×20), tag-guides (112×20), tag-tool (112×20),
-   plus spare tag-cli (124×20) and tag-android (78×20).
+   Active: tag-pwa (104×20), tag-cloud (124×20), tag-cli (124×20), tag-guides (112×20), tag-search (98×20);
+   spares: tag-tool (112×20), tag-web (86×20), and tag-android (78×20).
    Paste inside a <tr>...</tr> pair:
    <td width="50%" valign="top">
      <a href="https://github.com/rishabhkrmahato/REPO"><strong>REPO</strong></a> <picture><source media="(prefers-color-scheme: dark)" srcset="./assets/ui/tag-tool.svg" /><source media="(prefers-color-scheme: light)" srcset="./assets/ui/tag-tool-light.svg" /><img src="./assets/ui/tag-tool.svg" alt="utility/foss" width="112" height="20" align="absmiddle" /></picture><br />
