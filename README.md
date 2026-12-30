@@ -90,15 +90,15 @@ Find me as [1;33m@rishabhkrm[0m everywhere.
 ---
 
 <p>
-  <img align="right" src="https://komarev.com/ghpvc/?username=rishabhkrmahato&label=%C2%A0%F0%9F%91%80%C2%A0&color=946318&style=flat" alt="Profile views" />
+  <img align="right" src="https://komarev.com/ghpvc/?username=rishabhkrmahato&label=%C2%A0%F0%9F%91%80%C2%A0&color=8C6314&style=flat" alt="Profile views" />
   The rest lives on my <a href="https://github.com/rishabhkrmahato?tab=repositories">repositories tab</a>.
 </p>
 
 <!-- MAINTAINER GUIDE (Zero-AI Self-Serve)
 
 1. Design System (Monochrome Dark/Light + Brass):
-   Dark: anchor #070708/#FFFFFF, card #0C0C0C, surface #121212/#181818, border #242424/#2E2E2E, ink #FFFFFF/#E5E5E5, muted #9A9A9A, brass #D6AA64.
-   Light: anchor #FFFFFF/#0A0A0C, card #FFFFFF, surface #F7F7F7/#F2F2F2, border #E0E0E0/#D4D4D4, ink #0A0A0C/#1C1C1C, muted #595959/#404040, brass #946318.
+   Dark: anchor #070708/#FFFFFF, card #0C0C0C, surface #121212/#181818, border #242424/#2E2E2E, ink #FFFFFF/#E5E5E5, muted #9A9A9A, brass #D5A848.
+   Light: anchor #FFFFFF/#0A0A0C, card #FFFFFF, surface #F7F7F7/#F2F2F2, border #E0E0E0/#D4D4D4, ink #0A0A0C/#1C1C1C, muted #595959/#404040, brass #8C6314.
    Always keep floating UI SVGs on a transparent outer canvas and pair dark + -light.svg files inside <picture>.
 
 2. Add or Swap a Bento Card (6-card cap — keep 3 rows × 2 columns; move older items to the Repositories tab):

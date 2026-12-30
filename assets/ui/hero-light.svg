@@ -2,11 +2,11 @@
   <title>Dr. Rishabh Kumar Mahato — Profile Header (Light)</title>
   <defs>
     <linearGradient id="hairlineGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#946318" stop-opacity="0"/>
-      <stop offset="18%" stop-color="#946318" stop-opacity="0.28"/>
-      <stop offset="50%" stop-color="#946318" stop-opacity="0.72"/>
-      <stop offset="82%" stop-color="#946318" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#946318" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#8C6314" stop-opacity="0"/>
+      <stop offset="18%" stop-color="#8C6314" stop-opacity="0.28"/>
+      <stop offset="50%" stop-color="#8C6314" stop-opacity="0.72"/>
+      <stop offset="82%" stop-color="#8C6314" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8C6314" stop-opacity="0"/>
     </linearGradient>
 
     <clipPath id="typeClip">
@@ -65,12 +65,12 @@
     }
   </style>
 
-  <text class="title" x="420" y="42" text-anchor="middle"><tspan fill="#0A0A0C">Dr. Rishabh Kumar </tspan><tspan fill="#946318">Mahato</tspan></text>
+  <text class="title" x="420" y="42" text-anchor="middle"><tspan fill="#0A0A0C">Dr. Rishabh Kumar </tspan><tspan fill="#8C6314">Mahato</tspan></text>
 
   <g class="cycle-wrap" clip-path="url(#typeClip)">
-    <text class="sub t1" x="420" y="74" text-anchor="middle" fill="#946318">MBBS · Future M.S. OB-GYN <tspan class="cur" fill="#946318">_</tspan></text>
-    <text class="sub t2" x="420" y="74" text-anchor="middle" fill="#946318">Systems Tinkerer · Offline-First &amp; FOSS <tspan class="cur" fill="#946318">_</tspan></text>
-    <text class="sub t3" x="420" y="74" text-anchor="middle" fill="#946318">Surgical Precision · Zero-Bloat Utilities <tspan class="cur" fill="#946318">_</tspan></text>
+    <text class="sub t1" x="420" y="74" text-anchor="middle" fill="#8C6314">MBBS · Future M.S. OB-GYN <tspan class="cur" fill="#8C6314">_</tspan></text>
+    <text class="sub t2" x="420" y="74" text-anchor="middle" fill="#8C6314">Systems Tinkerer · Offline-First &amp; FOSS <tspan class="cur" fill="#8C6314">_</tspan></text>
+    <text class="sub t3" x="420" y="74" text-anchor="middle" fill="#8C6314">Surgical Precision · Zero-Bloat Utilities <tspan class="cur" fill="#8C6314">_</tspan></text>
   </g>
 
   <text class="sub static-sub" x="420" y="74" text-anchor="middle" fill="#595959">MBBS · Future MS OB-GYN · Systems Tinkerer · Offline-First &amp; FOSS</text>

@@ -2,7 +2,7 @@
 <title>Geek × Dr. — UA Doppler (24W, Light)</title>
 <defs>
 <clipPath id="k"><rect width="1200" height="230" rx="16"/></clipPath>
-<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#946318" stop-opacity="0.42"/><stop offset="0.55" stop-color="#946318" stop-opacity="0.22"/><stop offset="0.82" stop-color="#946318" stop-opacity="0.08"/><stop offset="1" stop-color="#946318" stop-opacity="0.03"/></linearGradient>
+<linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8C6314" stop-opacity="0.42"/><stop offset="0.55" stop-color="#8C6314" stop-opacity="0.22"/><stop offset="0.82" stop-color="#8C6314" stop-opacity="0.08"/><stop offset="1" stop-color="#8C6314" stop-opacity="0.03"/></linearGradient>
 <pattern id="l" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="#FFFFFF" stroke-opacity="0.50"/></pattern>
 <path id="e" d="M-150 146c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90"/>
 <path id="w" d="M-150 146c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90V178H-150Z"/>
@@ -15,17 +15,17 @@ text{font:700 12px 'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,monosp
 </style>
 <g clip-path="url(#k)">
 <rect width="1200" height="230" fill="#FFFFFF"/>
-<path d="M0 56H1200M0 146H1200" stroke="#946318" stroke-opacity="0.32" stroke-dasharray="2 6"/>
+<path d="M0 56H1200M0 146H1200" stroke="#8C6314" stroke-opacity="0.32" stroke-dasharray="2 6"/>
 <g class="sl">
 <use href="#w" fill="url(#f)"/>
 <use href="#w" fill="url(#l)"/>
-<use href="#e" fill="none" stroke="#946318" stroke-width="2" stroke-linejoin="round"/>
+<use href="#e" fill="none" stroke="#8C6314" stroke-width="2" stroke-linejoin="round"/>
 <path d="M-150 192H1350" stroke="#595959" stroke-opacity="0.42" stroke-width="8" stroke-dasharray="1.5 28.5"/>
 </g>
 <line x1="0" y1="178" x2="1200" y2="178" stroke="#C4C4C4" stroke-width="1"/>
-<text x="24" y="52" fill="#946318">S</text>
-<text x="24" y="142" fill="#946318">D</text>
-<text x="28" y="26" fill="#946318">UA DOPPLER · 24W · S/D 3.8 · RI 0.74</text>
+<text x="24" y="52" fill="#8C6314">S</text>
+<text x="24" y="142" fill="#8C6314">D</text>
+<text x="28" y="26" fill="#8C6314">UA DOPPLER · 24W · S/D 3.8 · RI 0.74</text>
 <text x="1172" y="218" text-anchor="end" fill="#0A0A0C">GEEK × DR.</text>
 </g>
 <rect x="0.5" y="0.5" width="1199" height="229" rx="15.5" fill="none" stroke="#D4D4D4" stroke-width="1"/>

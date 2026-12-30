@@ -2,24 +2,24 @@
   <title>Dr. Rishabh Kumar Mahato — USG OB-GYN × Code Matrix (Light)</title>
   <defs>
     <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#946318" stop-opacity="0"/>
-      <stop offset="32%" stop-color="#946318" stop-opacity="0.52"/>
-      <stop offset="60%" stop-color="#946318" stop-opacity="0.68"/>
-      <stop offset="85%" stop-color="#946318" stop-opacity="0.28"/>
-      <stop offset="100%" stop-color="#946318" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#8C6314" stop-opacity="0"/>
+      <stop offset="32%" stop-color="#8C6314" stop-opacity="0.52"/>
+      <stop offset="60%" stop-color="#8C6314" stop-opacity="0.68"/>
+      <stop offset="85%" stop-color="#8C6314" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#8C6314" stop-opacity="0"/>
     </linearGradient>
 
     <linearGradient id="brassFrame" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#946318" stop-opacity="0.14"/>
-      <stop offset="25%" stop-color="#946318" stop-opacity="0.38"/>
-      <stop offset="75%" stop-color="#946318" stop-opacity="0.38"/>
-      <stop offset="100%" stop-color="#946318" stop-opacity="0.14"/>
+      <stop offset="0%" stop-color="#8C6314" stop-opacity="0.14"/>
+      <stop offset="25%" stop-color="#8C6314" stop-opacity="0.38"/>
+      <stop offset="75%" stop-color="#8C6314" stop-opacity="0.38"/>
+      <stop offset="100%" stop-color="#8C6314" stop-opacity="0.14"/>
     </linearGradient>
 
     <linearGradient id="wedgeGrad" x1="-42" y1="0" x2="42" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#946318" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#946318" stop-opacity="0.13"/>
-      <stop offset="100%" stop-color="#946318" stop-opacity="0"/>
+      <stop offset="0%" stop-color="#8C6314" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#8C6314" stop-opacity="0.13"/>
+      <stop offset="100%" stop-color="#8C6314" stop-opacity="0"/>
     </linearGradient>
 
     <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -114,23 +114,23 @@
 
         <!-- Biometric echogenic contour & caliper marks -->
         <ellipse cx="308" cy="126" rx="34" ry="25" transform="rotate(-10 308 126)" fill="none" stroke="#737373" stroke-width="1" stroke-dasharray="5 3" opacity="0.48"/>
-        <path d="M 271 124 L 277 124 M 274 121 L 274 127 M 339 128 L 345 128 M 342 125 L 342 131" stroke="#946318" stroke-width="0.95" opacity="0.72"/>
+        <path d="M 271 124 L 277 124 M 274 121 L 274 127 M 339 128 L 345 128 M 342 125 L 342 131" stroke="#8C6314" stroke-width="0.95" opacity="0.72"/>
 
         <!-- Sweeping scan wedge pivoting strictly around apex (310, 28) -->
         <g transform="translate(310, 28)">
           <g class="usg-sweep">
             <path d="M 0 0 L -41.61 166.89 A 172 172 0 0 0 41.61 166.89 Z" fill="url(#wedgeGrad)"/>
-            <line x1="0" y1="0" x2="0" y2="170" stroke="#946318" stroke-width="1" opacity="0.52"/>
+            <line x1="0" y1="0" x2="0" y2="170" stroke="#8C6314" stroke-width="1" opacity="0.52"/>
           </g>
         </g>
 
         <!-- Doppler heartbeat focal marker (142 BPM) -->
-        <circle cx="304" cy="127" r="10" fill="none" stroke="#946318" stroke-width="0.85" opacity="0.40"/>
+        <circle cx="304" cy="127" r="10" fill="none" stroke="#8C6314" stroke-width="0.85" opacity="0.40"/>
         <g transform="translate(304, 127)">
-          <circle class="ping-ring" cx="0" cy="0" r="4.2" fill="#946318"/>
-          <circle class="live-dot" cx="0" cy="0" r="3.1" fill="#946318"/>
+          <circle class="ping-ring" cx="0" cy="0" r="4.2" fill="#8C6314"/>
+          <circle class="live-dot" cx="0" cy="0" r="3.1" fill="#8C6314"/>
         </g>
-        <text class="mono" x="320" y="130" font-size="9" font-weight="600" fill="#946318" opacity="0.95">142</text>
+        <text class="mono" x="320" y="130" font-size="9" font-weight="600" fill="#8C6314" opacity="0.95">142</text>
       </g>
 
       <path d="M 284.11 46.81 L 174.09 126.75 A 168 168 0 0 0 445.91 126.75 L 335.89 46.81 A 32 32 0 0 1 284.11 46.81 Z" fill="none" stroke="#C4C4C4" stroke-width="1.15"/>
@@ -149,7 +149,7 @@
     <!-- Echo -> Code bridge -->
     <g opacity="0.78">
       <line x1="482" y1="115" x2="570" y2="115" stroke="#C4C4C4" stroke-width="1" stroke-dasharray="3 4"/>
-      <circle cx="482" cy="115" r="2.2" fill="#946318"/>
+      <circle cx="482" cy="115" r="2.2" fill="#8C6314"/>
       <circle cx="570" cy="115" r="2.2" fill="#595959"/>
     </g>
 
@@ -174,7 +174,7 @@
         <rect x="874" y="147" width="138" height="9" rx="4.5"/>
         <rect x="668" y="165" width="116" height="9" rx="4.5"/><rect x="1048" y="165" width="86" height="9" rx="4.5"/>
       </g>
-      <g fill="#946318" opacity="0.72">
+      <g fill="#8C6314" opacity="0.72">
         <rect x="610" y="57" width="64" height="9" rx="4.5"/>
         <rect x="914" y="111" width="88" height="9" rx="4.5"/>
         <rect x="744" y="129" width="46" height="9" rx="4.5"/>
@@ -191,11 +191,11 @@
         <rect x="812" y="147" width="52" height="9" rx="4.5"/>
         <rect x="982" y="165" width="56" height="9" rx="4.5"/>
       </g>
-      <rect x="918" y="93" width="42" height="9" rx="4.5" fill="#946318" opacity="0.62"/>
+      <rect x="918" y="93" width="42" height="9" rx="4.5" fill="#8C6314" opacity="0.62"/>
       <!-- Pulsing active telemetry packets -->
-      <rect class="pulse-bar" x="986" y="57" width="68" height="9" rx="4.5" fill="#946318"/>
+      <rect class="pulse-bar" x="986" y="57" width="68" height="9" rx="4.5" fill="#8C6314"/>
       <rect class="pulse-bar delay-1" x="828" y="75" width="76" height="9" rx="4.5" fill="#595959"/>
-      <rect class="pulse-bar delay-2" x="718" y="111" width="112" height="9" rx="4.5" fill="#946318"/>
+      <rect class="pulse-bar delay-2" x="718" y="111" width="112" height="9" rx="4.5" fill="#8C6314"/>
       <rect class="pulse-bar delay-3" x="934" y="129" width="74" height="9" rx="4.5" fill="#595959"/>
     </g>
 
@@ -205,13 +205,13 @@
 
     <!-- Minimal Corner Stamps -->
     <g transform="translate(28, 27)">
-      <circle class="ping-ring" cx="0" cy="0" r="3.8" fill="#946318"/>
-      <circle class="live-dot" cx="0" cy="0" r="3" fill="#946318"/>
+      <circle class="ping-ring" cx="0" cy="0" r="3.8" fill="#8C6314"/>
+      <circle class="live-dot" cx="0" cy="0" r="3" fill="#8C6314"/>
     </g>
-    <text class="mono" x="41" y="31" xml:space="preserve" font-size="11.5" font-weight="700" fill="#0A0A0C" letter-spacing="0.9">GEEK × DR.  <tspan fill="#737373">//</tspan>  <tspan fill="#946318" font-weight="600">USG OB-GYN</tspan></text>
-    <text class="mono" x="1176" y="31" text-anchor="end" xml:space="preserve" font-size="11.5" font-weight="600" fill="#946318" letter-spacing="0.8">ECHO → CODE  <tspan fill="#737373">//</tspan>  <tspan fill="#0A0A0C">LOCAL-FIRST</tspan></text>
-    <text class="mono" x="24" y="207" xml:space="preserve" font-size="11.5" font-weight="600" letter-spacing="0.6"><tspan fill="#595959">3.5 MHz</tspan>  <tspan fill="#737373">·</tspan>  <tspan fill="#946318">DOPPLER 142 BPM</tspan></text>
-    <text class="mono" x="1176" y="207" text-anchor="end" xml:space="preserve" font-size="11.5" font-weight="600" letter-spacing="0.6"><tspan fill="#595959">FOSS</tspan>  <tspan fill="#737373">·</tspan>  <tspan fill="#946318">0.0% BLOAT</tspan></text>
+    <text class="mono" x="41" y="31" xml:space="preserve" font-size="11.5" font-weight="700" fill="#0A0A0C" letter-spacing="0.9">GEEK × DR.  <tspan fill="#737373">//</tspan>  <tspan fill="#8C6314" font-weight="600">USG OB-GYN</tspan></text>
+    <text class="mono" x="1176" y="31" text-anchor="end" xml:space="preserve" font-size="11.5" font-weight="600" fill="#8C6314" letter-spacing="0.8">ECHO → CODE  <tspan fill="#737373">//</tspan>  <tspan fill="#0A0A0C">LOCAL-FIRST</tspan></text>
+    <text class="mono" x="24" y="207" xml:space="preserve" font-size="11.5" font-weight="600" letter-spacing="0.6"><tspan fill="#595959">3.5 MHz</tspan>  <tspan fill="#737373">·</tspan>  <tspan fill="#8C6314">DOPPLER 142 BPM</tspan></text>
+    <text class="mono" x="1176" y="207" text-anchor="end" xml:space="preserve" font-size="11.5" font-weight="600" letter-spacing="0.6"><tspan fill="#595959">FOSS</tspan>  <tspan fill="#737373">·</tspan>  <tspan fill="#8C6314">0.0% BLOAT</tspan></text>
   </g>
 
   <rect x="0.75" y="0.75" width="1198.5" height="228.5" rx="16" fill="none" stroke="#D4D4D4" stroke-width="1"/>
