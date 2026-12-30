@@ -1,17 +1,13 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="242" height="34" viewBox="0 0 242 34" role="img" aria-label="Profile Hub — drrkm.pages.dev/me">
   <title>Profile Hub — drrkm.pages.dev/me</title>
   <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#181818"/>
-      <stop offset="100%" stop-color="#0C0C0C"/>
-    </linearGradient>
     <linearGradient id="rim" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="#D6AA64" stop-opacity="0.38"/>
       <stop offset="55%" stop-color="#3A3A3A"/>
       <stop offset="100%" stop-color="#D6AA64" stop-opacity="0.24"/>
     </linearGradient>
   </defs>
-  <rect x="0.8" y="0.8" width="240.4" height="32.4" rx="9" fill="url(#bg)" stroke="url(#rim)" stroke-width="1.1"/>
+  <rect x="0.8" y="0.8" width="240.4" height="32.4" rx="9" fill="#121212" stroke="url(#rim)" stroke-width="1.1"/>
   <line x1="12" y1="1.8" x2="230" y2="1.8" stroke="#FFFFFF" stroke-opacity="0.06" stroke-width="1"/>
   <circle cx="17" cy="17" r="4.6" fill="none" stroke="#D6AA64" stroke-opacity="0.58" stroke-width="1.1"/>
   <circle cx="17" cy="17" r="1.9" fill="#D6AA64"/>

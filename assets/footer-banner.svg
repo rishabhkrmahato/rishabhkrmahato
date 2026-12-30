@@ -2,8 +2,6 @@
 <title>Geek × Dr. — UA Doppler (24W)</title>
 <defs>
 <clipPath id="k"><rect width="1200" height="230" rx="16"/></clipPath>
-<linearGradient id="b" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#070708"/><stop offset="1" stop-color="#121212"/></linearGradient>
-<radialGradient id="a" cx="980" cy="210" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#D6AA64" stop-opacity="0.07"/><stop offset="1" stop-color="#D6AA64" stop-opacity="0"/></radialGradient>
 <linearGradient id="f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D6AA64" stop-opacity="0.82"/><stop offset="0.55" stop-color="#D6AA64" stop-opacity="0.48"/><stop offset="0.82" stop-color="#D6AA64" stop-opacity="0.18"/><stop offset="1" stop-color="#D6AA64" stop-opacity="0.05"/></linearGradient>
 <pattern id="l" width="3" height="3" patternUnits="userSpaceOnUse"><path d="M0 0V3" stroke="#070708" stroke-opacity="0.48"/></pattern>
 <path id="e" d="M-150 146c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90c13-14 15-90 38-90c18 0 40 84 112 90"/>
@@ -16,8 +14,7 @@ text{font:700 12px 'Cascadia Code','JetBrains Mono',Consolas,ui-monospace,monosp
 @media (prefers-reduced-motion:reduce){.sl{animation:none!important}}
 </style>
 <g clip-path="url(#k)">
-<rect width="1200" height="230" fill="url(#b)"/>
-<rect width="1200" height="230" fill="url(#a)"/>
+<rect width="1200" height="230" fill="#070708"/>
 <path d="M0 56H1200M0 146H1200" stroke="#D6AA64" stroke-opacity="0.28" stroke-dasharray="2 6"/>
 <g class="sl">
 <use href="#w" fill="url(#f)"/>

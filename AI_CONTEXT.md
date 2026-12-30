@@ -18,6 +18,7 @@
 - **Dark:** anchor `#070708`, paper/tag `#0C0C0C`, surface `#121212`/`#181818`, pale/border `#242424`, frame `#2E2E2E`, rim `#3A3A3A`, dim `#737373`, muted `#9A9A9A`, secondary `#E5E5E5`, ink `#FFFFFF`, brass `#D6AA64`.
 - **Light:** anchor/paper `#FFFFFF`, surface `#F7F7F7`/`#F2F2F2`, pale `#EAEAEA`, border `#E0E0E0`, frame `#D4D4D4`, rim `#C4C4C4`, dim `#737373`, muted `#595959`/`#404040`, secondary `#1C1C1C`, ink `#0A0A0C`, brass `#946318`.
 - **Unified Brass Pills/Tags:** Dark `#0C0C0C` base + `#D6AA64` (`0.10` fill / `0.35` stroke / text); Light `#FFFFFF` base + `#946318` (`0.08` fill / `0.30` stroke / text); `stack-*` dots use `#D6AA64`/`#946318`.
+- **Solid Matte Surfaces:** Banners use flat `#070708`/`#FFFFFF` (`banner*.svg` sector: `#0C0C0C`/`#F7F7F7`, no ambient washes); action buttons (`btn-web*`, `btn-hub*`) use flat `#121212`/`#FFFFFF` with brass `rim` gradient.
 
 ## Env / Secrets (Names Only)
 
